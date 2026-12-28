@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I WANT WORK</title>
+<meta name="description" content="A two-way job board with two pages. People looking for work post their own ad and browse job offers; employers post offers and browse people. A satellite globe drills down from countries to regions and cities with counts and coloured pins. Free for both sides, contact shown on a tear-off strip. Orange, lime and grey paper flyers on black. In Polish, English, German and Spanish. Also: classifieds, situations wanted, vacancies map.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e4e5e6,#2a2b30);--ink:light-dark(#1a1b1f,#f3f3f1);--soft:light-dark(#4d5054,#bcbec1);--line:light-dark(#8f9396,#6a6e72);--field:light-dark(#fff,#1a1b1f);--black:#1a1b1f;--link:light-dark(#8f3500,#ff9a52);--red:#ff6b1a;--paper:#ff6b1a;--alt:#c6ff00;--pi:#1a1b1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:900;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(28px,4vw,40px)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;background:var(--field);border:1.5px solid var(--line);border-radius:4px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;accent-color:#ff6b1a}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:0;border-radius:4px;background:var(--red);color:#1a1b1f;font-weight:700;cursor:pointer;text-decoration:none}
+.b:hover{filter:brightness(1.12)}body[data-mode=hire]{--red:#c6ff00;--paper:#c6ff00;--alt:#ff6b1a}.sheet .b,#view .b:not(.g){background:#1a1b1f;color:#fff}.b.g{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
+.b[disabled]{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--black);color:#fff;padding:14px max(5vw,16px)}
+.top .in{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.02em;color:#fff;text-decoration:none;margin-right:auto;padding:8px 0}
+.top a.n{color:#fff;padding:11px 0;text-underline-offset:4px}
+.top select{width:auto;background:transparent;border-color:#ffffff80;color:#fff}.top option{color:#1a1b1f;background:#fff}
+#tabs{display:flex;gap:8px}#tabs a{display:grid;place-items:center;text-align:center;min-height:46px;padding:6px 18px;color:#fff;font-weight:700;text-decoration:none;border-radius:4px;box-shadow:inset 0 0 0 1.5px #ffffff66;line-height:1.2}
+#tabs a[aria-current]{color:#1a1b1f;box-shadow:none;background:#ff6b1a}#tabs a[href="#hire"][aria-current]{background:#c6ff00}
+@media(max-width:640px){#tabs{order:3;width:100%}#tabs a{flex:1;padding:6px 8px}}
+.hero{background:var(--black);color:#fff;padding-top:clamp(20px,3vw,44px);overflow:clip}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hero p.l{font-size:18px;margin:18px 0 24px;max-width:44ch}
+.hero .b.g{color:#fff}.free{background:var(--alt);color:#1a1b1f;padding:12px 16px;margin-bottom:24px;font-size:18px;line-height:1.4;max-width:460px}.free b{display:block;font-weight:700}
+@media(max-width:800px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.sheet{position:relative;color:var(--pi);transform:rotate(1.6deg);max-width:560px;width:100%;margin-inline:auto}
+.sheet::before{content:"";position:absolute;z-index:1;top:-13px;left:50%;width:120px;height:30px;margin-left:-60px;background:var(--alt);transform:rotate(-3deg)}
+.sheet form{background:var(--paper);padding:clamp(28px,4vw,42px) clamp(18px,3vw,36px) 24px}
+.big{font-weight:900;font-size:clamp(44px,8.4vw,84px);line-height:.88;letter-spacing:-.045em}
+.fill{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:22px 0 18px}
+.fill label{font-weight:500;font-size:14px}.fill label:first-child{grid-column:1/-1}
+.fill input,.fill select{background:transparent;border:0;border-bottom:2.5px solid var(--pi);border-radius:0;padding:4px 0;font-size:20px;font-weight:700;color:var(--pi)}
+.fill input::placeholder{color:#1a1b1f99;font-weight:400}.fill option{background:#fff}
+.strips{display:flex;color:var(--pi)}
+.strips span{flex:1;background:var(--paper);border-left:1.5px dashed #1a1b1f66;writing-mode:vertical-rl;height:116px;padding:9px 0;font-size:13px;font-weight:500;line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:flex;align-items:center}
+.strips span:first-child{border:0}.strips .off{visibility:hidden}
+.strips span:nth-child(3){transform:rotate(-2deg);transform-origin:top}
+</style>
+<header class="top"><div class="in">
+<a class="logo" href="#home">I WANT WORK</a>
+<nav id="tabs"><a href="#work" data-t="tw">Szukam pracy</a><a href="#hire" data-t="th">Szukam pracownika</a></nav>
+<select id="lang" aria-label="Language"><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option></select>
+</div></header>
+
+<main>
+<style>
+#home{background:var(--black);color:#fff}
+#home h1{max-width:18ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin:clamp(24px,3.5vw,44px) 0 30px}
+.half{color:#1a1b1f;text-decoration:none;display:block;--paper:#ff6b1a;transition:transform .2s}.half+.half{--paper:#c6ff00}
+.half:nth-child(1){transform:rotate(-.8deg)}.half:nth-child(2){transform:rotate(.8deg)}.half:hover{transform:none}
+.half>div:first-child{background:var(--paper);padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:18px;min-height:clamp(260px,36vw,430px)}
+.half h2{margin-top:auto}.half p{font-size:18px;max-width:36ch}
+.half .big{font-size:clamp(44px,7vw,92px)}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.half>div:first-child{min-height:0}.half .strips span{height:92px}}
+</style>
+<section class="band" id="home" style="padding-top:clamp(20px,3vw,44px)"><div class="in">
+<h1 data-t="hh">Ludzie szukają pracy, firmy szukają ludzi</h1>
+<div class="two">
+<a class="half" href="#work"><div><div class="big">I WANT<br>WORK</div><h2 data-t="tw">Szukam pracy</h2><p data-t="hw">Dodaj swoje ogłoszenie i przeglądaj oferty pracodawców na mapie.</p></div><div class="strips" id="s1" aria-hidden="true"></div></a>
+<a class="half" href="#hire"><div><div class="big">I WANT<br>WORKERS</div><h2 data-t="th">Szukam pracownika</h2><p data-t="he">Dodaj ofertę pracy i znajdź na mapie ludzi gotowych do pracy.</p></div><div class="strips" id="s2" aria-hidden="true"></div></a>
+</div>
+<p style="font-size:20px;font-weight:500" data-t="hf">Za darmo dla obu stron. Ogłoszenia, oferty i kontakt nic nie kosztują.</p>
+</div></section>
+<div id="app" hidden>
+<section class="band hero" id="start"><div class="in">
+<div>
+<h1 data-t="h1">Powiedz światu, że chcesz pracować</h1>
+<p class="l" data-t="lead">Tutaj to Ty dajesz ogłoszenie. Napisz, co umiesz i gdzie chcesz pracować, a pracodawcy odezwą się do Ciebie.</p>
+<p class="free"><b data-t="fr1">Całkowicie za darmo dla szukających pracy.</b> <span data-t="fr2">Pracodawca też nic nie płaci za kontakt.</span></p>
+<button type="button" class="b g" id="look" data-t="look">Zobacz oferty pracy</button>
+</div>
+<div class="sheet">
+<form id="quick">
+<div class="big">I WANT<br><span id="bw">WORK</span></div>
+<div class="fill">
+<label><span data-t="fJob">Zawód lub praca, której szukasz</span><input id="qjob" maxlength="70" autocomplete="off" data-p="pJob" placeholder="np. spawacz, opiekunka"></label>
+<label><span data-t="fName">Imię</span><input id="qname" maxlength="40" autocomplete="given-name"></label>
+<label><span data-t="fCountry">Kraj</span><select id="qcountry" class="ctry"></select></label>
+</div>
+<button class="b" id="qgo" data-t="go">Dokończ ogłoszenie</button>
+</form>
+<div class="strips" id="hs" aria-hidden="true"></div>
+</div>
+</div></section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.filters{display:grid;grid-template-columns:2fr 1.3fr 1.3fr;gap:12px;margin:24px 0 10px}
+.filters label,.f label:not(.c){font-size:14px;font-weight:500}
+.checks{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
+.c{display:flex;gap:10px;align-items:flex-start;padding:9px 0;cursor:pointer}
+.txt{background:none;border:0;color:var(--link);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0;cursor:pointer}
+@media(max-width:700px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:first-child{grid-column:1/-1}}
+.note{margin:14px 0 0;padding:12px 16px;background:light-dark(#cfd1d2,#44474b)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:32px 24px;margin-top:26px}
+.ad{display:flex;flex-direction:column;color:var(--pi)}
+.ad .p{background:var(--paper);padding:20px 20px 16px;flex:1;display:flex;flex-direction:column;gap:8px}
+.ad h3{font-size:23px;font-weight:900;line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ad .who{font-weight:500}.ad .ab{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ad .m{font-size:14px;margin-top:auto;padding-top:6px}
+.ad button{align-self:flex-start;background:var(--pi);color:#fff;border:0;border-radius:4px;min-height:44px;padding:8px 16px;font-weight:700;cursor:pointer}
+.ad .strips span{height:74px;font-size:13px;padding:7px 0}
+.ex{align-self:flex-start;background:#fff;padding:1px 8px;font-size:13px;font-weight:500}
+.none{padding:36px 0;font-size:18px}
+</style>
+<section class="band" id="board"><div class="in">
+<div class="head"><h2 data-t="h2">Ludzie gotowi do pracy</h2><div class="act"><button class="b g" id="match" data-t="match" hidden>Pokaż pasujące</button><button class="b" id="mine" data-t="add">Dodaj ogłoszenie</button></div></div>
+<div class="filters">
+<label><span data-t="sQ">Szukaj</span><input id="q" type="search" data-p="pQ" placeholder="zawód, miasto, język"></label>
+<label><span data-t="fCat">Branża</span><select id="cat" class="cats" data-all="1"></select></label>
+<label><span data-t="fCountry">Kraj</span><select id="ctry" class="ctry" data-all="1"></select></label>
+</div>
+<div class="checks">
+<label class="c"><input type="checkbox" id="frem"><span data-t="rem">Praca zdalna</span></label>
+<button class="txt" id="clr" data-t="clr" hidden>Wyczyść filtry</button>
+</div>
+</div></section>
+
+<style>
+#board{padding-bottom:20px}
+#map{background:#111215;color:#fff;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);--ink:#fff;--link:#ff9a52}
+#side{padding:28px 24px 28px max(5vw,16px);display:flex;flex-direction:column;gap:14px;height:clamp(520px,78vh,720px);overflow:auto}
+#crumb{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;min-height:44px}#crumb button{color:#ff9a52}
+#side h3{font-size:30px;font-weight:900;line-height:1.05;letter-spacing:-.02em;overflow-wrap:anywhere}
+#num{font-size:17px}#num b{font-size:44px;font-weight:900;line-height:1;margin-right:10px;vertical-align:-3px}
+#leg{display:grid;gap:4px}
+#leg button{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 10px;background:#ffffff14;border:1.5px solid transparent;border-radius:4px;color:#fff;text-align:start;cursor:pointer}
+#leg button[aria-pressed=false]{background:none;border-color:#ffffff40;color:#b0b2b6;text-decoration:line-through}
+#leg b,#sub b{margin-left:auto;padding-left:10px}
+.dot{width:18px;height:18px;border-radius:50%;flex:none;display:inline-block;border:1.5px solid #1a1b1f;box-shadow:0 0 0 1px #fff}
+.dot.home{background:#fff}.dot.both{background:linear-gradient(#fff 50%,#dc143c 50%)}.dot.away{background:#2f6bff}
+#sub{list-style:none;margin:0;padding:0}
+#sub button{display:flex;width:100%;align-items:center;min-height:44px;padding:4px 0;background:none;border:0;border-bottom:1px solid #ffffff2b;color:#fff;text-align:start;cursor:pointer}#sub button:hover{background:#ffffff14}
+#sub p{color:#c6c8cb}
+#globe{position:relative;height:clamp(520px,78vh,720px);overflow:hidden}
+#globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ov{cursor:grab;touch-action:pan-y}#ov:active{cursor:grabbing}
+#zoom{position:absolute;right:16px;top:16px;display:grid;gap:8px}
+#zoom button{width:46px;height:46px;border:0;border-radius:4px;background:#fff;color:#1a1b1f;font-size:24px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center}
+#mst{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#111215d9;padding:10px 16px;margin:0;text-align:center}
+@media(max-width:860px){#map{grid-template-columns:minmax(0,1fr)}#globe{order:-1;height:min(108vw,64vh);min-height:360px}#side{height:auto;padding:20px max(5vw,16px) 32px}}
+#ads{padding-top:clamp(28px,4vw,48px)}
+.sc{display:flex;gap:9px;align-items:flex-start;font-size:15px;font-weight:500}.sc .dot{margin-top:2px}
+</style>
+<section id="map" aria-label="Mapa">
+<div id="side"><nav id="crumb"></nav><h3 id="where"></h3><p id="num"></p><div id="leg"></div><ul id="sub"></ul></div>
+<div id="globe"><canvas id="gl"></canvas><canvas id="ov" tabindex="0" role="img" data-a="mapa"></canvas>
+<div id="zoom"><button type="button" id="zi" data-a="zi">+</button><button type="button" id="zo" data-a="zo">−</button><button type="button" id="zw" data-a="world"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button></div>
+<p id="mst" data-t="mload">Wczytywanie mapy…</p></div>
+</section>
+<section class="band" id="ads"><div class="in">
+<h2 id="lh" role="status"></h2>
+<p class="note" id="note" hidden></p>
+<div id="list"></div>
+</div></section>
+
+<style>
+#how{background:var(--alt);color:var(--pi)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:28px 0 0;padding:0;list-style:none}
+.steps b{display:block;font-size:22px;line-height:1.2;margin-bottom:6px}.steps li{border-top:4px solid var(--pi);padding-top:14px}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+.safe .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 60px}
+.safe ul{margin:0;padding-left:20px;font-size:18px}.safe li{margin-bottom:12px}
+@media(max-width:700px){.safe .in{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--black);color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+footer p{max-width:46ch}
+</style>
+<section class="band" id="how"><div class="in">
+<h2 data-t="how">Od ogłoszenia do rozmowy</h2>
+<ol class="steps">
+<li><b data-t="s1">Dajesz ogłoszenie</b><span data-t="s1b">Zawód, miejsce, oczekiwana stawka i kilka zdań o sobie. Bez CV.</span></li>
+<li><b data-t="s2">Pracodawca Cię znajduje</b><span data-t="s2b">Klika kraj, region i miasto na mapie albo filtruje ogłoszenia według branży.</span></li>
+<li><b data-t="s3">Odzywa się do Ciebie</b><span data-t="s3b">Odrywa pasek z kontaktem i dzwoni lub pisze bezpośrednio, bez pośrednika.</span></li>
+</ol></div></section>
+<section class="band safe"><div class="in">
+<h2 data-t="safe">Zanim się umówisz</h2>
+<ul><li data-t="t1">Nie płać za ofertę pracy, szkolenie wstępne ani „rezerwację miejsca”.</li>
+<li data-t="t2">Nie wysyłaj skanu dowodu ani danych do banku, zanim nie sprawdzisz firmy.</li>
+<li data-t="t3">Przy wyjeździe za granicę poproś o umowę na piśmie i podaj bliskim adres pracy.</li></ul>
+</div></section>
+</div>
+</main>
+<footer class="band"><div class="in"><div class="big">I WANT<br>WORK</div><p data-t="foot">Tablica ogłoszeń ludzi, którzy chcą pracować. W każdym kraju i w każdym zawodzie.</p></div></footer>
+
+<style>
+dialog{width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:0;border-radius:4px;padding:clamp(20px,4vw,34px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0b0c0ed0}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:18px}.w{grid-column:1/-1}
+.f small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:4px}
+.trio{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:8px}
+@media(max-width:480px){.f>label:not(.w){grid-column:1/-1}}
+.act{display:flex;flex-wrap:wrap;gap:12px}.err{color:light-dark(#a01c08,#ff9d8a);font-weight:500}
+#view{background:var(--paper);color:var(--pi)}#view h2{overflow-wrap:anywhere}
+#view dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0}#view dt{font-weight:500}#view dd{margin:0;overflow-wrap:anywhere}
+#vab{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:20px}
+#view .b.g{color:var(--pi)}
+.tear{background:#fff;border-top:2px dashed var(--pi);padding:14px 16px;margin-bottom:16px;font-size:20px;font-weight:700;overflow-wrap:anywhere;animation:tear .35s ease-out}.tear a{color:#8f3500}
+@keyframes tear{from{transform:translateY(-14px) rotate(-2deg)}}
+</style>
+<dialog id="edit" aria-labelledby="eh"><h2 id="eh" data-t="eh">Twoje ogłoszenie</h2>
+<form id="form" class="f" novalidate>
+<label class="w"><span data-t="fJob">Zawód lub praca, której szukasz</span><input id="job" maxlength="70"></label>
+<label><span data-t="fName">Imię</span><input id="name" maxlength="40" autocomplete="given-name"></label>
+<label><span data-t="fCat">Branża</span><select id="acat" class="cats"></select></label>
+<label><span data-t="fCountry">Kraj</span><select id="country" class="ctry"></select></label>
+<label><span data-t="fReg">Region</span><select id="rg"></select></label>
+<label><span data-t="fCity">Miasto</span><input id="city" maxlength="60" list="towns" autocomplete="off"><datalist id="towns"></datalist></label>
+<label class="w"><span data-t="fScope">Gdzie chcesz pracować</span><select id="scope"></select><small data-t="scHint">Od tego zależy kolor pinezki na mapie.</small></label>
+<div class="w" id="tow" hidden><span id="tol" data-t="fTo" style="font-size:14px;font-weight:500">Kraje, w których chcesz pracować</span><div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))"><select id="to1" class="ctry" aria-labelledby="tol"></select><select id="to2" class="ctry" aria-labelledby="tol"></select><select id="to3" class="ctry" aria-labelledby="tol"></select></div></div>
+<label class="c w"><input type="checkbox" id="remote"><span data-t="rem">Praca zdalna</span></label>
+<label><span data-t="fType">Wymiar pracy</span><select id="type"></select></label>
+<label id="seatw"><span data-t="fSeats">Liczba miejsc</span><input id="seats" inputmode="numeric" maxlength="4"></label>
+<label><span data-t="fLangs">Języki, które znasz</span><input id="langs" maxlength="80"></label>
+<div class="w"><span id="payl" data-t="fPay" style="font-size:14px;font-weight:500">Oczekiwana stawka (nieobowiązkowo)</span><div class="trio"><input id="pay" inputmode="numeric" maxlength="9" aria-labelledby="payl"><select id="cur" aria-label="Currency"></select><select id="per" aria-labelledby="payl"></select></div></div>
+<label class="w"><span data-t="fAbout">Co umiesz i czego szukasz</span><textarea id="about" rows="4" maxlength="800"></textarea></label>
+<label class="w"><span data-t="fContact">E-mail lub telefon</span><input id="contact" maxlength="90"><small data-t="cHint">Zobaczy go każdy, kto otworzy ogłoszenie. Najlepiej podaj osobny adres do szukania pracy.</small></label>
+<label class="c w"><input type="checkbox" id="ok"><span data-t="agree">Mam ukończone 18 lat i zgadzam się na publikację tych danych. Mogę je w każdej chwili usunąć.</span></label>
+<p class="err w" id="err" role="alert" hidden></p>
+<div class="w act"><button class="b" id="save" data-t="pub">Opublikuj</button><button type="button" class="b g" id="ecl" data-t="close">Zamknij</button><button type="button" class="txt" id="del" data-t="del" hidden>Usuń ogłoszenie</button></div>
+</form></dialog>
+<dialog id="mylist" aria-labelledby="mlh"><h2 id="mlh" data-t="mine">Moje oferty</h2><div id="mls"></div><div class="act"><button class="b" id="mln" data-t="addn">Dodaj kolejną ofertę</button><button class="b g" id="mlc" data-t="close">Zamknij</button></div></dialog>
+<style>#mls{margin:14px 0 20px}#mls button{display:block;width:100%;text-align:start;min-height:52px;padding:8px 0;background:none;border:0;border-bottom:1px solid var(--line);font-weight:700;cursor:pointer}#mls span{display:block;font-weight:400;color:var(--soft)}</style>
+<dialog id="view" aria-labelledby="vh"><h2 id="vh" dir="auto"></h2><dl id="vdl"></dl><p id="vab" dir="auto"></p>
+<div class="tear" id="vct" hidden></div>
+<p data-t="fr3" style="font-weight:500;margin-bottom:12px">Kontakt jest bezpłatny dla pracodawcy.</p>
+<div class="act"><button class="b" id="vtear" data-t="tear">Oderwij kontakt</button><button class="b g" id="vcl" data-t="close">Zamknij</button></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),L=['pl','en','de','es'];
+const T={
+demo:['Wersja pokazowa: możesz przeglądać mapę i przykłady, ale dodawanie wpisów jeszcze nie działa.','Demo version: you can browse the map and examples, but posting does not work yet.','Demoversion: Karte und Beispiele kannst du ansehen, Einträge aufgeben geht noch nicht.','Versión de muestra: puedes ver el mapa y los ejemplos, pero aún no se puede publicar.'],
+e7:['Masz już 10 ofert. Usuń jedną, aby dodać nową.','You already have 10 offers. Delete one to add another.','Du hast schon 10 Angebote. Lösche eins, um ein neues hinzuzufügen.','Ya tienes 10 ofertas. Borra una para añadir otra.'],
+e1H:['Uzupełnij stanowisko, firmę, branżę, kraj i opis.','Fill in the job, company, field, country and description.','Fülle Stelle, Firma, Branche, Land und Beschreibung aus.','Completa puesto, empresa, sector, país y descripción.'],
+goneH:['Oferta usunięta.','Offer deleted.','Angebot gelöscht.','Oferta borrada.'],
+savedH:['Opublikowano. Twoją ofertę widzą teraz szukający pracy na swojej stronie. Poniżej są kandydaci.','Published. Job seekers can now see your offer on their page. Candidates are below.','Veröffentlicht. Arbeitsuchende sehen dein Angebot jetzt auf ihrer Seite. Unten stehen Bewerber.','Publicado. Quienes buscan trabajo ya ven tu oferta en su página. Abajo hay candidatos.'],
+delH:['Usuń ofertę','Delete offer','Angebot löschen','Borrar oferta'],
+agreeH:['Mogę wystawić ofertę w imieniu tej firmy i zgadzam się na publikację tych danych. Mogę je w każdej chwili usunąć.','I may post for this company and agree to these details being published. I can delete them at any time.','Ich darf für diese Firma inserieren und stimme der Veröffentlichung zu. Ich kann die Daten jederzeit löschen.','Puedo publicar en nombre de esta empresa y acepto que se publiquen estos datos. Puedo borrarlos cuando quiera.'],
+cHintH:['Zobaczy go każdy, kto otworzy ofertę.','Anyone who opens the offer can see it.','Jeder, der das Angebot öffnet, sieht das.','Lo verá cualquiera que abra la oferta.'],
+fAboutH:['Opis pracy i wymagania','The job and what you need','Aufgaben und Anforderungen','El trabajo y los requisitos'],
+fPayH:['Stawka (nieobowiązkowo)','Pay (optional)','Lohn (freiwillig)','Sueldo (opcional)'],
+fLangsH:['Wymagane języki','Languages needed','Benötigte Sprachen','Idiomas necesarios'],
+vLangsH:['Języki','Languages','Sprachen','Idiomas'],
+vLangs:['Wymagane języki','Languages needed','Benötigte Sprachen','Idiomas necesarios'],
+fScopeH:['Kogo zapraszasz','Who can apply','Wer sich melden kann','Quién puede presentarse'],
+vSeats:['Liczba miejsc','Openings','Stellen','Plazas'],
+fSeats:['Liczba miejsc (nieobowiązkowo)','Number of openings (optional)','Anzahl der Stellen (freiwillig)','Número de plazas (opcional)'],
+ehH:['Twoja oferta pracy','Your job offer','Dein Stellenangebot','Tu oferta de trabajo'],
+t3H:['Podaj prawdziwą stawkę, miejsce i warunki pracy.','State the real pay, place and working conditions.','Nenne den echten Lohn, Ort und die Arbeitsbedingungen.','Indica el sueldo, el lugar y las condiciones reales.'],
+t2H:['Nie proś o skan dowodu ani dane do banku przed podpisaniem umowy.','Do not ask for ID scans or bank details before a contract is signed.','Verlange vor Vertragsschluss keine Ausweiskopie und keine Bankdaten.','No pidas copia del documento ni datos bancarios antes de firmar el contrato.'],
+t1H:['Nie pobieraj od kandydatów żadnych opłat.','Never charge candidates any fee.','Verlange von Bewerbern kein Geld.','No cobres nada a los candidatos.'],
+safeH:['Uczciwa oferta','A fair offer','Ein faires Angebot','Una oferta honesta'],
+s3bH:['Ty odzywasz się do kandydata albo kandydat do Ciebie, bez pośrednika.','You contact the candidate or they contact you, with no middleman.','Du meldest dich beim Bewerber oder er bei dir, ohne Vermittler.','Tú contactas a la persona o ella a ti, sin intermediarios.'],
+s3H:['Rozmawiacie bezpośrednio','You talk directly','Ihr sprecht direkt','Habláis directamente'],
+s2bH:['Klikasz kraj, region i miasto i widzisz, kto tam szuka pracy.','Click a country, region and city to see who is looking for work there.','Klick auf Land, Region und Stadt und sieh, wer dort Arbeit sucht.','Pulsa país, región y ciudad y ves quién busca trabajo allí.'],
+s2H:['Szukasz na mapie','You search the map','Du suchst auf der Karte','Buscas en el mapa'],
+s1bH:['Stanowisko, miejsce, stawka i wymagania. Możesz mieć do 10 ofert naraz.','Job, place, pay and requirements. You can have up to 10 offers at once.','Stelle, Ort, Lohn und Anforderungen. Bis zu 10 Angebote gleichzeitig.','Puesto, lugar, sueldo y requisitos. Puedes tener hasta 10 ofertas a la vez.'],
+s1H:['Dodajesz ofertę','You post an offer','Du gibst ein Angebot auf','Publicas una oferta'],
+howH:['Od oferty do rozmowy','From offer to interview','Vom Angebot zum Gespräch','De la oferta a la entrevista'],
+emptyH:['Nikt jeszcze nie szuka tu pracy.','Nobody is looking for work here yet.','Hier sucht noch niemand Arbeit.','Aquí aún nadie busca trabajo.'],
+noneH:['Brak ogłoszeń dla tych filtrów. Zmień kraj lub branżę.','No ads match these filters. Try another country or field.','Keine Anzeigen für diese Filter. Ändere Land oder Branche.','Ningún anuncio con estos filtros. Prueba otro país o sector.'],
+seeH:['Zobacz ogłoszenie','See the ad','Anzeige ansehen','Ver anuncio'],
+exnH:['Te ogłoszenia to przykłady, a osoby są zmyślone. Znikną, gdy pojawi się pierwsze prawdziwe ogłoszenie.','These ads are examples and the people are made up. They disappear once the first real ad is posted.','Diese Anzeigen sind Beispiele, die Personen sind erfunden. Sie verschwinden mit der ersten echten Anzeige.','Estos anuncios son ejemplos y las personas son inventadas. Desaparecen con el primer anuncio real.'],
+matchH:['Pokaż osoby pasujące do oferty','Show people who match my offer','Passende Personen zeigen','Ver personas que encajan'],
+match:['Pokaż pasujące do mojego ogłoszenia','Show matches for my ad','Passende zu meiner Anzeige','Ver las que encajan conmigo'],
+addn:['Dodaj kolejną ofertę','Add another offer','Weiteres Angebot','Añadir otra oferta'],
+mineH:['Moje oferty','My offers','Meine Angebote','Mis ofertas'],
+addH:['Dodaj ofertę pracy','Post a job offer','Stelle ausschreiben','Publicar oferta'],
+h2H:['Ludzie gotowi do pracy','People ready to work','Menschen, die arbeiten wollen','Personas listas para trabajar'],
+goH:['Dokończ ofertę','Finish your offer','Angebot fertigstellen','Terminar la oferta'],
+vNameH:['Imię','First name','Vorname','Nombre'],
+vName:['Firma','Company','Firma','Empresa'],
+fNameH:['Firma','Company','Firma','Empresa'],
+pJobH:['np. spawacz, kelnerka','e.g. welder, waiter','z. B. Schweißer, Kellnerin','p. ej. soldador, camarera'],
+fJobH:['Kogo szukasz','Who you are looking for','Wen du suchst','A quién buscas'],
+lookH:['Zobacz szukających pracy','See people looking for work','Arbeitsuchende ansehen','Ver quién busca trabajo'],
+fr3H:['Kontakt jest bezpłatny dla pracodawcy.','Contact is free for employers.','Der Kontakt ist für Arbeitgeber kostenlos.','El contacto es gratis para las empresas.'],
+fr2H:['Dla szukających pracy też wszystko jest za darmo.','Everything is free for job seekers too.','Auch für Arbeitsuchende ist alles kostenlos.','Para quien busca trabajo también es todo gratis.'],
+fr1H:['Pracodawca nic nie płaci za ofertę ani za kontakt.','Employers pay nothing for an offer or for contact.','Arbeitgeber zahlen nichts für Angebot und Kontakt.','La empresa no paga por la oferta ni por el contacto.'],
+leadH:['Dodaj ofertę, a zobaczą ją szukający pracy. Możesz też od razu przejrzeć ich ogłoszenia na mapie i sam się odezwać.','Post an offer and job seekers will see it. You can also browse their ads on the map right away and contact them yourself.','Gib ein Angebot auf, und Arbeitsuchende sehen es. Du kannst auch gleich ihre Anzeigen auf der Karte ansehen und dich melden.','Publica una oferta y la verán quienes buscan trabajo. También puedes mirar ya sus anuncios en el mapa y escribirles.'],
+h1H:['Znajdź ludzi, którzy chcą pracować','Find people who want to work','Finde Menschen, die arbeiten wollen','Encuentra gente que quiere trabajar'],
+hf:['Za darmo dla obu stron. Ogłoszenia, oferty i kontakt nic nie kosztują.','Free for both sides. Ads, offers and contact cost nothing.','Kostenlos für beide Seiten. Anzeigen, Angebote und Kontakt kosten nichts.','Gratis para ambas partes. Anuncios, ofertas y contacto no cuestan nada.'],
+he:['Dodaj ofertę pracy i znajdź na mapie ludzi gotowych do pracy.','Post a job offer and find people ready to work on the map.','Gib ein Stellenangebot auf und finde auf der Karte Menschen, die arbeiten wollen.','Publica una oferta y encuentra en el mapa gente lista para trabajar.'],
+hw:['Dodaj swoje ogłoszenie i przeglądaj oferty pracodawców na mapie.','Post your own ad and browse employers’ offers on the map.','Gib deine Anzeige auf und sieh dir Stellenangebote auf der Karte an.','Publica tu anuncio y mira las ofertas de las empresas en el mapa.'],
+hh:['Ludzie szukają pracy, firmy szukają ludzi','People look for work, companies look for people','Menschen suchen Arbeit, Firmen suchen Menschen','La gente busca trabajo, las empresas buscan gente'],
+th:['Szukam pracownika','I want workers','Ich suche Personal','Busco personal'],
+tw:['Szukam pracy','I want work','Ich suche Arbeit','Busco trabajo'],
+h1:['Powiedz światu, że chcesz pracować','Tell the world you want to work','Sag der Welt, dass du arbeiten willst','Dile al mundo que quieres trabajar'],
+lead:['Tutaj to Ty dajesz ogłoszenie. Napisz, co umiesz i gdzie chcesz pracować, a pracodawcy odezwą się do Ciebie.','Here you are the one placing the ad. Say what you can do and where you want to work, and employers contact you.','Hier gibst du die Anzeige auf. Schreib, was du kannst und wo du arbeiten willst, und Arbeitgeber melden sich bei dir.','Aquí el anuncio lo pones tú. Escribe qué sabes hacer y dónde quieres trabajar, y las empresas te contactan.'],
+fr1:['Całkowicie za darmo dla szukających pracy.','Completely free for people looking for work.','Völlig kostenlos für Arbeitsuchende.','Totalmente gratis para quien busca trabajo.'],
+fr2:['Pracodawca też nic nie płaci za kontakt.','Employers pay nothing to contact you either.','Auch Arbeitgeber zahlen nichts für den Kontakt.','Las empresas tampoco pagan por contactarte.'],
+fr3:['Odpowiedź na ofertę jest bezpłatna.','Replying to an offer is free.','Die Antwort auf ein Angebot ist kostenlos.','Responder a una oferta es gratis.'],
+look:['Zobacz oferty pracy','See job offers','Stellenangebote ansehen','Ver ofertas de trabajo'],
+fJob:['Zawód lub praca, której szukasz','Your trade or the job you want','Beruf oder gesuchte Arbeit','Tu oficio o el trabajo que buscas'],
+pJob:['np. spawacz, opiekunka','e.g. welder, carer','z. B. Schweißer, Pflegerin','p. ej. soldador, cuidadora'],
+fName:['Imię','First name','Vorname','Nombre'],
+fCountry:['Kraj','Country','Land','País'],
+go:['Dokończ ogłoszenie','Finish your ad','Anzeige fertigstellen','Terminar el anuncio'],
+h2:['Oferty pracy','Job offers','Stellenangebote','Ofertas de trabajo'],
+add:['Dodaj swoje ogłoszenie','Post your ad','Anzeige aufgeben','Publicar mi anuncio'],
+mine:['Moje ogłoszenie','My ad','Meine Anzeige','Mi anuncio'],
+sQ:['Szukaj','Search','Suche','Buscar'],
+pQ:['zawód, miasto, język','job, city, language','Beruf, Stadt, Sprache','oficio, ciudad, idioma'],
+fCat:['Branża','Field','Branche','Sector'],
+all:['Wszystkie','All','Alle','Todos'],
+choose:['Wybierz','Choose','Auswählen','Elegir'],
+rem:['Praca zdalna','Remote work','Arbeit aus der Ferne','Trabajo a distancia'],
+clr:['Wyczyść filtry','Clear filters','Filter löschen','Borrar filtros'],
+ex:['Przykład','Example','Beispiel','Ejemplo'],
+exn:['Te oferty to przykłady, a firmy są zmyślone. Znikną, gdy pojawi się pierwsza prawdziwa oferta.','These offers are examples and the companies are made up. They disappear once the first real offer is posted.','Diese Angebote sind Beispiele, die Firmen sind erfunden. Sie verschwinden mit dem ersten echten Angebot.','Estas ofertas son ejemplos y las empresas son inventadas. Desaparecen con la primera oferta real.'],
+fail:['Nie udało się wczytać ogłoszeń. Odśwież stronę lub zaloguj się. Poniżej widać przykłady.','The ads could not be loaded. Refresh the page or sign in. Examples are shown below.','Die Anzeigen konnten nicht geladen werden. Lade die Seite neu oder melde dich an. Unten stehen Beispiele.','No se pudieron cargar los anuncios. Recarga la página o inicia sesión. Abajo hay ejemplos.'],
+load:['Wczytywanie ogłoszeń…','Loading ads…','Anzeigen werden geladen…','Cargando anuncios…'],
+none:['Brak ofert dla tych filtrów. Zmień kraj lub branżę.','No offers match these filters. Try another country or field.','Keine Angebote für diese Filter. Ändere Land oder Branche.','Ninguna oferta con estos filtros. Prueba otro país o sector.'],
+see:['Zobacz ofertę','See the offer','Angebot ansehen','Ver oferta'],
+how:['Od ogłoszenia do rozmowy','From ad to interview','Von der Anzeige zum Gespräch','Del anuncio a la entrevista'],
+s1:['Dajesz ogłoszenie','You post an ad','Du gibst eine Anzeige auf','Publicas un anuncio'],
+s1b:['Zawód, miejsce, oczekiwana stawka i kilka zdań o sobie. Bez CV.','Your trade, place, expected pay and a few lines about you. No CV.','Beruf, Ort, Lohnvorstellung und ein paar Sätze über dich. Ohne Lebenslauf.','Oficio, lugar, sueldo esperado y unas líneas sobre ti. Sin currículum.'],
+s2:['Pracodawca Cię znajduje','An employer finds you','Ein Arbeitgeber findet dich','Una empresa te encuentra'],
+s2b:['Klika kraj, region i miasto na mapie i widzi Twoje ogłoszenie.','They click a country, region and city on the map and see your ad.','Er klickt auf der Karte auf Land, Region und Stadt und sieht deine Anzeige.','Pulsa país, región y ciudad en el mapa y ve tu anuncio.'],
+s3:['Sam też odpowiadasz na oferty','You reply to offers too','Du antwortest auch selbst','Tú también respondes'],
+s3b:['Odrywasz pasek z kontaktem przy ofercie i dzwonisz lub piszesz do firmy, bez pośrednika.','Tear off the contact strip on an offer and call or write to the company, with no middleman.','Reiß den Kontaktstreifen am Angebot ab und ruf an oder schreib der Firma, ohne Vermittler.','Arranca la tira de contacto de una oferta y llama o escribe a la empresa, sin intermediarios.'],
+safe:['Zanim się umówisz','Before you agree to meet','Bevor du zusagst','Antes de quedar'],
+t1:['Nie płać za ofertę pracy, szkolenie wstępne ani „rezerwację miejsca”.','Never pay for a job offer, induction training or to “hold a place”.','Zahle nie für ein Jobangebot, eine Einarbeitung oder eine „Platzreservierung“.','No pagues por una oferta, una formación inicial ni para «reservar plaza».'],
+t2:['Nie wysyłaj skanu dowodu ani danych do banku, zanim nie sprawdzisz firmy.','Do not send a scan of your ID or bank details before you have checked the company.','Schicke keine Ausweiskopie und keine Bankdaten, bevor du die Firma geprüft hast.','No envíes copia de tu documento ni datos bancarios antes de comprobar la empresa.'],
+t3:['Przy wyjeździe za granicę poproś o umowę na piśmie i podaj bliskim adres pracy.','Going abroad? Ask for a written contract and give your family the work address.','Bei Arbeit im Ausland: Verlange einen schriftlichen Vertrag und gib Angehörigen die Adresse.','Si te vas al extranjero, pide un contrato por escrito y da la dirección a tu familia.'],
+foot:['Tablica ogłoszeń ludzi, którzy chcą pracować, i firm, które szukają ludzi.','A notice board for people who want to work and companies looking for people.','Das schwarze Brett für Arbeitsuchende und für Firmen, die Personal suchen.','El tablón de quienes quieren trabajar y de las empresas que buscan gente.'],
+eh:['Twoje ogłoszenie','Your ad','Deine Anzeige','Tu anuncio'],
+fCity:['Miasto','City','Stadt','Ciudad'],
+fReg:['Region','Region','Region','Región'],
+fScope:['Gdzie chcesz pracować','Where you want to work','Wo du arbeiten willst','Dónde quieres trabajar'],
+scHint:['Od tego zależy kolor pinezki na mapie.','This sets the colour of your pin on the map.','Davon hängt die Farbe deiner Nadel auf der Karte ab.','De esto depende el color de tu marca en el mapa.'],
+fTo:['Kraje, w których chcesz pracować (do 3)','Countries you want to work in (up to 3)','Länder, in denen du arbeiten willst (bis zu 3)','Países donde quieres trabajar (hasta 3)'],
+world:['Cały świat','Whole world','Ganze Welt','Todo el mundo'],
+wide:['Cały kraj, chętni z zagranicy','Whole country, from abroad','Ganzes Land, aus dem Ausland','Todo el país, desde el extranjero'],
+noreg:['Bez podanego regionu','No region given','Ohne Region','Sin región'],
+nocity:['Bez podanego miasta','No city given','Ohne Stadt','Sin ciudad'],
+empty:['Nie ma tu jeszcze ofert pracy.','There are no job offers here yet.','Hier gibt es noch keine Angebote.','Aquí aún no hay ofertas.'],
+mload:['Wczytywanie mapy…','Loading map…','Karte wird geladen…','Cargando mapa…'],
+mfail:['Nie udało się wczytać mapy. Odśwież stronę. Lista ogłoszeń działa.','The map could not be loaded. Refresh the page. The ad list still works.','Die Karte konnte nicht geladen werden. Lade die Seite neu. Die Liste funktioniert.','No se pudo cargar el mapa. Recarga la página. La lista funciona.'],
+mapa:['Mapa świata z ogłoszeniami. Strzałki obracają, plus i minus przybliżają.','World map of ads. Arrow keys rotate, plus and minus zoom.','Weltkarte der Anzeigen. Pfeiltasten drehen, Plus und Minus zoomen.','Mapa mundial de anuncios. Las flechas giran, más y menos acercan.'],
+zi:['Przybliż','Zoom in','Vergrößern','Acercar'],
+zo:['Oddal','Zoom out','Verkleinern','Alejar'],
+e6:['Wybierz co najmniej jeden kraj, w którym chcesz pracować.','Choose at least one country you want to work in.','Wähle mindestens ein Land, in dem du arbeiten willst.','Elige al menos un país donde quieras trabajar.'],
+fType:['Wymiar pracy','Hours','Arbeitszeit','Jornada'],
+fLangs:['Języki, które znasz','Languages you speak','Sprachen, die du sprichst','Idiomas que hablas'],
+fPay:['Oczekiwana stawka (nieobowiązkowo)','Expected pay (optional)','Lohnvorstellung (freiwillig)','Sueldo esperado (opcional)'],
+pay:['Stawka','Pay','Lohn','Sueldo'],
+fAbout:['Co umiesz i czego szukasz','What you can do and what you want','Was du kannst und suchst','Qué sabes hacer y qué buscas'],
+fContact:['E-mail lub telefon','Email or phone','E-Mail oder Telefon','Correo o teléfono'],
+cHint:['Zobaczy go każdy, kto otworzy ogłoszenie. Najlepiej podaj osobny adres do szukania pracy.','Anyone who opens the ad can see it. A separate address for job hunting is safest.','Jeder, der die Anzeige öffnet, sieht das. Am besten eine eigene Adresse für die Jobsuche.','Lo verá cualquiera que abra el anuncio. Mejor usa una dirección aparte para buscar trabajo.'],
+agree:['Mam ukończone 18 lat i zgadzam się na publikację tych danych. Mogę je w każdej chwili usunąć.','I am 18 or older and agree to these details being published. I can delete them at any time.','Ich bin mindestens 18 und stimme der Veröffentlichung zu. Ich kann die Daten jederzeit löschen.','Tengo 18 años o más y acepto que se publiquen estos datos. Puedo borrarlos cuando quiera.'],
+pub:['Opublikuj','Publish','Veröffentlichen','Publicar'],
+close:['Zamknij','Close','Schließen','Cerrar'],
+del:['Usuń ogłoszenie','Delete ad','Anzeige löschen','Borrar anuncio'],
+del2:['Na pewno usunąć? Kliknij jeszcze raz','Delete for good? Click again','Wirklich löschen? Noch einmal klicken','¿Borrar? Pulsa otra vez'],
+tear:['Oderwij kontakt','Tear off contact','Kontakt abreißen','Arrancar contacto'],
+noc:['To przykład, więc nie ma kontaktu.','This is an example, so there is no contact.','Das ist ein Beispiel ohne Kontakt.','Es un ejemplo, no hay contacto.'],
+e1:['Uzupełnij zawód, imię, branżę, kraj i opis.','Fill in the job, name, field, country and description.','Fülle Beruf, Vorname, Branche, Land und Beschreibung aus.','Completa oficio, nombre, sector, país y descripción.'],
+e2:['Podaj poprawny e-mail lub numer telefonu z kierunkowym, np. +48…','Enter a valid email or a phone number with country code, e.g. +48…','Gib eine gültige E-Mail oder Telefonnummer mit Vorwahl an, z. B. +48…','Escribe un correo válido o un teléfono con prefijo, p. ej. +48…'],
+e3:['Zaznacz zgodę na publikację.','Tick the box to agree to publication.','Bitte stimme der Veröffentlichung zu.','Marca la casilla para aceptar la publicación.'],
+e4:['Nie zapisano. Zaloguj się albo poproś właściciela strony o prawo do dodawania. Treść ogłoszenia została w formularzu.','Not saved. Sign in, or ask the page owner for permission to post. Your text is still in the form.','Nicht gespeichert. Melde dich an oder bitte den Betreiber um Schreibrechte. Dein Text steht noch im Formular.','No se guardó. Inicia sesión o pide permiso al dueño de la página. Tu texto sigue en el formulario.'],
+e5:['Stawka musi być liczbą.','Pay must be a number.','Der Lohn muss eine Zahl sein.','El sueldo debe ser un número.'],
+saved:['Opublikowano. Twoje ogłoszenie widzą teraz pracodawcy na swojej stronie. Poniżej są oferty dla Ciebie.','Published. Employers can now see your ad on their page. Offers for you are below.','Veröffentlicht. Arbeitgeber sehen deine Anzeige jetzt auf ihrer Seite. Unten stehen Angebote für dich.','Publicado. Las empresas ya ven tu anuncio en su página. Abajo tienes ofertas para ti.'],
+gone:['Ogłoszenie usunięte.','Ad deleted.','Anzeige gelöscht.','Anuncio borrado.']};
+const P=['#ff7a2e','#c6ff00','#a9adb0','#ffb07a','#fff'];
+const C={build:['Budowa i remonty','Construction','Bau','Construcción'],prod:['Produkcja i magazyn','Production and warehouse','Produktion und Lager','Producción y almacén'],trans:['Transport','Transport','Transport','Transporte'],care:['Opieka i zdrowie','Care and health','Pflege und Gesundheit','Cuidados y salud'],food:['Gastronomia i hotele','Food and hotels','Gastronomie und Hotels','Hostelería'],home:['Sprzątanie i dom','Cleaning and home','Reinigung und Haushalt','Limpieza y hogar'],shop:['Handel i obsługa','Retail and service','Handel und Service','Comercio y atención'],office:['Biuro i finanse','Office and finance','Büro und Finanzen','Oficina y finanzas'],it:['IT','IT','IT','Informática'],edu:['Edukacja','Education','Bildung','Educación'],farm:['Rolnictwo i ogrody','Farming and gardens','Landwirtschaft und Garten','Agricultura y jardines'],art:['Media i sztuka','Media and arts','Medien und Kunst','Medios y arte'],other:['Inne','Other','Sonstiges','Otros']};
+const TY={any:['Dowolny','Any','Beliebig','Cualquiera'],full:['Pełny etat','Full time','Vollzeit','Jornada completa'],part:['Część etatu','Part time','Teilzeit','Media jornada'],temp:['Praca sezonowa lub dorywcza','Seasonal or casual','Saison- oder Gelegenheitsarbeit','Temporal o eventual']};
+const SC={home:['W swoim kraju','In their own country','Im eigenen Land','En su país'],both:['W swoim kraju lub za granicą','Own country or abroad','Im eigenen Land oder im Ausland','En su país o en el extranjero'],away:['Tylko za granicą','Only abroad','Nur im Ausland','Solo en el extranjero']};
+const SO={home:['Osoby na miejscu','People living nearby','Menschen vor Ort','Gente de la zona'],both:['Także osoby z zagranicy','People from abroad too','Auch Menschen aus dem Ausland','También gente del extranjero']};
+const PN={work:[['oferta pracy','oferty pracy','ofert pracy'],['job offer','job offers'],['Stellenangebot','Stellenangebote'],['oferta de trabajo','ofertas de trabajo']],hire:[['osoba szuka pracy','osoby szukają pracy','osób szuka pracy'],['person looking for work','people looking for work'],['Person sucht Arbeit','Personen suchen Arbeit'],['persona busca trabajo','personas buscan trabajo']]};
+const PE={hour:['za godzinę','per hour','pro Stunde','por hora'],month:['za miesiąc','per month','pro Monat','al mes'],year:['za rok','per year','pro Jahr','al año']};
+const CUR='EUR USD PLN GBP CHF CZK SEK NOK DKK HUF RON UAH TRY CAD AUD NZD MXN BRL ARS COP INR PKR BDT PHP IDR VND JPY CNY KRW AED SAR EGP NGN KES ZAR'.split(' ');
+const CC='AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR XK KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' ');
+const day=n=>new Date(Date.now()-n*864e5).toISOString();
+const EX=[
+['Spawacz MIG/MAG','Marek','build','PL','Gdynia',54.519,18.532,'both','polski, angielski',28,'EUR','hour','12 lat w stoczni. Czytam rysunek techniczny. Chętnie wyjadę, ale praca w Trójmieście też mi odpowiada.'],
+['Kucharka','Ewa','food','PL','Kraków',50.061,19.937,'home','polski',7200,'PLN','month','Kuchnia polska i włoska, dziesięć lat w restauracjach. Szukam stałej zmiany.'],
+['Magazynier','Tomek','prod','PL','Warszawa',52.23,21.012,'home','polski, angielski',34,'PLN','hour','Uprawnienia na wózki widłowe, obsługa skanerów. Mogę zacząć od zaraz.'],
+['Elektryk','Paweł','build','PL','Wrocław',51.1,17.033,'away','polski, niemiecki',26,'EUR','hour','Instalacje w budynkach i przemyśle. Szukam pracy w Niemczech lub Holandii.',['DE','NL']],
+['Cocinera','Lucía','food','ES','Valencia',39.47,-0.376,'home','español, italiano',1700,'EUR','month','Ocho años en cocina mediterránea, arroces y pescado. Busco un equipo estable, turno de mañana.'],
+['Backend developer','Arjun','it','IN','Pune',18.52,73.855,'home','English, Hindi, Marathi',3200,'USD','month','Six years with Python and PostgreSQL. I can overlap with European hours every day.',0,1],
+['Altenpflegerin','Oksana','care','DE','Leipzig',51.34,12.375,'home','Deutsch, Ukrainisch',0,'','','Erfahrung in der häuslichen Pflege, Führerschein Klasse B. Am liebsten vormittags.'],
+['Truck driver C+E','Samuel','trans','KE','Mombasa',-4.055,39.664,'away','English, Swahili',0,'','','Long-distance driving for nine years, clean record. I would like to work in Poland or the Emirates.',['PL','AE']],
+['Graphic designer','Chloé','art','CA','Montréal',45.509,-73.588,'both','français, English',45,'CAD','hour','Packaging and book covers. Looking for freelance projects of one to three months.',0,1],
+['Pedreiro','João','build','BR','Recife',-8.054,-34.881,'both','português',0,'','','Alvenaria e acabamento, quinze anos de obra. Posso viajar com a equipe.'],
+['English teacher','Grace','edu','ZA','Cape Town',-33.926,18.423,'away','English, Afrikaans',0,'','','Primary school teacher with a TEFL certificate. Hoping to teach in Japan or South Korea.',['JP','KR']],
+['Farm worker','Liam','farm','AU','Toowoomba',-27.561,151.953,'home','English',32,'AUD','hour','Harvest work, tractors and fencing. Available through the season.']
+].map((e,i)=>({kind:'w',job:e[0],name:e[1],cat:e[2],country:e[3],city:e[4],lat:e[5],lng:e[6],scope:e[7],type:'any',langs:e[8],pay:e[9],cur:e[10],per:e[11],about:e[12],to:e[13]||[],remote:!!e[14],ts:day(i/2+1)}));
+const EXO=[
+['Spawacz konstrukcji stalowych','Stalmor (przykład)','build','PL','Gdańsk',54.352,18.649,'both','polski lub angielski',62,'PLN','hour','Spawanie kadłubów metodą MAG, praca na dwie zmiany. Zapewniamy odzież i szkolenie z BHP.',6],
+['Kelnerka lub kelner','Bistro Pod Lipą','food','PL','Kraków',50.061,19.937,'home','polski, angielski',33,'PLN','hour','Restauracja na 40 miejsc, praca od środy do niedzieli. Doświadczenie mile widziane, nauczymy reszty.',2],
+['Operator wózka widłowego','Magazyny Trzy Rampy','prod','PL','Łódź',51.771,19.474,'both','polski, ukraiński',36,'PLN','hour','Magazyn wysokiego składu, uprawnienia UDT. Pomagamy znaleźć mieszkanie.',8],
+['Opiekunka osób starszych','Dom Seniora Jarzębina','care','PL','Poznań',52.407,16.93,'home','polski',6400,'PLN','month','Pełny etat, dyżury dzienne. Mały dom dla 24 mieszkańców.',3],
+['Elektriker','Lichtwerk Montage','build','DE','Hamburg',53.55,9.993,'both','Deutsch oder Englisch',24,'EUR','hour','Installation in Neubauten. Wir helfen bei Wohnung und Anmeldung.',4],
+['Lasser','Havenlas','build','NL','Rotterdam',51.922,4.479,'both','English, Nederlands',27,'EUR','hour','MIG/MAG welding in our shipyard hall, day shift, housing for the first three months.',5],
+['Cocinero o cocinera','Casa Marea','food','ES','Valencia',39.47,-0.376,'home','español',1850,'EUR','month','Cocina de mercado, dos días libres seguidos.',1],
+['Backend developer','Northleaf Tools','it','CA','Toronto',43.7,-79.416,'both','English',95000,'CAD','year','Python and PostgreSQL, small product team. Fully remote is fine.',1,1],
+['Truck driver C+E','Gulf Line Haulage','trans','AE','Dubai',25.077,55.309,'both','English',1900,'USD','month','Regional routes, new trucks, accommodation included.',12],
+['English teacher','Hoshi Language School','edu','JP','Osaka',34.694,135.502,'both','English',270000,'JPY','month','Classes of eight, primary school age. We arrange the visa paperwork.',2],
+['Fruit picker','Blue Gum Orchards','farm','AU','Shepparton',-36.38,145.399,'both','English',31,'AUD','hour','Apple and pear season, February to April. Beds on site.',20],
+['Pedreiro','Construtora Maré Alta','build','BR','Recife',-8.054,-34.881,'home','português',0,'','','Obra residencial de doze andares, contrato de um ano.',7]
+].map((e,i)=>({kind:'o',job:e[0],name:e[1].replace(' (przykład)',''),cat:e[2],country:e[3],city:e[4],lat:e[5],lng:e[6],scope:e[7],type:'any',langs:e[8],pay:e[9],cur:e[10],per:e[11],about:e[12],seats:e[13],remote:!!e[14],ts:day(i/2+1)}));
+let mode='',data={w:null,o:null},st={w:'load',o:'load'},ei=-1;
+let li=0,ads=null,state='load',me=null,db=null,cur=null,msg='';
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+const t=k=>(mode==='hire'&&T[k+'H']||T[k])[li];
+const el=(n,c,x)=>{const e=document.createElement(n);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const S=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+let dn;
+const sel={c:'',r:'',t:''},on={home:true,both:true,away:true},det={};let shown=[],sample=false,G=null;
+const scope=a=>a.kind==='o'?(a.scope==='both'?'both':'home'):has(SC,a.scope)?a.scope:a.move?'both':'home';
+const scs=()=>mode==='hire'?SC:SO,fscs=()=>mode==='hire'?SO:SC;
+const cntw=n=>{const f=PN[mode||'work'][li],p=new Intl.PluralRules(L[li]).select(n);return p==='one'?f[0]:p==='few'?f[1]:f[2]||f[1]};
+const dests=a=>Array.isArray(a.to)?[...new Set(a.to.filter(c=>typeof c==='string'&&/^[A-Z]{2}$/.test(c)))].slice(0,3):[];
+const lands=a=>scope(a)==='away'&&dests(a).length?dests(a):[a.country];
+const geoOk=a=>Number.isFinite(a.lat)&&Number.isFinite(a.lng)&&Math.abs(a.lat)<=90&&Math.abs(a.lng)<=180;
+const bucket=c=>(c.charCodeAt(0)*7+c.charCodeAt(1))%16,packs={};
+function load(c){if(det[c])return Promise.resolve(det[c]);const b=bucket(c);
+ return (packs[b]??=fetch('geo/r'+b+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete packs[b];throw e})).then(p=>{const d=p[c]||{r:[],t:[]};d.f??=d.r.map(x=>({type:'Feature',geometry:x.g}));return det[c]=d})}
+const rname=x=>x[L[li]]||x.n,tname=o=>(li!==1&&o[[4,0,5,6][li]])||o[0];
+const memo=new WeakMap();
+function regOf(a){const d=det[a.country];if(!d||scope(a)==='away')return'';if(memo.has(a))return memo.get(a);
+ let x=d.r.find(x=>x.id===a.rg);if(!x&&geoOk(a)&&window.d3?.geoContains){const i=d.f.findIndex(f=>d3.geoContains(f,[a.lng,a.lat]));x=d.r[i]}
+ const v=x?x.id:'-';memo.set(a,v);return v}
+const dot=k=>el('span','dot '+k);
+const scText=a=>scope(a)==='away'&&dests(a).length?SC.away[li]+': '+dests(a).map(cn).join(', '):(a.kind==='o'?SO:SC)[scope(a)][li];
+const inSel=a=>(!sel.c||lands(a).includes(sel.c))&&(!sel.r||(scope(a)!=='away'&&regOf(a)===sel.r))&&(!sel.t||(S(a.city,60)||'-')===sel.t);
+function go(c='',r='',t='',fly=true){sel.c=c;sel.r=r;sel.t=t;$('ctry').value=c;draw();if(fly)G?.fly();
+ if(c&&!det[c])load(c).then(()=>{if(sel.c===c){draw();if(sel.r&&fly)G?.fly()}}).catch(()=>{})}
+
+const cn=c=>{try{return /^[A-Z]{2}$/.test(c)?dn.of(c):''}catch{return c}};
+const place=a=>[S(a.city,60),cn(a.country)].filter(Boolean).join(', ');
+const pay=a=>{if(!(a.pay>0)||!CUR.includes(a.cur)||!has(PE,a.per))return'';return new Intl.NumberFormat(L[li],{style:'currency',currency:a.cur,maximumFractionDigits:0}).format(a.pay)+' '+PE[a.per][li]};
+const paper=a=>{const i=Object.keys(C).indexOf(a.cat);return P[(i<0?0:i)%P.length]};
+const when=a=>{const d=new Date(a.ts);return isNaN(d)?'':d.toLocaleDateString(L[li],{day:'numeric',month:'long'})};
+const strips=(n,x,off)=>{const d=el('div','strips');d.setAttribute('aria-hidden','true');for(let i=0;i<n;i++)d.append(el('span',i===off?'off':'',x));return d};
+function opts(s,list,first){const v=s.value;s.replaceChildren();if(first!=null)s.append(new Option(first,''));for(const [k,n] of list)s.append(new Option(n,k));s.value=v;if(s.selectedIndex<0)s.selectedIndex=0}
+function hero(){const x=$('qjob').value.trim()||(mode==='hire'?'I want workers':'I want work');$('hs').replaceChildren(...strips(9,x,6).children)}
+function lang(i){li=i;document.documentElement.lang=L[i];$('lang').value=L[i];dn=new Intl.DisplayNames([L[i]],{type:'region'});
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
+ const cs=CC.map(c=>[c,cn(c)]).sort((a,b)=>a[1].localeCompare(b[1],L[i]));
+ document.querySelectorAll('.ctry').forEach(s=>opts(s,cs,s.dataset.all?t('all'):t('choose')));
+ document.querySelectorAll('.cats').forEach(s=>opts(s,Object.entries(C).map(([k,v])=>[k,v[i]]),s.dataset.all?t('all'):t('choose')));
+ opts($('type'),Object.entries(TY).map(([k,v])=>[k,v[i]]));opts($('per'),Object.entries(PE).map(([k,v])=>[k,v[i]]));
+ document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
+ opts($('scope'),Object.entries(fscs()).map(([k,v])=>[k,v[i]]));regs();
+ hero();draw()}
+const mineAd=()=>data.w&&me?data.w.find(a=>a.id===me):null,myJobs=()=>data.o&&me?data.o.filter(a=>a.id===me):[];
+const own=()=>mode==='hire'?myJobs()[ei<0?0:ei]:mineAd();
+function draw(){
+ if(!mode)return;const lk=mode==='hire'?'w':'o';ads=data[lk];state=st[lk];
+ sample=state!=='load'&&!(ads&&ads.length);const src=sample?(lk==='w'?EX:EXO):(ads||[]);
+ const q=$('q').value.trim().toLocaleLowerCase(),c=$('cat').value,r=$('frem').checked;
+ const base=src.filter(a=>(!c||a.cat===c)&&(!r||a.remote)&&(!q||[a.job,a.name,a.city,a.langs,a.about,cn(a.country)].join(' ').toLocaleLowerCase().includes(q)));
+ shown=base.filter(a=>on[scope(a)]);
+ const out=shown.filter(inSel).sort((a,b)=>S(b.ts,30).localeCompare(S(a.ts,30)));
+ side(base.filter(inSel),out);G?.dirty();
+ const has1=mode==='hire'?myJobs().length:mineAd();$('mine').textContent=t(has1?'mine':'add');$('match').hidden=!has1;
+ $('clr').hidden=!(q||c||r||sel.c||!on.home||!on.both||!on.away);
+ $('lh').textContent=state==='load'?t('load'):whereName()+': '+out.length+' '+cntw(out.length);
+ const n=[msg&&t(msg),!window.claude?t('demo')+' '+t('exn'):state==='fail'?t('fail'):sample?t('exn'):''].filter(Boolean).join(' ');
+ $('note').textContent=n;$('note').hidden=!n;
+ const list=$('list');list.replaceChildren();
+ if(!out.length&&state!=='load')list.append(el('p','none',t('none')));
+ out.slice(0,200).forEach((a,i)=>{const d=el('article','ad'),p=el('div','p');d.style.setProperty('--paper',paper(a));
+  if(sample)p.append(el('span','ex',t('ex')));
+  const h=el('h3','',S(a.job,70));h.dir='auto';p.append(h,el('p','who',S(a.name,40)+', '+place(a)));
+  const ab=el('p','ab',S(a.about,800));ab.dir='auto';p.append(ab);
+  const sc=el('p','sc');sc.append(dot(scope(a)),el('span','',scText(a)));p.append(sc,el('p','m',[pay(a),a.remote&&t('rem')].filter(Boolean).join(', ')));
+  const b=el('button','',t('see'));b.type='button';b.setAttribute('aria-label',t('see')+': '+S(a.job,70));b.onclick=()=>view(a,sample);p.append(b);
+  d.append(p,strips(7,S(a.name,40),(i*3+2)%7));list.append(d)})}
+const regName=()=>{const x=det[sel.c]?.r.find(x=>x.id===sel.r);return x?rname(x):sel.r==='-'?t('noreg'):sel.r};
+const whereName=()=>sel.t?(sel.t==='-'?t('nocity'):sel.t):sel.r?regName():sel.c?cn(sel.c):t('world');
+function side(base,out){
+ const cr=$('crumb');cr.replaceChildren();const add=(x,f)=>{if(cr.childNodes.length)cr.append(el('span','','›'));const b=el('button','txt',x);b.type='button';b.onclick=f;cr.append(b)};
+ if(sel.c)add(t('world'),()=>go());if(sel.r)add(cn(sel.c),()=>go(sel.c));if(sel.t)add(regName(),()=>go(sel.c,sel.r));cr.hidden=!sel.c;
+ $('where').textContent=whereName();$('num').replaceChildren(el('b','',out.length),cntw(out.length));
+ const lg=$('leg');lg.replaceChildren(...Object.keys(scs()).map(k=>{const b=el('button');b.type='button';b.setAttribute('aria-pressed',on[k]);b.append(dot(k),scs()[k][li],el('b','',base.filter(a=>scope(a)===k).length));b.onclick=()=>{on[k]=!on[k];draw();$('leg').children[Object.keys(scs()).indexOf(k)].focus()};return b}));
+ const m=new Map(),inc=(k,n,f)=>{const o=m.get(k)||{n,f,v:0};o.v++;m.set(k,o)};
+ for(const a of out){
+  if(!sel.c)for(const c of lands(a))inc(c,cn(c),()=>go(c));
+  else if(!sel.r){if(scope(a)==='away')inc('*',t('wide'),null);else{const r=regOf(a),x=det[sel.c]?.r.find(x=>x.id===r);if(r)inc(r,x?rname(x):t('noreg'),()=>go(sel.c,r))}}
+  else if(!sel.t){const c=S(a.city,60)||'-';inc(c,c==='-'?t('nocity'):c,()=>go(sel.c,sel.r,c))}}
+ const ul=$('sub');ul.replaceChildren(...[...m.values()].sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n)).map(o=>{const l=el('li'),b=el('button');b.type='button';b.append(o.n,el('b','',o.v));b.onclick=o.f||(()=>$('ads').scrollIntoView());l.append(b);return l}));
+ if(!out.length&&state!=='load'){const l=el('li');l.append(el('p','',t('empty')));ul.append(l)}}
+function view(a,sample){cur={a,sample};$('view').style.setProperty('--paper',paper(a));$('vh').textContent=S(a.job,70);
+ const dl=$('vdl');dl.replaceChildren();
+ for(const [k,v] of [[t('vName'),S(a.name,40)],[t('fCountry'),place(a)],[t('fCat'),has(C,a.cat)?C[a.cat][li]:''],[t('fType'),has(TY,a.type)?TY[a.type][li]:''],[t('vLangs'),S(a.langs,80)],[t('vSeats'),a.seats>0?String(Math.floor(a.seats)):''],[t('pay'),pay(a)],[t('fScope'),scText(a)],['',a.remote?t('rem'):''],['',when(a)]])if(v)dl.append(el('dt','',k),el('dd','',v));
+ $('vab').textContent=S(a.about,800);$('vct').hidden=true;$('vtear').hidden=false;$('view').showModal()}
+const isMail=c=>/^[^\s@<>?&]+@[^\s@<>?&]+\.[^\s@<>?&]{2,}$/.test(c),isTel=c=>/^\+?[\d\s()-]{7,20}$/.test(c)&&c.replace(/\D/g,'').length>=7;
+$('vtear').onclick=()=>{const c=S(cur.a.contact,90),v=$('vct');v.replaceChildren();
+ if(cur.sample||!c)v.textContent=t('noc');
+ else if(isMail(c)||isTel(c)){const l=el('a','',c);l.href=isMail(c)?'mailto:'+c:'tel:'+c.replace(/[^\d+]/g,'');v.append(l)}else v.textContent=c;
+ v.hidden=false;$('vtear').hidden=true};
+$('vcl').onclick=()=>$('view').close();
+
+const F=['job','name','acat','country','rg','city','scope','to1','to2','to3','remote','seats','type','langs','pay','cur','per','about','contact'];
+const val=e=>e.type==='checkbox'?e.checked:e.value;
+const read=()=>Object.fromEntries(F.map(i=>[i,val($(i))]));
+const fill=d=>F.forEach(i=>{if(d&&d[i]!=null){const e=$(i);if(e.type==='checkbox')e.checked=!!d[i];else e.value=d[i];if(e.tagName==='SELECT'&&e.selectedIndex<0)e.selectedIndex=0}});
+let wantRg='';
+function regs(){const c=$('country').value,s=$('rg');const keep=s.value||wantRg;
+ const put=d=>{if($('country').value!==c)return;opts(s,(d?.r||[]).map(x=>[x.id,rname(x)]).sort((a,b)=>a[1].localeCompare(b[1],L[li])),t('choose'));s.value=keep;if(s.selectedIndex<0)s.selectedIndex=0;else wantRg='';towns()};
+ if(!c){put(null);return}put(det[c]);if(!det[c])load(c).then(put).catch(()=>{});}
+function towns(){const d=det[$('country').value],i=d?d.r.findIndex(x=>x.id===$('rg').value):-1;$('towns').replaceChildren(...(d?d.t:[]).filter(o=>i<0||o[3]===i).slice(0,400).map(o=>{const e=el('option');e.value=tname(o);return e}))}
+const tos=()=>{$('tow').hidden=$('scope').value!=='away'};
+$('country').addEventListener('change',()=>{$('rg').value='';wantRg='';regs()});$('rg').addEventListener('change',towns);$('scope').addEventListener('change',tos);
+const sync=d=>{fill(d);wantRg=d&&S(d.rg,60)||'';regs();tos()};
+const say=k=>{$('err').hidden=!k;$('err').textContent=k?t(k):''};
+let armed=false,clean=false;
+function edit(ix=-1){ei=ix;const a=mode==='hire'?(ix<0?null:myJobs()[ix]):mineAd();msg='';say();armed=false;$('del').textContent=t('del');$('del').hidden=!a;
+ if(a){const d=dests(a);sync({...a,scope:scope(a),to1:d[0]||'',to2:d[1]||'',to3:d[2]||'',acat:a.cat,pay:a.pay||'',seats:a.seats||''})}else if(mode==='hire'&&clean){$('form').reset();sync(dr())}clean=false;
+ regs();tos();
+ if(!window.claude){say('demo');$('save').disabled=true;$('form').prepend($('err'))}
+ $('edit').showModal()}
+$('mine').onclick=()=>{const l=mode==='hire'?myJobs():[];if(!l.length)return edit();
+ $('mls').replaceChildren(...l.map((a,i)=>{const b=el('button','',S(a.job,70));b.type='button';b.append(el('span','',place(a)));b.onclick=()=>{$('mylist').close();clean=true;edit(i)};return b}));$('mylist').showModal()};
+$('mln').onclick=()=>{$('mylist').close();clean=true;edit()};$('mlc').onclick=()=>$('mylist').close();
+$('match').onclick=()=>{const a=mode==='hire'?myJobs()[0]:mineAd();if(!a)return;$('cat').value=a.cat;if($('cat').selectedIndex<0)$('cat').value='';go(lands(a)[0]);$('map').scrollIntoView()};
+$('look').onclick=()=>$('map').scrollIntoView();
+$('ecl').onclick=()=>$('edit').close();
+$('quick').onsubmit=e=>{e.preventDefault();edit();for(const [a,b] of [['qjob','job'],['qname','name'],['qcountry','country']])if($(a).value)$(b).value=$(a).value;regs();draft()};
+const dk=()=>mode==='hire'?'iww-draft-h':'iww-draft';const dr=()=>{try{return JSON.parse(store.get(dk()))||{}}catch{return{}}};
+const draft=()=>{if(mode==='hire'?ei<0:!mineAd())store.set(dk(),JSON.stringify(read()))};
+$('form').oninput=draft;
+$('form').onsubmit=async e=>{e.preventDefault();const f=read();for(const k in f)if(typeof f[k]==='string')f[k]=f[k].trim();
+ const n=f.pay?Number(f.pay.replace(/\s/g,'').replace(',','.')):0;
+ if(!f.job||!f.name||!f.acat||!f.country||!f.about)return say('e1');
+ if(!(n>=0))return say('e5');
+ const to=[...new Set([f.to1,f.to2,f.to3].filter(Boolean))];if(f.scope==='away'&&!to.length)return say('e6');
+ if(!isMail(f.contact)&&!isTel(f.contact))return say('e2');
+ if(!$('ok').checked)return say('e3');
+ if(!db||!me)return say('e4');if(mode==='hire'&&ei<0&&myJobs().length>9)return say('e7');
+ say();$('save').disabled=true;
+ f.city=f.city.charAt(0).toLocaleUpperCase()+f.city.slice(1);
+ const {acat,to1,to2,to3,seats,...r}=f,H=mode==='hire',old=H?(ei<0?null:myJobs()[ei]):mineAd(),bare=({id,ix,kind,...x})=>x;
+ const d=await load(f.country).catch(()=>null),low1=x=>String(x||'').toLocaleLowerCase();let ri=d?d.r.findIndex(x=>x.id===f.rg):-1;
+ const tw=d&&f.city?d.t.find(o=>(ri<0||o[3]===ri)&&[o[0],o[4],o[5],o[6]].some(n=>low1(n)===low1(f.city))):null;if(tw&&ri<0)ri=tw[3];
+ const spot=tw?{lat:tw[1],lng:tw[2]}:ri>=0?{lat:d.r[ri].at[1],lng:d.r[ri].at[0]}:{};
+ try{const doc={...r,...spot,rg:ri>=0?d.r[ri].id:'',to:f.scope==='away'?to:[],cat:acat,pay:n,ts:old&&S(old.ts,30)||new Date().toISOString()};
+  if(H){doc.seats=Math.max(0,parseInt(seats,10)||0);delete doc.to;const l=myJobs().map(bare);ei<0?l.push(doc):l[ei]=doc;await db.doc('jobs/'+me).set({offers:l})}else await db.doc('ads/'+me).set(doc);
+  if(!H||ei<0)store.set(dk(),null);if(H)$('form').reset();$('ok').checked=false;msg='saved';$('edit').close();draw();$('ads').scrollIntoView()}
+ catch{say('e4')}finally{$('save').disabled=false}};
+$('del').onclick=async()=>{if(!armed){armed=true;$('del').textContent=t('del2');return}
+ try{if(mode==='hire'){const l=myJobs().filter((a,i)=>i!==ei).map(({id,ix,kind,...x})=>x);await(l.length?db.doc('jobs/'+me).set({offers:l}):db.doc('jobs/'+me).delete())}else await db.doc('ads/'+me).delete();$('form').reset();tos();regs();msg='gone';$('edit').close();draw()}catch{say('e4')}};
+for(const i of ['q','cat','frem'])$(i).addEventListener('input',draw);
+$('ctry').addEventListener('input',()=>go($('ctry').value));
+$('clr').onclick=()=>{for(const i of ['q','cat'])$(i).value='';$('frem').checked=false;on.home=on.both=on.away=true;go()};
+$('qjob').addEventListener('input',hero);
+$('lang').onchange=e=>{const i=L.indexOf(e.target.value);store.set('iww-lang',L[i]);lang(i)};
+CUR.forEach(c=>$('cur').append(new Option(c,c)));
+const want=[store.get('iww-lang'),...(navigator.languages||[])].map(x=>L.indexOf(String(x||'').slice(0,2))).find(i=>i>=0);
+function route(){const h=location.hash.slice(1),m=h==='work'||h==='hire'?h:'';if(m===mode&&document.body.dataset.mode!=null)return;
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close());mode=m;document.body.dataset.mode=m;$('home').hidden=!!m;$('app').hidden=!m;msg='';ei=-1;clean=false;
+ document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+m?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('bw').textContent=m==='hire'?'WORKERS':'WORK';$('seatw').hidden=m!=='hire';$('qname').autocomplete=$('name').autocomplete=m==='hire'?'organization':'given-name';
+ for(const i of ['q','cat','qjob','qname'])$(i).value='';$('frem').checked=false;on.home=on.both=on.away=true;sel.c=sel.r=sel.t='';
+ lang(li);if(m){$('form').reset();sync(dr());go()}scrollTo(0,0)}
+lang(want??1);$('s1').replaceChildren(...strips(9,'I want work',6).children);$('s2').replaceChildren(...strips(9,'I want workers',2).children);
+addEventListener('hashchange',route);route();
+const Q=['qjob','qname','qcountry'],hot=window.claude?.hot;
+hot?.snapshot?.(()=>({m:mode,e:ei,f:read(),q:Q.map(i=>$(i).value),o:$('edit').open,s:{...sel}}));
+const back=d=>{if(!d||!d.f||!d.m)return;if(mode!==d.m){history.replaceState(null,'','#'+d.m);route()}ei=d.e??-1;sync(d.f);if(d.s?.c)go(d.s.c,d.s.r,d.s.t);Q.forEach((i,n)=>$(i).value=d.q?.[n]??'');hero();if(d.o&&!$('edit').open)$('edit').showModal()};
+hot?.ready?hot.ready(back):back(hot?.data);
+
+function globe(){
+ const box=$('globe'),ov=$('ov'),x=ov.getContext('2d'),gc=$('gl'),gl=gc.getContext('webgl',{alpha:false,antialias:false});
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,RAD=Math.PI/180;
+ const pr=d3.geoOrthographic().clipAngle(90).precision(.4),path=d3.geoPath(pr,x);
+ let W=0,H=0,D=1,R=1,k=1,lon=17,lat=38,need=false,anim=0,high=null,tex=false,hits=[],prog,U={};
+ const info=new Map();
+ const feats=t=>topojson.feature(t,t.objects.c).features.filter(f=>f.geometry);
+ const measure=f=>{const g=f.geometry,ps=g.type==='Polygon'?[g.coordinates]:g.coordinates;let best=null,ba=-1;for(const p of ps){const a=d3.geoArea({type:'Polygon',coordinates:p});if(a>ba&&a<6.28)ba=a,best=p}
+  if(!best)best=ps[0];const at=d3.geoCentroid({type:'Polygon',coordinates:best});let r=.004;for(const q of best[0])r=Math.max(r,d3.geoDistance(at,q));let rr=r;for(const p of ps)for(const q of p[0])rr=Math.max(rr,d3.geoDistance(at,q));return{at,r,rr}};
+ const ready=list=>list.map(f=>({f,c:f.properties.c,...measure(f)}));
+ let lo=[];
+ if(gl){const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
+  prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 c;uniform float s,l0,f0,on;uniform sampler2D t;
+  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  void main(){vec2 q=(gl_FragCoord.xy-c)/s;float d=dot(q,q);vec3 sp=vec3(.067,.071,.082);
+  if(d>1.){vec2 g=floor(gl_FragCoord.xy/3.);float st=step(.9985,h(g))*h(g+7.);float a=exp(-(sqrt(d)-1.)*14.);gl_FragColor=vec4(sp+st*.8+vec3(1.,.42,.1)*a*.7,1.);return;}
+  float z=sqrt(1.-d),la=asin(clamp(z*sin(f0)+q.y*cos(f0),-1.,1.)),lo=l0+atan(q.x,z*cos(f0)-q.y*sin(f0));
+  vec3 e=mix(vec3(.05,.16,.4),texture2D(t,vec2(fract(lo/6.2831853+.5),.5-la/3.14159265)).rgb*1.25+.03,on);
+  float li=.62+.5*clamp(dot(vec3(q,z),normalize(vec3(-.45,.5,.75))),0.,1.);e*=li;e+=vec3(.2,.45,1.)*pow(1.-z,3.)*.65;gl_FragColor=vec4(e,1.);}`));
+  gl.linkProgram(prog);gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const p=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);for(const n of['c','s','l0','f0','on'])U[n]=gl.getUniformLocation(prog,n);
+  fetch('geo/earth.jpg').then(r=>r.blob()).then(b=>gl.getParameter(gl.MAX_TEXTURE_SIZE)<4096?createImageBitmap(b,{resizeWidth:2048,resizeHeight:1024}):createImageBitmap(b)).then(m=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,m);
+   for(const [a,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,v);tex=true;dirty()}).catch(()=>{})}
+ const dirty=()=>{if(!need){need=true;requestAnimationFrame(render)}};
+ const size=()=>{if(!box.clientWidth){W=0;return}W=box.clientWidth;H=box.clientHeight;D=Math.min(2,devicePixelRatio||1);for(const c of[gc,ov]){c.width=W*D;c.height=H*D}R=Math.min(W,H)*.43;dirty()};
+ const pin=(px,py,s)=>{x.beginPath();x.moveTo(px,py);x.bezierCurveTo(px-3,py-8,px-10,py-12,px-10,py-20);x.arc(px,py-20,10,Math.PI,0);x.bezierCurveTo(px+10,py-12,px+3,py-8,px,py);x.closePath();
+  if(s==='both'){const g=x.createLinearGradient(0,py-30,0,py);g.addColorStop(.42,'#fff');g.addColorStop(.42,'#dc143c');x.fillStyle=g}else x.fillStyle=s==='away'?'#2f6bff':'#fff';
+  x.fill();x.lineWidth=1.8;x.strokeStyle=s==='away'?'#fff':'#1a1b1f';x.stroke()};
+ const bubble=(px,py,list)=>{const n=list.length,r=15+Math.min(14,Math.sqrt(n)*2);let a0=-Math.PI/2;
+  x.beginPath();x.arc(px,py,r+5,0,7);x.fillStyle='#1a1b1f';x.fill();
+  for(const [s,col] of [['home','#fff'],['both','#dc143c'],['away','#2f6bff']]){const v=list.filter(a=>scope(a)===s).length;if(!v)continue;const a1=a0+v/n*Math.PI*2;x.lineWidth=4;x.strokeStyle=col;x.beginPath();x.arc(px,py,r+2,a0,a1);x.stroke();if(s==='both'){x.lineWidth=2;x.strokeStyle='#fff';x.beginPath();x.arc(px,py,r+3,a0,a1);x.stroke()}a0=a1}
+  x.fillStyle='#fff';x.font='700 '+(n>999?12:16)+'px Rubik,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(n,px,py+1);return r+5};
+ let boxes=[];
+ const label=(txt,px,py,font,col)=>{x.font=font;const w=x.measureText(txt).width+8,b=[px-w/2,py-10,px+w/2,py+10];if(boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))return false;boxes.push(b);x.textAlign='center';x.textBaseline='middle';x.lineWidth=3.5;x.lineJoin='round';x.strokeStyle='#111215cc';x.strokeText(txt,px,py);x.fillStyle=col;x.fillText(txt,px,py);return true};
+ const see=at=>{const d=d3.geoDistance([lon,lat],at);if(d>1.45)return null;const p=pr(at);return p&&p[0]>-40&&p[0]<W+40&&p[1]>-40&&p[1]<H+60?p:null};
+ function render(){need=false;if(!W)return;const s=R*k;pr.scale(s).translate([W/2,H/2]).rotate([-lon,-lat]).clipExtent([[-20,-20],[W+20,H+20]]);
+  ov.style.touchAction=k>1.35?'none':'pan-y';
+  if(gl){gl.viewport(0,0,gc.width,gc.height);gl.uniform2f(U.c,W*D/2,H*D/2);gl.uniform1f(U.s,s*D);gl.uniform1f(U.l0,lon*RAD);gl.uniform1f(U.f0,lat*RAD);gl.uniform1f(U.on,tex?1:0);gl.drawArrays(gl.TRIANGLES,0,3)}
+  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);hits=[];boxes=[];
+  const src=k>2.2&&high?high:lo,vis=Math.min(1.5,Math.hypot(W,H)/2/s*1.15+.02),me=src.filter(o=>d3.geoDistance([lon,lat],o.at)-o.rr<vis);
+  x.beginPath();for(const o of me)path(o.f);if(!tex){x.fillStyle='#3e7a4e';x.fill()}x.lineWidth=k>2?1.3:.8;x.strokeStyle='#ffffffb0';x.stroke();
+  const d=det[sel.c];
+  if(sel.c){x.beginPath();for(const o of me)if(o.c===sel.c)path(o.f);x.fillStyle='#c6ff0026';x.fill();
+   if(d){x.beginPath();d.f.forEach(f=>path(f));x.lineWidth=1;x.strokeStyle='#ffffffa0';x.stroke();const i=d.r.findIndex(r=>r.id===sel.r);if(i>=0){x.beginPath();path(d.f[i]);x.fillStyle='#c6ff0040';x.fill();x.lineWidth=2.5;x.strokeStyle='#c6ff00';x.stroke()}}
+   x.beginPath();for(const o of me)if(o.c===sel.c)path(o.f);x.lineWidth=2.5;x.strokeStyle='#c6ff00';x.stroke()}
+  // countries: a counter each, except the open one
+  const by=new Map();for(const a of shown)for(const c of lands(a)){if(!by.has(c))by.set(c,[]);by.get(c).push(a)}
+  const flags=[],groups=[];
+  for(const [c,l] of by){if(c===sel.c)continue;const i=info.get(c),p=i&&see(i.at);if(p)groups.push([p,l,()=>go(c)])}
+  if(sel.c){const g=new Map(),i=info.get(sel.c);for(const a of by.get(sel.c)||[]){const w=scope(a)!=='away',at=w&&geoOk(a)?[a.lng,a.lat]:i?.at;if(!at)continue;const key=at.map(v=>v.toFixed(2)).join();if(!g.has(key))g.set(key,{at,l:[]});g.get(key).l.push(a)}
+   for(const o of g.values()){const p=see(o.at);if(!p)continue;const n=o.l.length;if(n>9){groups.push([p,o.l,()=>{const a=o.l.find(a=>scope(a)!=='away');a?go(sel.c,regOf(a),S(a.city,60)||'-'):$('ads').scrollIntoView()}]);continue}
+    o.l.forEach((a,j)=>{const t=j/n*Math.PI*2-Math.PI/2,q=n>1?10+n*3:0;flags.push([p[0]+Math.cos(t)*q,p[1]+Math.sin(t)*q,a])})}}
+  const rad=l=>22+Math.min(14,Math.sqrt(l.length)*2);
+  for(let n=0;n<30;n++)for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++){const a=groups[i][0],b=groups[j][0],w=rad(groups[i][1])+rad(groups[j][1]);let dx=b[0]-a[0],dy=b[1]-a[1];const q=Math.hypot(dx,dy)||1;if(q>=w)continue;if(q===1)dx=1;const m=(w-q)/2/q*.6;a[0]-=dx*m;a[1]-=dy*m;b[0]+=dx*m;b[1]+=dy*m}
+  for(const f of flags)boxes.push([f[0]-11,f[1]-31,f[0]+11,f[1]+2]);
+  for(const [p,l] of groups){const r=20+Math.min(14,Math.sqrt(l.length)*2);boxes.push([p[0]-r,p[1]-r,p[0]+r,p[1]+r])}
+  for(const f of flags)if(k>14||flags.length<14)label(S(f[2].job,24),f[0],f[1]+13,'500 13px Rubik,Arial','#fff');
+  if(d&&d.r.length<120){const cnt={};for(const a of by.get(sel.c)||[]){const r=regOf(a);cnt[r]=(cnt[r]||0)+1}
+   if(!sel.r)[...d.r].sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0)).forEach(r=>{const p=see(r.at);if(p)label(rname(r)+(cnt[r.id]?' '+cnt[r.id]:''),p[0],p[1]+(cnt[r.id]?22:0),(cnt[r.id]?'700':'400')+' 13px Rubik,Arial',cnt[r.id]?'#c6ff00':'#f0f0ee')})
+   if(sel.r||k>25){const ri=d.r.findIndex(r=>r.id===sel.r);let n=0;for(const o of d.t){if(n>24)break;if(ri>=0&&k<=60&&o[3]!==ri)continue;const p=see([o[2],o[1]]);if(!p)continue;if(label(tname(o),p[0],p[1]-13,'500 14px Rubik,Arial','#fff')){n++;x.beginPath();x.arc(p[0],p[1],3,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=1.5;x.strokeStyle='#111215';x.stroke()}}}}
+  if(k>1.6)for(const o of me){if(o.c===sel.c||!o.c||o.r*s<38)continue;const p=see(o.at);if(p)label(cn(o.c),p[0],p[1]+(by.has(o.c)?32:0),'500 14px Rubik,Arial','#fff')}
+  for(const [p,l,f] of groups){const r=bubble(p[0],p[1],l);hits.push([p[0],p[1],Math.max(r,22),f])}
+  for(const [a,b,ad] of flags.sort((a,b)=>a[1]-b[1])){pin(a,b,scope(ad));hits.push([a,b-18,17,()=>view(ad,sample)])}
+ }
+ const KM=()=>Math.max(6,900/(R/260));
+ function to(at,k1){cancelAnimationFrame(anim);k1=Math.max(1,Math.min(KM(),k1));if(calm){[lon,lat]=at;k=k1;return dirty()}
+  const f=d3.geoInterpolate([lon,lat],at),k0=k,t0=performance.now(),far=d3.geoDistance([lon,lat],at),T=700+Math.min(700,far*500),dip=Math.min(k0,k1,1/Math.max(.2,far));
+  const st=n=>{const u=Math.min(1,(n-t0)/T),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;[lon,lat]=f(e);lat=Math.max(-85,Math.min(85,lat));
+   const a=Math.log(k0)*(1-e)+Math.log(k1)*e,pull=Math.max(0,Math.min(Math.log(k0),Math.log(k1))-Math.log(Math.max(1,dip)));k=Math.exp(a-pull*Math.sin(Math.PI*e));dirty();if(u<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+ function fly(){if(!W)size();if(!W)return;if(!sel.c)return to([lon,Math.max(-35,Math.min(45,lat))],1);const i=info.get(sel.c);if(!i)return;const d=det[sel.c];
+  if(sel.t&&sel.t!=='-'){const a=shown.find(a=>inSel(a)&&geoOk(a));if(a)return to([a.lng,a.lat],Math.max(k,.42*Math.min(W,H)/R/.008))}
+  if(sel.r&&d){const j=d.r.findIndex(r=>r.id===sel.r);if(j>=0){const m=measure(d.f[j]);return to(m.at,.44*Math.min(W,H)/R/Math.sin(Math.min(1.4,m.r)))}}
+  to(i.at,Math.max(1.3,.44*Math.min(W,H)/R/Math.sin(Math.min(1.4,i.r))))}
+ const zoom=f=>{cancelAnimationFrame(anim);k=Math.max(1,Math.min(KM(),k*f));dirty()};
+ const turn=(dx,dy)=>{const s=R*k*RAD;lon-=dx/s/Math.max(.25,Math.cos(lat*RAD));lat=Math.max(-85,Math.min(85,lat+dy/s));if(lon>180)lon-=360;if(lon<-180)lon+=360;dirty()};
+ const pt=new Map();let moved=0,gap=0;
+ ov.onpointerdown=e=>{cancelAnimationFrame(anim);try{ov.setPointerCapture(e.pointerId)}catch{}pt.set(e.pointerId,[e.offsetX,e.offsetY]);if(pt.size===1)moved=0;else moved=99;gap=0};
+ ov.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o){const h=hits.some(h=>Math.hypot(e.offsetX-h[0],e.offsetY-h[1])<h[2]);ov.style.cursor=h?'pointer':'';return}
+  const n=[e.offsetX,e.offsetY],dx=n[0]-o[0],dy=n[1]-o[1];moved+=Math.abs(dx)+Math.abs(dy);pt.set(e.pointerId,n);
+  if(pt.size===2){const[a,b]=[...pt.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom(g/gap);gap=g;turn(dx/2,dy/2)}else if(moved>5)turn(dx,dy)};
+ const up=e=>{const was=pt.delete(e.pointerId);gap=0;if(!was||e.type!=='pointerup'||moved>5||pt.size)return;
+  const h=[...hits].reverse().find(h=>Math.hypot(e.offsetX-h[0],e.offsetY-h[1])<h[2]);if(h)return h[3]();
+  const s=R*k;if(Math.hypot(e.offsetX-W/2,e.offsetY-H/2)>s)return;const g=pr.invert([e.offsetX,e.offsetY]);if(!g)return;
+  const d=det[sel.c];if(d){const i=d.f.findIndex(f=>d3.geoContains(f,g));if(i>=0)return go(sel.c,d.r[i].id)}
+  const o=(k>2.2&&high?high:lo).find(o=>o.c&&d3.geoDistance(o.at,g)<=o.rr+.01&&d3.geoContains(o.f,g));if(o&&o.c!==sel.c)go(o.c)};
+ ov.onpointerup=up;ov.onpointercancel=up;
+ ov.addEventListener('wheel',e=>{if(!e.ctrlKey&&document.activeElement!==ov)return;e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)))},{passive:false});
+ ov.onkeydown=e=>{const m={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(m)turn(...m);else if(e.key==='+'||e.key==='=')zoom(1.5);else if(e.key==='-')zoom(1/1.5);else return;e.preventDefault()};
+ $('zi').onclick=()=>to([lon,lat],k*2);$('zo').onclick=()=>to([lon,lat],k/2);$('zw').onclick=()=>go();
+ const gro=new ResizeObserver(size);gro.observe(box);size();
+ const js=n=>fetch('geo/'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});
+ js('low').then(t=>{lo=ready(feats(t));for(const o of lo)if(o.c&&!(info.get(o.c)?.r>o.r))info.set(o.c,o);$('mst').hidden=true;dirty();if(sel.c)fly();
+  return js('high').then(t=>{high=ready(feats(t));dirty()}).catch(()=>{})}).catch(()=>{$('mst').dataset.t='mfail';$('mst').textContent=t('mfail');$('mst').hidden=false});
+ document.fonts?.ready.then(dirty);
+ return{fly,dirty}}
+try{G=globe()}catch(e){console.error(e);$('mst').dataset.t='mfail';$('mst').textContent=t('mfail')}
+(async()=>{
+ const bad=k=>{clearTimeout(late[k]);if(!data[k]){st[k]='fail';draw()}},late={};
+ for(const k of 'wo')late[k]=setTimeout(()=>{if(st[k]==='load')bad(k)},10000);
+ try{if(!window.claude?.use)throw 0;
+  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d)throw 0;db=d;
+  try{me=u?await u.id():null}catch{}
+  const sub=(k,col,f)=>db.collection(col).onSnapshot(s=>{clearTimeout(late[k]);if(s.metadata?.fromCache&&!s.docs.length)return;data[k]=s.docs.flatMap(f);st[k]='ok';draw()},()=>bad(k));
+  sub('w','ads',x=>[{...x.data(),id:x.id,kind:'w'}]);
+  sub('o','jobs',x=>{const o=x.data().offers;return(Array.isArray(o)?o:[]).slice(0,10).filter(o=>o&&typeof o==='object').map((o,i)=>({...o,id:x.id,ix:i,kind:'o'}))})
+ }catch{bad('w');bad('o')}})();
+}
+</script>
+</body>
+</html>
