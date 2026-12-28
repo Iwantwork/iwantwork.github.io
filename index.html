@@ -66,8 +66,8 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 
 <main>
 <style>
-#home{background:var(--black);color:#fff}
-#home h1{max-width:18ch}
+#pghome{background:var(--black);color:#fff}
+#pghome h1{max-width:18ch}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin:clamp(24px,3.5vw,44px) 0 30px}
 .half{color:#1a1b1f;text-decoration:none;display:block;--paper:#ff6b1a;transition:transform .2s}.half+.half{--paper:#c6ff00}
 .half:nth-child(1){transform:rotate(-.8deg)}.half:nth-child(2){transform:rotate(.8deg)}.half:hover{transform:none}
@@ -76,7 +76,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 .half .big{font-size:clamp(44px,7vw,92px)}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.half>div:first-child{min-height:0}.half .strips span{height:92px}}
 </style>
-<section class="band" id="home" style="padding-top:clamp(20px,3vw,44px)"><div class="in">
+<section class="band" id="pghome" style="padding-top:clamp(20px,3vw,44px)"><div class="in">
 <h1 data-t="hh">Ludzie szukają pracy, firmy szukają ludzi</h1>
 <div class="two">
 <a class="half" href="#work"><div><div class="big">I WANT<br>WORK</div><h2 data-t="tw">Szukam pracy</h2><p data-t="hw">Przeglądaj oferty pracodawców na mapie świata.</p></div><div class="strips" id="s1" aria-hidden="true"></div></a>
@@ -86,14 +86,14 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 <a class="b" href="#post" data-t="tp" style="margin-top:20px;background:#fff">Dodaj ogłoszenie</a>
 </div></section>
 <style>
-#post h1{max-width:20ch}#post .lead{font-size:18px;margin:12px 0 0;max-width:60ch}
+#pgpost h1{max-width:20ch}#pgpost .lead{font-size:18px;margin:12px 0 0;max-width:60ch}
 .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
 .pick>div{background:#ff6b1a;color:#1a1b1f;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;align-items:flex-start;gap:10px}.pick>div+div{background:#c6ff00}
 .pick h2{font-size:clamp(26px,3.4vw,34px)}.pick p{font-size:17px;margin-bottom:10px}.pick .b{margin-top:auto;background:#1a1b1f;color:#fff}
 @media(max-width:700px){.pick{grid-template-columns:minmax(0,1fr)}}
 #acct{border-top:1px solid var(--line);padding-top:12px}#pmsg{font-weight:500;margin-top:14px}
 </style>
-<section class="band" id="post" hidden><div class="in">
+<section class="band" id="pgpost" hidden><div class="in">
 <h1 data-t="tp">Dodaj ogłoszenie</h1>
 <p class="lead" data-t="plead">Wybierz, kim jesteś. Dodanie wpisu jest darmowe i zajmuje kilka minut.</p>
 <p class="note" id="pdemo" hidden data-t="demo"></p>
@@ -690,7 +690,7 @@ const want=[store.get('iww-lang'),...(navigator.languages||[])].map(x=>L.indexOf
 function form(m){document.body.dataset.mode=m;if(mode===m)return;mode=m;ei=-1;clean=false;$('seatw').hidden=m!=='hire';$('name').autocomplete=m==='hire'?'organization':'given-name';lang(li);$('form').reset();sync(dr())}
 function route(){const h=location.hash.slice(1),p=['work','hire','post'].includes(h)?h:'';if(p===page&&document.body.dataset.page!=null)return;
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());page=p;document.body.dataset.page=p;document.body.dataset.mode=p==='post'?'':p;msg='';$('pmsg').textContent='';
- $('home').hidden=!!p;$('post').hidden=p!=='post';$('app').hidden=p!=='work'&&p!=='hire';$('pdemo').hidden=live;
+ $('pghome').hidden=!!p;$('pgpost').hidden=p!=='post';$('app').hidden=p!=='work'&&p!=='hire';$('pdemo').hidden=live;
  document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  for(const i of ['q','cat'])$(i).value='';$('frem').checked=false;on.home=on.both=on.away=true;sel.c=sel.r=sel.t='';
  mode='';if(p)form(p==='post'?'work':p);else lang(li);if(p==='work'||p==='hire')go();scrollTo(0,0)}
