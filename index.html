@@ -211,7 +211,7 @@ footer p{max-width:46ch}
 </div></section>
 </div>
 </main>
-<footer class="band"><div class="in"><div class="big">I WANT<br>WORK</div><div><p data-t="foot">Tablica ogłoszeń ludzi, którzy chcą pracować. W każdym kraju i w każdym zawodzie.</p><button type="button" class="txt" id="ckb" style="color:#fff" data-t="ckb">Ustawienia cookies</button></div></div></footer>
+<footer class="band"><div class="in"><div class="big">I WANT<br>WORK</div><div><p data-t="foot">Tablica ogłoszeń ludzi, którzy chcą pracować. W każdym kraju i w każdym zawodzie.</p><button type="button" class="txt" id="ckb" style="color:#fff" data-t="ckb">Ustawienia cookies</button><p id="lgf" hidden><a class="lp" style="color:#fff" data-t="lpp">Polityka prywatności</a>, <a class="lt" style="color:#fff" data-t="ltt">Regulamin</a>, <a style="color:#fff" href="mailto:iwantwork.ocs@gmail.com">iwantwork.ocs@gmail.com</a></p></div></div></footer>
 <section id="ck" hidden aria-label="Cookies"><div class="in"><p data-t="ckt">Zapisujemy w przeglądarce dane niezbędne do logowania. Za Twoją zgodą zapamiętamy też język i niedokończone ogłoszenie. Nie śledzimy Cię i nie używamy reklamowych plików cookie.</p><div class="act"><button class="b" id="cky" data-t="cky">Zgadzam się</button><button class="b" id="ckn" data-t="ckn">Tylko niezbędne</button></div></div></section>
 
 <style>
@@ -254,6 +254,7 @@ dialog::backdrop{background:#0b0c0ed0}
 <label class="w"><span data-t="fContact">E-mail lub telefon</span><input id="contact" maxlength="90"><small data-t="cHint">Zobaczy go każdy, kto otworzy ogłoszenie. Najlepiej podaj osobny adres do szukania pracy.</small></label>
 <label class="c w"><input type="checkbox" id="okm"><span data-t="agm">Zgadzam się, żeby miasto lub region z ogłoszenia były widoczne na mapie.</span></label>
 <label class="c w"><input type="checkbox" id="ok"><span data-t="agree">Mam ukończone 18 lat i zgadzam się na publikację tych danych. Mogę je w każdej chwili usunąć.</span></label>
+<p class="w" id="lgn" hidden style="font-size:15px"><span data-t="lgt">Przed publikacją przeczytaj:</span> <a class="lp" target="_blank" rel="noopener" style="color:var(--link)" data-t="lpp">Polityka prywatności</a>, <a class="lt" target="_blank" rel="noopener" style="color:var(--link)" data-t="ltt">Regulamin</a></p>
 <p class="err w" id="err" role="alert" hidden></p>
 <div class="w act"><button class="b" id="save" data-t="pub">Opublikuj</button><button type="button" class="b g" id="ecl" data-t="close">Zamknij</button><button type="button" class="txt" id="del" data-t="del" hidden>Usuń ogłoszenie</button></div>
 </form></dialog>
@@ -278,6 +279,9 @@ dialog::backdrop{background:#0b0c0ed0}
 const $=i=>document.getElementById(i),L=['pl','en','de','es'];
 const LIVE=false,live=LIVE||/[?&]beta=1/.test(location.search);
 const T={
+lpp:['Polityka prywatności','Privacy policy','Datenschutz (Englisch)','Privacidad (en inglés)'],
+ltt:['Regulamin','Terms of use','Nutzungsbedingungen (Englisch)','Condiciones (en inglés)'],
+lgt:['Przed publikacją przeczytaj:','Before publishing, please read:','Vor dem Veröffentlichen bitte lesen:','Antes de publicar, lee:'],
 gps:['Użyj mojej lokalizacji','Use my location','Meinen Standort verwenden','Usar mi ubicación'],
 gpsh:['Przeglądarka zapyta o zgodę. Zapisujemy tylko najbliższe miasto, nie dokładne położenie.','Your browser will ask for permission. We save only the nearest city, not your exact position.','Dein Browser fragt um Erlaubnis. Wir speichern nur die nächste Stadt, nicht deinen genauen Standort.','El navegador pedirá permiso. Guardamos solo la ciudad más cercana, no tu posición exacta.'],
 gpsw:['Szukam najbliższego miasta…','Finding the nearest city…','Suche die nächste Stadt…','Buscando la ciudad más cercana…'],
@@ -554,7 +558,8 @@ function lang(i){li=i;document.documentElement.lang=L[i];$('lang').value=L[i];dn
  document.querySelectorAll('.cats').forEach(s=>opts(s,Object.entries(C).map(([k,v])=>[k,v[i]]),s.dataset.all?t('all'):t('choose')));
  opts($('type'),Object.entries(TY).map(([k,v])=>[k,v[i]]));opts($('per'),Object.entries(PE).map(([k,v])=>[k,v[i]]));
  document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
- opts($('scope'),Object.entries(fscs()).map(([k,v])=>[k,v[i]]));regs();tos();curs();$('cq').value=$('country').value?cn($('country').value):'';posts();opts($('vrs'),Object.entries(RS).map(([k,v])=>[k,v[i]]));
+ opts($('scope'),Object.entries(fscs()).map(([k,v])=>[k,v[i]]));document.querySelectorAll('.lp').forEach(e=>e.href='legal.html#'+(i?'privacy':'prywatnosc'));document.querySelectorAll('.lt').forEach(e=>e.href='legal.html#'+(i?'terms':'regulamin'));$('lgf').hidden=$('lgn').hidden=!live;
+ regs();tos();curs();$('cq').value=$('country').value?cn($('country').value):'';posts();opts($('vrs'),Object.entries(RS).map(([k,v])=>[k,v[i]]));
  hero();draw()}
 const mineAd=()=>data.w&&me?data.w.find(a=>a.id===me):null,myJobs=()=>data.o&&me?data.o.filter(a=>a.id===me):[];
 const own=()=>mode==='hire'?myJobs()[ei<0?0:ei]:mineAd();
