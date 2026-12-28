@@ -125,6 +125,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 </style>
 <section class="band" id="board"><div class="in">
 <div class="head"><h2 data-t="h2">Ludzie gotowi do pracy</h2><div class="act"><button class="b g" id="match" data-t="match" hidden>Pokaż pasujące</button><button class="b" id="mine" data-t="add">Dodaj ogłoszenie</button></div></div>
+<p id="acct" hidden style="display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin-top:10px"><span id="who"></span><button type="button" class="txt" id="lout" data-t="lout">Wyloguj</button><button type="button" class="txt" id="dacc" data-t="dacc">Usuń konto i wpisy</button></p>
 <div class="filters">
 <label><span data-t="sQ">Szukaj</span><input id="q" type="search" data-p="pQ" placeholder="zawód, miasto, język"></label>
 <label><span data-t="fCat">Branża</span><select id="cat" class="cats" data-all="1"></select></label>
@@ -238,12 +239,18 @@ dialog::backdrop{background:#0b0c0ed0}
 <p class="err w" id="err" role="alert" hidden></p>
 <div class="w act"><button class="b" id="save" data-t="pub">Opublikuj</button><button type="button" class="b g" id="ecl" data-t="close">Zamknij</button><button type="button" class="txt" id="del" data-t="del" hidden>Usuń ogłoszenie</button></div>
 </form></dialog>
+<dialog id="login" aria-labelledby="lgh"><h2 id="lgh" data-t="lgh">Zaloguj się e-mailem</h2>
+<p data-t="lgp" style="margin:12px 0 18px">Bez hasła i za darmo. Wyślemy Ci link i kod do logowania.</p>
+<form id="lf1"><label><span data-t="lgm">Twój e-mail</span><input id="lmail" type="email" autocomplete="email" maxlength="120"></label><button class="b" id="lsend" data-t="lgs" style="margin-top:14px">Wyślij</button></form>
+<form id="lf2" hidden><p data-t="lgc" style="margin:16px 0 10px">Sprawdź pocztę, także spam. Kliknij link z wiadomości albo, jeśli jest w niej kod, wpisz go tutaj.</p><label><span data-t="lgk">Kod z e-maila</span><input id="lcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label><button class="b" id="lver" data-t="lgv" style="margin-top:14px">Zaloguj</button></form>
+<p class="err" id="lerr" role="alert" hidden style="margin-top:12px"></p><button type="button" class="txt" id="lgx" data-t="close">Zamknij</button></dialog>
 <dialog id="mylist" aria-labelledby="mlh"><h2 id="mlh" data-t="mine">Moje oferty</h2><div id="mls"></div><div class="act"><button class="b" id="mln" data-t="addn">Dodaj kolejną ofertę</button><button class="b g" id="mlc" data-t="close">Zamknij</button></div></dialog>
 <style>#mls{margin:14px 0 20px}#mls button{display:block;width:100%;text-align:start;min-height:52px;padding:8px 0;background:none;border:0;border-bottom:1px solid var(--line);font-weight:700;cursor:pointer}#mls span{display:block;font-weight:400;color:var(--soft)}</style>
 <dialog id="view" aria-labelledby="vh"><h2 id="vh" dir="auto"></h2><dl id="vdl"></dl><p id="vab" dir="auto"></p>
 <div class="tear" id="vct" hidden></div>
 <p data-t="fr3" style="font-weight:500;margin-bottom:12px">Kontakt jest bezpłatny dla pracodawcy.</p>
-<div class="act"><button class="b" id="vtear" data-t="tear">Oderwij kontakt</button><button class="b g" id="vcl" data-t="close">Zamknij</button></div></dialog>
+<div class="act"><button class="b" id="vtear" data-t="tear">Oderwij kontakt</button><button class="b g" id="vcl" data-t="close">Zamknij</button><button type="button" class="txt" id="vrep" data-t="rep" style="color:inherit" hidden>Zgłoś</button></div>
+<div id="vrb" hidden style="margin-top:12px"><label><span data-t="repw">Co jest nie tak?</span><select id="vrs"></select></label><button class="b" id="vrg" data-t="reps" style="margin-top:10px">Wyślij zgłoszenie</button></div><p id="vmsg" role="status" style="font-weight:500;margin-top:10px"></p></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
@@ -251,7 +258,29 @@ dialog::backdrop{background:#0b0c0ed0}
 <script>
 {
 const $=i=>document.getElementById(i),L=['pl','en','de','es'];
+const LIVE=false,live=LIVE||/[?&]beta=1/.test(location.search);
 const T={
+vScope:['Gdzie chce pracować','Wants to work','Arbeitsort','Dónde quiere trabajar'],
+lgh:['Zaloguj się e-mailem','Sign in with email','Mit E-Mail anmelden','Entra con tu correo'],
+lgp:['Bez hasła i za darmo. Wyślemy Ci link do logowania.','No password, free of charge. We will email you a sign-in link.','Ohne Passwort und kostenlos. Wir schicken dir einen Anmeldelink.','Sin contraseña y gratis. Te enviaremos un enlace para entrar.'],
+lgm:['Twój e-mail','Your email','Deine E-Mail','Tu correo'],
+lgs:['Wyślij link','Send link','Link senden','Enviar enlace'],
+lgc:['Sprawdź pocztę, także spam. Kliknij link z wiadomości albo, jeśli jest w niej kod, wpisz go tutaj.','Check your inbox and spam. Click the link in the message or, if it has a code, enter it here.','Prüfe dein Postfach, auch den Spam. Klick auf den Link oder gib den Code ein, falls einer dabei ist.','Mira tu correo y el spam. Pulsa el enlace o, si trae un código, escríbelo aquí.'],
+lgk:['Kod z e-maila','Code from the email','Code aus der E-Mail','Código del correo'],
+lgv:['Zaloguj','Sign in','Anmelden','Entrar'],
+le1:['Podaj poprawny e-mail.','Enter a valid email.','Gib eine gültige E-Mail an.','Escribe un correo válido.'],
+le2:['Nie udało się wysłać wiadomości. Spróbuj ponownie za kilka minut.','The email could not be sent. Try again in a few minutes.','Die E-Mail konnte nicht gesendet werden. Versuch es in ein paar Minuten erneut.','No se pudo enviar el correo. Inténtalo en unos minutos.'],
+le3:['Kod lub link jest nieprawidłowy albo wygasł. Wyślij nowy.','The code or link is wrong or has expired. Send a new one.','Code oder Link ist falsch oder abgelaufen. Fordere einen neuen an.','El código o enlace no es válido o ha caducado. Pide otro.'],
+who:['Zalogowano: ','Signed in: ','Angemeldet: ','Sesión: '],
+lout:['Wyloguj','Sign out','Abmelden','Salir'],
+dacc:['Usuń konto i wpisy','Delete account and posts','Konto und Einträge löschen','Borrar cuenta y anuncios'],
+dacc2:['Usunąć wszystko na zawsze? Kliknij jeszcze raz','Delete everything for good? Click again','Alles endgültig löschen? Noch einmal klicken','¿Borrar todo para siempre? Pulsa otra vez'],
+rep:['Zgłoś','Report','Melden','Denunciar'],
+repw:['Co jest nie tak?','What is wrong?','Was stimmt nicht?','¿Qué ocurre?'],
+reps:['Wyślij zgłoszenie','Send report','Meldung senden','Enviar denuncia'],
+repd:['Dziękujemy, zgłoszenie zapisane.','Thank you, the report is saved.','Danke, die Meldung ist gespeichert.','Gracias, denuncia guardada.'],
+lim:['Dzienny limit 40 kontaktów. Wróć jutro.','Daily limit of 40 contacts. Come back tomorrow.','Tageslimit von 40 Kontakten. Komm morgen wieder.','Límite diario de 40 contactos. Vuelve mañana.'],
+cfail:['Nie udało się. Spróbuj ponownie.','That did not work. Try again.','Das hat nicht geklappt. Versuch es erneut.','No ha funcionado. Inténtalo de nuevo.'],
 demo:['Wersja pokazowa: możesz przeglądać mapę i przykłady, ale dodawanie wpisów jeszcze nie działa.','Demo version: you can browse the map and examples, but posting does not work yet.','Demoversion: Karte und Beispiele kannst du ansehen, Einträge aufgeben geht noch nicht.','Versión de muestra: puedes ver el mapa y los ejemplos, pero aún no se puede publicar.'],
 e7:['Masz już 10 ofert. Usuń jedną, aby dodać nową.','You already have 10 offers. Delete one to add another.','Du hast schon 10 Angebote. Lösche eins, um ein neues hinzuzufügen.','Ya tienes 10 ofertas. Borra una para añadir otra.'],
 e1H:['Uzupełnij stanowisko, firmę, branżę, kraj i opis.','Fill in the job, company, field, country and description.','Fülle Stelle, Firma, Branche, Land und Beschreibung aus.','Completa puesto, empresa, sector, país y descripción.'],
@@ -265,7 +294,7 @@ fPayH:['Stawka (nieobowiązkowo)','Pay (optional)','Lohn (freiwillig)','Sueldo (
 fLangsH:['Wymagane języki','Languages needed','Benötigte Sprachen','Idiomas necesarios'],
 vLangsH:['Języki','Languages','Sprachen','Idiomas'],
 vLangs:['Wymagane języki','Languages needed','Benötigte Sprachen','Idiomas necesarios'],
-fScopeH:['Kogo zapraszasz','Who can apply','Wer sich melden kann','Quién puede presentarse'],
+fScopeH:['Kto może się zgłosić','Who can apply','Wer sich melden kann','Quién puede presentarse'],
 vSeats:['Liczba miejsc','Openings','Stellen','Plazas'],
 fSeats:['Liczba miejsc (nieobowiązkowo)','Number of openings (optional)','Anzahl der Stellen (freiwillig)','Número de plazas (opcional)'],
 ehH:['Twoja oferta pracy','Your job offer','Dein Stellenangebot','Tu oferta de trabajo'],
@@ -423,6 +452,11 @@ const EXO=[
 ['Fruit picker','Blue Gum Orchards','farm','AU','Shepparton',-36.38,145.399,'both','English',31,'AUD','hour','Apple and pear season, February to April. Beds on site.',20],
 ['Pedreiro','Construtora Maré Alta','build','BR','Recife',-8.054,-34.881,'home','português',0,'','','Obra residencial de doze andares, contrato de um ano.',7]
 ].map((e,i)=>({kind:'o',job:e[0],name:e[1].replace(' (przykład)',''),cat:e[2],country:e[3],city:e[4],lat:e[5],lng:e[6],scope:e[7],type:'any',langs:e[8],pay:e[9],cur:e[10],per:e[11],about:e[12],seats:e[13],remote:!!e[14],ts:day(i/2+1)}));
+if(live){T.cHint=T.cHintH=['Zobaczą go tylko zalogowani użytkownicy, po kliknięciu w ogłoszeniu.','Only signed-in users can see it, after clicking in the ad.','Nur angemeldete Nutzer sehen das nach einem Klick in der Anzeige.','Solo lo ven usuarios registrados, tras pulsar en el anuncio.'];
+ T.e4=['Nie zapisano. Sprawdź internet i spróbuj ponownie. Treść została w formularzu.','Not saved. Check your connection and try again. Your text is still in the form.','Nicht gespeichert. Prüfe die Verbindung und versuch es erneut. Dein Text ist noch da.','No se guardó. Revisa la conexión e inténtalo de nuevo. Tu texto sigue ahí.'];
+ T.fail=['Nie udało się wczytać wpisów. Odśwież stronę. Poniżej widać przykłady.','The posts could not be loaded. Refresh the page. Examples are shown below.','Die Einträge konnten nicht geladen werden. Lade die Seite neu. Unten stehen Beispiele.','No se pudieron cargar los anuncios. Recarga la página. Abajo hay ejemplos.']}
+const RS={scam:['Oszustwo','Scam','Betrug','Estafa'],fee:['Żądanie opłaty','Asks for money','Verlangt Geld','Pide dinero'],fake:['Nieprawdziwe dane','False details','Falsche Angaben','Datos falsos'],offensive:['Obraźliwa treść','Offensive content','Beleidigender Inhalt','Contenido ofensivo'],other:['Inny powód','Other reason','Anderer Grund','Otro motivo']};
+let sb=null,mail='';
 let mode='',data={w:null,o:null},st={w:'load',o:'load'},ei=-1;
 let li=0,ads=null,state='load',me=null,db=null,cur=null,msg='';
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
@@ -468,7 +502,7 @@ function lang(i){li=i;document.documentElement.lang=L[i];$('lang').value=L[i];dn
  document.querySelectorAll('.cats').forEach(s=>opts(s,Object.entries(C).map(([k,v])=>[k,v[i]]),s.dataset.all?t('all'):t('choose')));
  opts($('type'),Object.entries(TY).map(([k,v])=>[k,v[i]]));opts($('per'),Object.entries(PE).map(([k,v])=>[k,v[i]]));
  document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
- opts($('scope'),Object.entries(fscs()).map(([k,v])=>[k,v[i]]));regs();
+ opts($('scope'),Object.entries(fscs()).map(([k,v])=>[k,v[i]]));regs();opts($('vrs'),Object.entries(RS).map(([k,v])=>[k,v[i]]));
  hero();draw()}
 const mineAd=()=>data.w&&me?data.w.find(a=>a.id===me):null,myJobs=()=>data.o&&me?data.o.filter(a=>a.id===me):[];
 const own=()=>mode==='hire'?myJobs()[ei<0?0:ei]:mineAd();
@@ -480,10 +514,10 @@ function draw(){
  shown=base.filter(a=>on[scope(a)]);
  const out=shown.filter(inSel).sort((a,b)=>S(b.ts,30).localeCompare(S(a.ts,30)));
  side(base.filter(inSel),out);G?.dirty();
- const has1=mode==='hire'?myJobs().length:mineAd();$('mine').textContent=t(has1?'mine':'add');$('match').hidden=!has1;
+ $('acct').hidden=!me;$('acct').style.display=me?'flex':'none';$('who').textContent=t('who')+mail;const has1=mode==='hire'?myJobs().length:mineAd();$('mine').textContent=t(has1?'mine':'add');$('match').hidden=!has1;
  $('clr').hidden=!(q||c||r||sel.c||!on.home||!on.both||!on.away);
  $('lh').textContent=state==='load'?t('load'):whereName()+': '+out.length+' '+cntw(out.length);
- const n=[msg&&t(msg),!window.claude?t('demo')+' '+t('exn'):state==='fail'?t('fail'):sample?t('exn'):''].filter(Boolean).join(' ');
+ const n=[msg&&t(msg),!live?t('demo')+' '+t('exn'):state==='fail'?t('fail'):sample?t('exn'):''].filter(Boolean).join(' ');
  $('note').textContent=n;$('note').hidden=!n;
  const list=$('list');list.replaceChildren();
  if(!out.length&&state!=='load')list.append(el('p','none',t('none')));
@@ -510,14 +544,29 @@ function side(base,out){
  if(!out.length&&state!=='load'){const l=el('li');l.append(el('p','',t('empty')));ul.append(l)}}
 function view(a,sample){cur={a,sample};$('view').style.setProperty('--paper',paper(a));$('vh').textContent=S(a.job,70);
  const dl=$('vdl');dl.replaceChildren();
- for(const [k,v] of [[t('vName'),S(a.name,40)],[t('fCountry'),place(a)],[t('fCat'),has(C,a.cat)?C[a.cat][li]:''],[t('fType'),has(TY,a.type)?TY[a.type][li]:''],[t('vLangs'),S(a.langs,80)],[t('vSeats'),a.seats>0?String(Math.floor(a.seats)):''],[t('pay'),pay(a)],[t('fScope'),scText(a)],['',a.remote?t('rem'):''],['',when(a)]])if(v)dl.append(el('dt','',k),el('dd','',v));
- $('vab').textContent=S(a.about,800);$('vct').hidden=true;$('vtear').hidden=false;$('view').showModal()}
+ for(const [k,v] of [[t('vName'),S(a.name,40)],[t('fCountry'),place(a)],[t('fCat'),has(C,a.cat)?C[a.cat][li]:''],[t('fType'),has(TY,a.type)?TY[a.type][li]:''],[t('vLangs'),S(a.langs,80)],[t('vSeats'),a.seats>0?String(Math.floor(a.seats)):''],[t('pay'),pay(a)],[(a.kind==='o'?T.fScopeH:T.vScope)[li],scText(a)],['',a.remote?t('rem'):''],['',when(a)]])if(v)dl.append(el('dt','',k),el('dd','',v));
+ $('vab').textContent=S(a.about,800);$('vct').hidden=true;$('vtear').hidden=false;$('vtear').disabled=false;$('vrep').hidden=!live||sample||a.id===me;$('vrb').hidden=true;$('vmsg').textContent='';$('view').showModal()}
 const isMail=c=>/^[^\s@<>?&]+@[^\s@<>?&]+\.[^\s@<>?&]{2,}$/.test(c),isTel=c=>/^\+?[\d\s()-]{7,20}$/.test(c)&&c.replace(/\D/g,'').length>=7;
-$('vtear').onclick=()=>{const c=S(cur.a.contact,90),v=$('vct');v.replaceChildren();
+$('vtear').onclick=async()=>{const v=$('vct');let c='';v.replaceChildren();
+ if(!cur.sample){if(!me)return login();const w=cur;$('vtear').disabled=true;const{data:d,error}=await sb.rpc('get_contact',{p_id:w.a.rid});$('vtear').disabled=false;if(cur!==w)return;if(error||!d){$('vmsg').textContent=t(/daily_limit/.test(error?.message)?'lim':'cfail');return}c=S(d,90)}
  if(cur.sample||!c)v.textContent=t('noc');
  else if(isMail(c)||isTel(c)){const l=el('a','',c);l.href=isMail(c)?'mailto:'+c:'tel:'+c.replace(/[^\d+]/g,'');v.append(l)}else v.textContent=c;
  v.hidden=false;$('vtear').hidden=true};
 $('vcl').onclick=()=>$('view').close();
+$('vrep').onclick=()=>{if(!me)return login();$('vrb').hidden=!$('vrb').hidden};
+$('vrg').onclick=async()=>{const{error}=await sb.from('reports').insert({listing_id:cur.a.rid,reason:$('vrs').value});const ok=!error||error.code==='23505';$('vmsg').textContent=t(ok?'repd':'cfail');if(ok)$('vrb').hidden=true};
+const lerr=k=>{$('lerr').hidden=!k;$('lerr').textContent=k?t(k):''};
+function login(k){store.set('iww-mode',mode);lerr(k);$('lf2').hidden=true;$('login').showModal()}
+$('lgx').onclick=()=>$('login').close();
+$('lf1').onsubmit=async e=>{e.preventDefault();const m=$('lmail').value.trim();if(!isMail(m))return lerr('le1');if(!sb)return lerr('le2');lerr();$('lsend').disabled=true;
+ const{error}=await sb.auth.signInWithOtp({email:m,options:{emailRedirectTo:location.origin+location.pathname+location.search}});$('lsend').disabled=false;if(error)return lerr('le2');$('lf2').hidden=false;$('lcode').focus()};
+$('lf2').onsubmit=async e=>{e.preventDefault();lerr();$('lver').disabled=true;const{error}=await sb.auth.verifyOtp({email:$('lmail').value.trim(),token:$('lcode').value.trim(),type:'email'});$('lver').disabled=false;if(error)return lerr('le3');$('lcode').value='';$('login').close()};
+$('lout').onclick=()=>sb.auth.signOut({scope:'local'});
+let dar=false;$('dacc').onclick=async()=>{if(!dar){dar=true;$('dacc').textContent=t('dacc2');setTimeout(()=>{dar=false;$('dacc').textContent=t('dacc')},6000);return}
+ const{error}=await sb.rpc('delete_account');if(error){$('dacc').textContent=t('cfail');return}await sb.auth.signOut({scope:'local'});pull()};
+async function pull(){if(!sb)return;const all=[];try{for(let i=0;i<5000;i+=1000){const{data:d,error}=await sb.from('listings').select('id,owner,kind,job,name,cat,country,rg,city,lat,lng,scope,dests,remote,type,langs,pay,cur,per,about,seats,created_at').order('created_at',{ascending:false}).order('id').range(i,i+999);if(error)throw error;all.push(...d);if(d.length<1000)break}
+  const m=all.map(({id,owner,dests,created_at,...x})=>({...x,rid:id,id:owner,to:dests,ts:created_at,pay:Number(x.pay)||0}));
+  for(const k of 'wo'){data[k]=m.filter(x=>x.kind===k);st[k]='ok'}}catch(e){console.error(e);for(const k of 'wo')if(!data[k])st[k]='fail'}draw()}
 
 const F=['job','name','acat','country','rg','city','scope','to1','to2','to3','remote','seats','type','langs','pay','cur','per','about','contact'];
 const val=e=>e.type==='checkbox'?e.checked:e.value;
@@ -533,10 +582,10 @@ $('country').addEventListener('change',()=>{$('rg').value='';wantRg='';regs()});
 const sync=d=>{fill(d);wantRg=d&&S(d.rg,60)||'';regs();tos()};
 const say=k=>{$('err').hidden=!k;$('err').textContent=k?t(k):''};
 let armed=false,clean=false;
-function edit(ix=-1){ei=ix;const a=mode==='hire'?(ix<0?null:myJobs()[ix]):mineAd();msg='';say();armed=false;$('del').textContent=t('del');$('del').hidden=!a;
- if(a){const d=dests(a);sync({...a,scope:scope(a),to1:d[0]||'',to2:d[1]||'',to3:d[2]||'',acat:a.cat,pay:a.pay||'',seats:a.seats||''})}else if(mode==='hire'&&clean){$('form').reset();sync(dr())}clean=false;
+function edit(ix=-1){if(live&&!me)return login();ei=ix;const a=mode==='hire'?(ix<0?null:myJobs()[ix]):mineAd();msg='';say();armed=false;$('del').textContent=t('del');$('del').hidden=!a;
+ if(a){const d=dests(a);sync({...a,scope:scope(a),to1:d[0]||'',to2:d[1]||'',to3:d[2]||'',acat:a.cat,pay:a.pay||'',seats:a.seats||'',contact:''});sb.from('contacts').select('contact').eq('listing_id',a.rid).maybeSingle().then(({data:d})=>{if(d&&own()?.rid===a.rid&&!$('contact').value)$('contact').value=d.contact})}else if(mode==='hire'&&clean){$('form').reset();sync(dr())}clean=false;
  regs();tos();
- if(!window.claude){say('demo');$('save').disabled=true;$('form').prepend($('err'))}
+ if(!live){say('demo');$('save').disabled=true;$('form').prepend($('err'))}
  $('edit').showModal()}
 $('mine').onclick=()=>{const l=mode==='hire'?myJobs():[];if(!l.length)return edit();
  $('mls').replaceChildren(...l.map((a,i)=>{const b=el('button','',S(a.job,70));b.type='button';b.append(el('span','',place(a)));b.onclick=()=>{$('mylist').close();clean=true;edit(i)};return b}));$('mylist').showModal()};
@@ -555,7 +604,7 @@ $('form').onsubmit=async e=>{e.preventDefault();const f=read();for(const k in f)
  const to=[...new Set([f.to1,f.to2,f.to3].filter(Boolean))];if(f.scope==='away'&&!to.length)return say('e6');
  if(!isMail(f.contact)&&!isTel(f.contact))return say('e2');
  if(!$('ok').checked)return say('e3');
- if(!db||!me)return say('e4');if(mode==='hire'&&ei<0&&myJobs().length>9)return say('e7');
+ if(!me)return login();if(mode==='hire'&&ei<0&&myJobs().length>9)return say('e7');
  say();$('save').disabled=true;
  f.city=f.city.charAt(0).toLocaleUpperCase()+f.city.slice(1);
  const {acat,to1,to2,to3,seats,...r}=f,H=mode==='hire',old=H?(ei<0?null:myJobs()[ei]):mineAd(),bare=({id,ix,kind,...x})=>x;
@@ -563,11 +612,12 @@ $('form').onsubmit=async e=>{e.preventDefault();const f=read();for(const k in f)
  const tw=d&&f.city?d.t.find(o=>(ri<0||o[3]===ri)&&[o[0],o[4],o[5],o[6]].some(n=>low1(n)===low1(f.city))):null;if(tw&&ri<0)ri=tw[3];
  const spot=tw?{lat:tw[1],lng:tw[2]}:ri>=0?{lat:d.r[ri].at[1],lng:d.r[ri].at[0]}:{};
  try{const doc={...r,...spot,rg:ri>=0?d.r[ri].id:'',to:f.scope==='away'?to:[],cat:acat,pay:n,ts:old&&S(old.ts,30)||new Date().toISOString()};
-  if(H){doc.seats=Math.max(0,parseInt(seats,10)||0);delete doc.to;const l=myJobs().map(bare);ei<0?l.push(doc):l[ei]=doc;await db.doc('jobs/'+me).set({offers:l})}else await db.doc('ads/'+me).set(doc);
+  const pl={kind:H?'o':'w',job:doc.job,name:doc.name,cat:doc.cat,country:doc.country,rg:doc.rg,city:doc.city,lat:doc.lat??null,lng:doc.lng??null,scope:doc.scope,dests:doc.to,remote:doc.remote,type:doc.type,langs:doc.langs,pay:n,cur:doc.cur,per:doc.per,about:doc.about,seats:H?Math.max(0,parseInt(seats,10)||0):0,terms_version:'draft'};
+  const{error}=await sb.rpc('save_listing',{p_id:old?old.rid:null,p:pl,p_contact:f.contact});if(error)throw error;await pull();
   if(!H||ei<0)store.set(dk(),null);if(H)$('form').reset();$('ok').checked=false;msg='saved';$('edit').close();draw();$('ads').scrollIntoView()}
  catch{say('e4')}finally{$('save').disabled=false}};
 $('del').onclick=async()=>{if(!armed){armed=true;$('del').textContent=t('del2');return}
- try{if(mode==='hire'){const l=myJobs().filter((a,i)=>i!==ei).map(({id,ix,kind,...x})=>x);await(l.length?db.doc('jobs/'+me).set({offers:l}):db.doc('jobs/'+me).delete())}else await db.doc('ads/'+me).delete();$('form').reset();tos();regs();msg='gone';$('edit').close();draw()}catch{say('e4')}};
+ const o=own();try{const{error}=await sb.from('listings').delete().eq('id',o.rid);if(error)throw error;await pull();$('form').reset();tos();regs();msg='gone';$('edit').close();draw()}catch{say('e4')}};
 for(const i of ['q','cat','frem'])$(i).addEventListener('input',draw);
 $('ctry').addEventListener('input',()=>go($('ctry').value));
 $('clr').onclick=()=>{for(const i of ['q','cat'])$(i).value='';$('frem').checked=false;on.home=on.both=on.away=true;go()};
@@ -686,15 +736,13 @@ function globe(){
  return{fly,dirty}}
 try{G=globe()}catch(e){console.error(e);$('mst').dataset.t='mfail';$('mst').textContent=t('mfail')}
 (async()=>{
- const bad=k=>{clearTimeout(late[k]);if(!data[k]){st[k]='fail';draw()}},late={};
- for(const k of 'wo')late[k]=setTimeout(()=>{if(st[k]==='load')bad(k)},10000);
- try{if(!window.claude?.use)throw 0;
-  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d)throw 0;db=d;
-  try{me=u?await u.id():null}catch{}
-  const sub=(k,col,f)=>db.collection(col).onSnapshot(s=>{clearTimeout(late[k]);if(s.metadata?.fromCache&&!s.docs.length)return;data[k]=s.docs.flatMap(f);st[k]='ok';draw()},()=>bad(k));
-  sub('w','ads',x=>[{...x.data(),id:x.id,kind:'w'}]);
-  sub('o','jobs',x=>{const o=x.data().offers;return(Array.isArray(o)?o:[]).slice(0,10).filter(o=>o&&typeof o==='object').map((o,i)=>({...o,id:x.id,ix:i,kind:'o'}))})
- }catch{bad('w');bad('o')}})();
+ if(!live){st.w=st.o='ok';return draw()}
+ try{const h=location.hash;await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+  sb=supabase.createClient('https://ipnicpqtrkzuygfbucjw.supabase.co','sb_publishable_ZD4f8YJhdCyA0HirXx0bUg_pZWn53Pi',{auth:{flowType:'implicit'}});
+  sb.auth.onAuthStateChange((ev,s)=>{const was=me;me=s?.user?.id||null;mail=s?.user?.email||'';if(me===was){draw();return}
+   setTimeout(()=>{if(me&&$('login').open)$('login').close();if(me&&!mode&&/access_token=/.test(h)){const m=store.get('iww-mode');if(m==='work'||m==='hire')location.hash=m}pull()},0)});
+  if(/error_code=|error_description=/.test(h)){location.hash=store.get('iww-mode')||'work';setTimeout(()=>login('le3'),300)}
+  pull()}catch(e){console.error(e);st.w=st.o='fail';draw()}})();
 }
 </script>
 </body>
