@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>I WANT WORK</title>
 <meta name="description" content="A two-way job board with two pages. People looking for work post their own ad and browse job offers; employers post offers and browse people. A satellite globe drills down from countries to regions and cities with counts and coloured pins. Free for both sides, contact shown on a tear-off strip. Orange, lime and grey paper flyers on black. In Polish, English, German and Spanish. Also: classifieds, situations wanted, vacancies map.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+
 <style>
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(vendor/rubik-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(vendor/rubik-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0,U+2C60-2C7F}
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(vendor/rubik-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 :root{color-scheme:light dark;--bg:light-dark(#e4e5e6,#2a2b30);--ink:light-dark(#1a1b1f,#f3f3f1);--soft:light-dark(#4d5054,#bcbec1);--line:light-dark(#8f9396,#6a6e72);--field:light-dark(#fff,#1a1b1f);--black:#1a1b1f;--link:light-dark(#8f3500,#ff9a52);--red:#ff6b1a;--paper:#ff6b1a;--alt:#c6ff00;--pi:#1a1b1f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -126,6 +129,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 </style>
 <section class="band" id="board"><div class="in">
 <div class="own"><h2 data-t="own">Oferta przyszłego pracownika</h2><p data-t="ownp">Szukasz pracy? Dodaj tutaj ogłoszenie o sobie. Zobaczą je pracodawcy.</p><div class="act"><button class="b g" id="match" data-t="match" hidden>Pokaż pasujące</button><button class="b" id="mine" data-t="add">Dodaj ogłoszenie</button></div>
+<div id="postw" hidden><h3 data-t="myp" style="font-size:22px;font-weight:900;margin-top:26px">Twoje wpisy</h3><ul id="posts"></ul><p id="pmsg" role="status"></p></div>
 <p id="acct" hidden style="display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin-top:10px"><span id="who"></span><button type="button" class="txt" id="lout" data-t="lout">Wyloguj</button><button type="button" class="txt" id="dacc" data-t="dacc">Usuń konto i wpisy</button></p></div>
 <h2 id="h2b" data-t="h2">Oferty pracodawców</h2>
 <p data-t="h2p">Te oferty dodali pracodawcy. Wybierz coś dla siebie na mapie lub liście.</p>
@@ -207,7 +211,8 @@ footer p{max-width:46ch}
 </div></section>
 </div>
 </main>
-<footer class="band"><div class="in"><div class="big">I WANT<br>WORK</div><p data-t="foot">Tablica ogłoszeń ludzi, którzy chcą pracować. W każdym kraju i w każdym zawodzie.</p></div></footer>
+<footer class="band"><div class="in"><div class="big">I WANT<br>WORK</div><div><p data-t="foot">Tablica ogłoszeń ludzi, którzy chcą pracować. W każdym kraju i w każdym zawodzie.</p><button type="button" class="txt" id="ckb" style="color:#fff" data-t="ckb">Ustawienia cookies</button></div></div></footer>
+<section id="ck" hidden aria-label="Cookies"><div class="in"><p data-t="ckt">Zapisujemy w przeglądarce dane niezbędne do logowania. Za Twoją zgodą zapamiętamy też język i niedokończone ogłoszenie. Nie śledzimy Cię i nie używamy reklamowych plików cookie.</p><div class="act"><button class="b" id="cky" data-t="cky">Zgadzam się</button><button class="b" id="ckn" data-t="ckn">Tylko niezbędne</button></div></div></section>
 
 <style>
 dialog{width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:0;border-radius:4px;padding:clamp(20px,4vw,34px);background:var(--bg);color:var(--ink)}
@@ -216,6 +221,11 @@ dialog::backdrop{background:#0b0c0ed0}
 .f small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:4px}
 .trio{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:8px}
 @media(max-width:480px){.f>label:not(.w){grid-column:1/-1}}
+.cb{position:relative}.cb label{display:block}.cb ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;max-height:264px;overflow:auto;background:var(--field);border:1.5px solid var(--ink);border-radius:4px}
+.cb li{min-height:44px;padding:9px 12px;cursor:pointer;line-height:1.3}.cb li+li{border-top:1px solid var(--line)}.cb li[aria-selected=true],.cb li:hover{background:var(--red);color:#1a1b1f}.cb li span{display:block;font-size:14px;opacity:.75}
+@media(max-width:480px){.f>.cb{grid-column:1/-1}}
+#posts{list-style:none;margin:6px 0 0;padding:0}#posts li{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}#posts li>div:first-child{flex:1 1 220px;overflow-wrap:anywhere}#posts b{display:block;font-size:18px;font-weight:700}#posts .b{min-height:44px;padding:8px 16px}#posts .b:not(.g){background:#b3240c;color:#fff}
+#ck{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#fff;color:#1a1b1f;border-top:6px solid #c6ff00;padding:18px max(5vw,16px) calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px #0006}#ck .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}#ck p{flex:1 1 320px;font-size:15px}#ck .act{flex:1 1 300px}#ck .b{flex:1 1 140px;background:#1a1b1f;color:#fff}
 .act{display:flex;flex-wrap:wrap;gap:12px}.err{color:light-dark(#a01c08,#ff9d8a);font-weight:500}
 #view{background:var(--paper);color:var(--pi)}#view h2{overflow-wrap:anywhere}
 #view dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0}#view dt{font-weight:500}#view dd{margin:0;overflow-wrap:anywhere}
@@ -229,9 +239,10 @@ dialog::backdrop{background:#0b0c0ed0}
 <label class="w"><span data-t="fJob">Zawód lub praca, której szukasz</span><input id="job" maxlength="70"></label>
 <label><span data-t="fName">Imię</span><input id="name" maxlength="40" autocomplete="given-name"></label>
 <label><span data-t="fCat">Branża</span><select id="acat" class="cats"></select></label>
-<label><span data-t="fCountry">Kraj</span><select id="country" class="ctry"></select></label>
-<label><span data-t="fReg">Region</span><select id="rg"></select></label>
-<label><span id="cityl" data-t="fCity">Miasto</span><input id="city" maxlength="60" list="towns" autocomplete="off"><datalist id="towns"></datalist></label>
+<div class="w loc"><button type="button" class="b g" id="gps" data-t="gps">Użyj mojej lokalizacji</button><small id="gpsm" role="status" data-t="gpsh">Przeglądarka zapyta o zgodę. Zapisujemy tylko najbliższe miasto, nie dokładne położenie.</small></div>
+<div class="cb"><label for="cq"><span data-t="fCountry">Kraj</span></label><input id="cq" maxlength="60" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cql" data-p="cqp" placeholder="wpisz, np. Pol"><ul id="cql" role="listbox" hidden></ul><select id="country" class="ctry" hidden></select></div>
+<div class="cb"><label for="city"><span id="cityl" data-t="fCity">Miasto</span></label><input id="city" maxlength="60" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cil" data-p="cip" placeholder="wpisz kilka liter"><ul id="cil" role="listbox" hidden></ul></div>
+<label class="w"><span data-t="fReg">Region</span><select id="rg"></select><small data-t="regh">Ustawi się sam, gdy wybierzesz miasto.</small></label>
 <label class="w"><span data-t="fScope">Gdzie chcesz pracować</span><select id="scope"></select><small data-t="scHint">Od tego zależy kolor pinezki na mapie.</small></label>
 <div class="w" id="tow" hidden><span id="tol" data-t="fTo" style="font-size:14px;font-weight:500">Kraje, w których chcesz pracować</span><div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))"><select id="to1" class="ctry" aria-labelledby="tol"></select><select id="to2" class="ctry" aria-labelledby="tol"></select><select id="to3" class="ctry" aria-labelledby="tol"></select></div></div>
 <label class="c w"><input type="checkbox" id="remote"><span data-t="rem">Praca zdalna</span></label>
@@ -241,6 +252,7 @@ dialog::backdrop{background:#0b0c0ed0}
 <div class="w"><span id="payl" data-t="fPay" style="font-size:14px;font-weight:500">Oczekiwana stawka (nieobowiązkowo)</span><div class="trio"><input id="pay" inputmode="numeric" maxlength="9" aria-labelledby="payl"><select id="cur" aria-label="Currency"></select><select id="per" aria-labelledby="payl"></select></div></div>
 <label class="w"><span data-t="fAbout">Co umiesz i czego szukasz</span><textarea id="about" rows="4" maxlength="800"></textarea></label>
 <label class="w"><span data-t="fContact">E-mail lub telefon</span><input id="contact" maxlength="90"><small data-t="cHint">Zobaczy go każdy, kto otworzy ogłoszenie. Najlepiej podaj osobny adres do szukania pracy.</small></label>
+<label class="c w"><input type="checkbox" id="okm"><span data-t="agm">Zgadzam się, żeby miasto lub region z ogłoszenia były widoczne na mapie.</span></label>
 <label class="c w"><input type="checkbox" id="ok"><span data-t="agree">Mam ukończone 18 lat i zgadzam się na publikację tych danych. Mogę je w każdej chwili usunąć.</span></label>
 <p class="err w" id="err" role="alert" hidden></p>
 <div class="w act"><button class="b" id="save" data-t="pub">Opublikuj</button><button type="button" class="b g" id="ecl" data-t="close">Zamknij</button><button type="button" class="txt" id="del" data-t="del" hidden>Usuń ogłoszenie</button></div>
@@ -258,14 +270,37 @@ dialog::backdrop{background:#0b0c0ed0}
 <div class="act"><button class="b" id="vtear" data-t="tear">Oderwij kontakt</button><button class="b g" id="vcl" data-t="close">Zamknij</button><button type="button" class="txt" id="vrep" data-t="rep" style="color:inherit" hidden>Zgłoś</button></div>
 <div id="vrb" hidden style="margin-top:12px"><label><span data-t="repw">Co jest nie tak?</span><select id="vrs"></select></label><button class="b" id="vrg" data-t="reps" style="margin-top:10px">Wyślij zgłoszenie</button></div><p id="vmsg" role="status" style="font-weight:500;margin-top:10px"></p></dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="vendor/d3-array.min.js"></script>
+<script src="vendor/d3-geo.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),L=['pl','en','de','es'];
 const LIVE=false,live=LIVE||/[?&]beta=1/.test(location.search);
 const T={
+gps:['Użyj mojej lokalizacji','Use my location','Meinen Standort verwenden','Usar mi ubicación'],
+gpsh:['Przeglądarka zapyta o zgodę. Zapisujemy tylko najbliższe miasto, nie dokładne położenie.','Your browser will ask for permission. We save only the nearest city, not your exact position.','Dein Browser fragt um Erlaubnis. Wir speichern nur die nächste Stadt, nicht deinen genauen Standort.','El navegador pedirá permiso. Guardamos solo la ciudad más cercana, no tu posición exacta.'],
+gpsw:['Szukam najbliższego miasta…','Finding the nearest city…','Suche die nächste Stadt…','Buscando la ciudad más cercana…'],
+gpsn:['Brak zgody na lokalizację. Wpisz kraj i miasto ręcznie.','No permission for location. Enter the country and city by hand.','Kein Zugriff auf den Standort. Gib Land und Stadt selbst ein.','Sin permiso de ubicación. Escribe el país y la ciudad.'],
+gpse:['Nie udało się ustalić miejsca. Wpisz kraj i miasto ręcznie.','Your location could not be found. Enter the country and city by hand.','Standort nicht gefunden. Gib Land und Stadt selbst ein.','No se pudo encontrar tu ubicación. Escribe el país y la ciudad.'],
+gpso:['Ustawiono: ','Set to: ','Eingestellt: ','Elegido: '],
+cqp:['wpisz, np. Pol','type, e.g. Pol','tippen, z. B. Pol','escribe, p. ej. Pol'],
+cip:['wpisz kilka liter','type a few letters','ein paar Buchstaben','escribe unas letras'],
+regh:['Ustawi się sam, gdy wybierzesz miasto.','Set automatically when you pick a city.','Wird mit der Stadt automatisch gesetzt.','Se elige solo al escoger la ciudad.'],
+nof:['Brak na liście, możesz zostawić wpisaną nazwę','Not on the list, you can keep what you typed','Nicht in der Liste, du kannst den Namen so lassen','No está en la lista, puedes dejar el nombre escrito'],
+agm:['Zgadzam się, żeby miasto lub region z ogłoszenia były widoczne na mapie.','I agree to the city or region from the ad being shown on the map.','Ich stimme zu, dass Stadt oder Region der Anzeige auf der Karte erscheint.','Acepto que la ciudad o región del anuncio se vea en el mapa.'],
+e8:['Zaznacz zgodę na pokazanie miejsca na mapie.','Tick the box to agree to showing the place on the map.','Bitte stimme der Anzeige auf der Karte zu.','Marca la casilla para mostrar el lugar en el mapa.'],
+myp:['Twoje wpisy','Your posts','Deine Einträge','Tus anuncios'],
+kw:['Szukam pracy','Looking for work','Suche Arbeit','Busco trabajo'],
+ko:['Oferta pracy','Job offer','Stellenangebot','Oferta de trabajo'],
+ed:['Edytuj','Edit','Bearbeiten','Editar'],
+rm:['Usuń','Delete','Löschen','Borrar'],
+rm2:['Na pewno usunąć?','Really delete?','Wirklich löschen?','¿Borrar de verdad?'],
+rmd:['Wpis usunięty.','Post deleted.','Eintrag gelöscht.','Anuncio borrado.'],
+ckt:['Zapisujemy w przeglądarce dane niezbędne do logowania. Za Twoją zgodą zapamiętamy też język i niedokończone ogłoszenie. Nie śledzimy Cię i nie używamy reklamowych plików cookie.','We store what is needed for signing in. If you agree, we also remember your language and unfinished ad. We do not track you or use advertising cookies.','Wir speichern, was für die Anmeldung nötig ist. Mit deiner Zustimmung merken wir uns auch Sprache und unfertige Anzeige. Kein Tracking, keine Werbe-Cookies.','Guardamos lo necesario para iniciar sesión. Si aceptas, recordamos también tu idioma y el anuncio sin terminar. No te rastreamos ni usamos cookies publicitarias.'],
+cky:['Zgadzam się','I agree','Einverstanden','Acepto'],
+ckn:['Tylko niezbędne','Only necessary','Nur notwendige','Solo necesarias'],
+ckb:['Ustawienia cookies','Cookie settings','Cookie-Einstellungen','Ajustes de cookies'],
 vScope:['Gdzie chce pracować','Wants to work','Arbeitsort','Dónde quiere trabajar'],
 lgh:['Zaloguj się e-mailem','Sign in with email','Mit E-Mail anmelden','Entra con tu correo'],
 lgp:['Bez hasła i za darmo. Wyślemy Ci link do logowania.','No password, free of charge. We will email you a sign-in link.','Ohne Passwort und kostenlos. Wir schicken dir einen Anmeldelink.','Sin contraseña y gratis. Te enviaremos un enlace para entrar.'],
@@ -436,7 +471,8 @@ const SC={home:['W swoim kraju','In their own country','Im eigenen Land','En su 
 const SO={home:['Osoby na miejscu','People living nearby','Menschen vor Ort','Gente de la zona'],both:['Także osoby z zagranicy','People from abroad too','Auch Menschen aus dem Ausland','También gente del extranjero']};
 const PN={work:[['oferta pracy','oferty pracy','ofert pracy'],['job offer','job offers'],['Stellenangebot','Stellenangebote'],['oferta de trabajo','ofertas de trabajo']],hire:[['osoba szuka pracy','osoby szukają pracy','osób szuka pracy'],['person looking for work','people looking for work'],['Person sucht Arbeit','Personen suchen Arbeit'],['persona busca trabajo','personas buscan trabajo']]};
 const PE={hour:['za godzinę','per hour','pro Stunde','por hora'],month:['za miesiąc','per month','pro Monat','al mes'],year:['za rok','per year','pro Jahr','al año']};
-const CUR='EUR USD PLN GBP CHF CZK SEK NOK DKK HUF RON UAH TRY CAD AUD NZD MXN BRL ARS COP INR PKR BDT PHP IDR VND JPY CNY KRW AED SAR EGP NGN KES ZAR'.split(' ');
+const C2C={};'EUR:ADATAXBEBGBLCYDEEEESFIFRGFGPGRHRIEITLTLULVMCMEMFMQMTNLPMPTRESISKSMTFVAYT AED:AE AFN:AF XCD:AGAIDMGDKNLCMSVC ALL:AL AMD:AM ANG:ANCWSX AOA:AO USD:AQASBQECFMGUIOMHMPPRPWSVTCTLUMUSVGVI ARS:AR AUD:AUCCCXHMKINFNRTV AWG:AW AZN:AZ BAM:BA BBD:BB BDT:BD XOF:BFBJCIGWMLNESNTG BHD:BH BIF:BI BMD:BM BND:BN BOB:BO BRL:BR BSD:BS BTN:BT NOK:BVNOSJ BWP:BW BYN:BY BZD:BZ CAD:CA CDF:CD XAF:CFCGCMGAGQTD CHF:CHLI NZD:CKNUNZPNTK CLP:CL CNY:CN COP:CO CRC:CR CUP:CU CVE:CV CZK:CZ DJF:DJ DKK:DKFOGL DOP:DO DZD:DZ EGP:EG MAD:EHMA ERN:ER ETB:ET FJD:FJ FKP:FKGS GBP:GBGGIMJE GEL:GE GHS:GH GIP:GI GMD:GM GNF:GN GTQ:GT GYD:GY HKD:HK HNL:HN HTG:HT HUF:HU IDR:ID ILS:ILPS INR:IN IQD:IQ IRR:IR ISK:IS JMD:JM JOD:JO JPY:JP KES:KE KGS:KG KHR:KH KMF:KM KPW:KP KRW:KR KWD:KW KYD:KY KZT:KZ LAK:LA LBP:LB LKR:LK LRD:LR LSL:LS LYD:LY MDL:MD MGA:MG MKD:MK MMK:MM MNT:MN MOP:MO MRU:MR MUR:MU MVR:MV MWK:MW MXN:MX MYR:MY MZN:MZ NAD:NA XPF:NCPFWF NGN:NG NIO:NI NPR:NP OMR:OM PAB:PA PEN:PE PGK:PG PHP:PH PKR:PK PLN:PL PYG:PY QAR:QA RON:RO RSD:RS RUB:RU RWF:RW SAR:SA SBD:SB SCR:SC SDG:SD SEK:SE SGD:SG SHP:SH SLE:SL SOS:SO SRD:SR SSP:SS STN:ST SYP:SY SZL:SZ THB:TH TJS:TJ TMT:TM TND:TN TOP:TO TRY:TR TTD:TT TWD:TW TZS:TZ UAH:UA UGX:UG UYU:UY UZS:UZ VES:VE VND:VN VUV:VU WST:WS YER:YE ZAR:ZA ZMW:ZM ZWL:ZW'.split(' ').forEach(g=>{const[k,v]=g.split(':');for(let i=0;i<v.length;i+=2)C2C[v.slice(i,i+2)]=k});
+const CUR=[...new Set(Object.values(C2C))].sort();
 const CC='AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR XK KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' ');
 const day=n=>new Date(Date.now()-n*864e5).toISOString();
 const EX=[
@@ -474,12 +510,13 @@ const RS={scam:['Oszustwo','Scam','Betrug','Estafa'],fee:['Żądanie opłaty','A
 let sb=null,mail='';
 let mode='',data={w:null,o:null},st={w:'load',o:'load'},ei=-1;
 let li=0,ads=null,state='load',me=null,db=null,cur=null,msg='';
-const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+const OPT=['iww-lang','iww-draft','iww-draft-h'];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){if(v!=null&&OPT.includes(k)&&store.get('iww-consent')!=='all')return;try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
 const t=k=>(mode==='hire'&&T[k+'H']||T[k])[li];
 const el=(n,c,x)=>{const e=document.createElement(n);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const S=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-let dn;
+let dn;const enN=new Intl.DisplayNames(['en'],{type:'region'});
 const sel={c:'',r:'',t:''},on={home:true,both:true,away:true},det={};let shown=[],sample=false,G=null;
 const scope=a=>a.kind==='o'?(a.scope==='both'?'both':'home'):has(SC,a.scope)?a.scope:a.move?'both':'home';
 const scs=()=>mode==='hire'?SC:SO,fscs=()=>mode==='hire'?SO:SC;
@@ -517,7 +554,7 @@ function lang(i){li=i;document.documentElement.lang=L[i];$('lang').value=L[i];dn
  document.querySelectorAll('.cats').forEach(s=>opts(s,Object.entries(C).map(([k,v])=>[k,v[i]]),s.dataset.all?t('all'):t('choose')));
  opts($('type'),Object.entries(TY).map(([k,v])=>[k,v[i]]));opts($('per'),Object.entries(PE).map(([k,v])=>[k,v[i]]));
  document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
- opts($('scope'),Object.entries(fscs()).map(([k,v])=>[k,v[i]]));regs();tos();opts($('vrs'),Object.entries(RS).map(([k,v])=>[k,v[i]]));
+ opts($('scope'),Object.entries(fscs()).map(([k,v])=>[k,v[i]]));regs();tos();curs();$('cq').value=$('country').value?cn($('country').value):'';posts();opts($('vrs'),Object.entries(RS).map(([k,v])=>[k,v[i]]));
  hero();draw()}
 const mineAd=()=>data.w&&me?data.w.find(a=>a.id===me):null,myJobs=()=>data.o&&me?data.o.filter(a=>a.id===me):[];
 const own=()=>mode==='hire'?myJobs()[ei<0?0:ei]:mineAd();
@@ -529,7 +566,7 @@ function draw(){
  shown=base.filter(a=>on[scope(a)]);
  const out=shown.filter(inSel).sort((a,b)=>S(b.ts,30).localeCompare(S(a.ts,30)));
  side(base.filter(inSel),out);G?.dirty();
- $('acct').hidden=!me;$('acct').style.display=me?'flex':'none';$('who').textContent=t('who')+mail;const has1=mode==='hire'?myJobs().length:mineAd();$('mine').textContent=t(has1?'mine':'add');$('match').hidden=!has1;
+ $('acct').hidden=!me;$('acct').style.display=me?'flex':'none';$('who').textContent=t('who')+mail;const has1=mode==='hire'?myJobs().length:mineAd();$('mine').textContent=t(has1&&mode==='work'?'mine':'add');posts();$('match').hidden=!has1;
  $('clr').hidden=!(q||c||r||sel.c||!on.home||!on.both||!on.away);
  $('lh').textContent=state==='load'?t('load'):whereName()+': '+out.length+' '+cntw(out.length);
  const n=[msg&&t(msg),!live?t('demo')+' '+t('exn'):state==='fail'?t('fail'):sample?t('exn'):''].filter(Boolean).join(' ');
@@ -587,14 +624,38 @@ const F=['job','name','acat','country','rg','city','scope','to1','to2','to3','re
 const val=e=>e.type==='checkbox'?e.checked:e.value;
 const read=()=>Object.fromEntries(F.map(i=>[i,val($(i))]));
 const fill=d=>F.forEach(i=>{if(d&&d[i]!=null){const e=$(i);if(e.type==='checkbox')e.checked=!!d[i];else e.value=d[i];if(e.tagName==='SELECT'&&e.selectedIndex<0)e.selectedIndex=0}});
-let wantRg='';
+let wantRg='',curBy=false;
+const nz=x=>String(x||'').normalize('NFD').replace(/\p{M}/gu,'').replace(/ł/gi,'l').replace(/ß/g,'ss').toLowerCase();
+const curFor=()=>C2C[$('scope').value==='away'&&$('to1').value||$('country').value];
+function curs(auto){const s=$('cur'),loc=curFor(),keep=auto&&!curBy&&loc?loc:s.value||loc||'EUR';let nm=c=>c;try{const d=new Intl.DisplayNames([L[li]],{type:'currency'});nm=c=>{try{const n=d.of(c);return n===c?c:c+' ('+n+')'}catch{return c}}}catch{}
+ const top=[...new Set([loc,'EUR','USD','GBP'])].filter(Boolean);s.replaceChildren(...[...top,...CUR.filter(c=>!top.includes(c))].map(c=>new Option(nm(c),c)));s.value=keep;if(s.selectedIndex<0)s.selectedIndex=0}
+function combo(inp,ul,find,pick){let items=[],hi=-1;
+ const shut=()=>{ul.hidden=true;hi=-1;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant')};
+ const mark=()=>[...ul.children].forEach((e,i)=>{e.setAttribute('aria-selected',i===hi);if(i===hi){inp.setAttribute('aria-activedescendant',e.id);e.scrollIntoView({block:'nearest'})}});
+ const show=()=>{items=find(inp.value);hi=-1;ul.replaceChildren(...items.map((o,i)=>{const e=el('li','',o.n);e.id=ul.id+i;e.setAttribute('role','option');if(o.s)e.append(el('span','',o.s));e.onpointerdown=v=>v.preventDefault();e.onclick=()=>{if(o.v!=null){pick(o);shut()}};return e}));ul.hidden=!items.length;inp.setAttribute('aria-expanded',String(!ul.hidden));mark()};
+ inp.addEventListener('input',show);inp.addEventListener('focus',()=>{inp.select();show()});inp.addEventListener('blur',()=>setTimeout(shut,120));
+ inp.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ul.hidden){e.preventDefault();e.stopPropagation();return shut()}if(ul.hidden)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;mark()}else if(e.key==='Enter'){e.preventDefault();const o=items[Math.max(0,hi)];if(o?.v!=null){pick(o);shut()}}})}
+const rank=(l,q)=>{const a=[],b=[];for(const o of l){const h=o.k;if(h.some(x=>x.startsWith(q)))a.push(o);else if(h.some(x=>x.includes(q)))b.push(o)}return[...a,...b]};
+let guess='';try{guess=(navigator.languages||[navigator.language]).map(x=>/-([A-Z]{2})\b/.exec(x)?.[1]).find(c=>CC.includes(c))||'';if(Intl.DateTimeFormat().resolvedOptions().timeZone==='Europe/Warsaw')guess='PL'}catch{}
+const setC=c=>{$('country').value=c;$('cq').value=c?cn(c):'';$('rg').value='';wantRg='';$('city').value='';regs();curs(true)};
+combo($('cq'),$('cql'),v=>{const q=nz(v.trim()),all=CC.map(c=>({v:c,n:cn(c),k:[nz(cn(c)),nz(enN.of(c))]})).sort((a,b)=>a.n.localeCompare(b.n,L[li]));
+ if(!q||q===nz(cn($('country').value)))return[...all.filter(o=>o.v===guess),...all.filter(o=>o.v!==guess)];return rank(all,q).slice(0,30)},o=>{setC(o.v);$('cq').value=o.n;draft();$('city').focus()});
+$('cq').addEventListener('blur',()=>setTimeout(()=>{const q=nz($('cq').value.trim());if(!q){if($('country').value)setC('');return}const c=CC.find(c=>nz(cn(c))===q||nz(enN.of(c))===q);if(c){if(c!==$('country').value)setC(c)}$('cq').value=$('country').value?cn($('country').value):''},150));
+const townRow=(d,o)=>({v:o,n:tname(o),s:d.r[o[3]]?rname(d.r[o[3]]):'',k:[o[0],o[4],o[5],o[6]].filter(Boolean).map(nz)});
+const setT=(d,o)=>{$('city').value=tname(o);if(d.r[o[3]])$('rg').value=d.r[o[3]].id};
+combo($('city'),$('cil'),v=>{const d=det[$('country').value];if(!d)return[];const q=nz(v.trim()),ri=d.r.findIndex(x=>x.id===$('rg').value),all=d.t.map(o=>townRow(d,o));
+ const near=l=>ri<0?l:[...l.filter(o=>o.v[3]===ri),...l.filter(o=>o.v[3]!==ri)];if(!q)return near(all).slice(0,12);const l=near(rank(all,q)).slice(0,20);return l.length?l:[{n:t('nof')}]},o=>{setT(det[$('country').value],o.v);draft()});
+$('city').addEventListener('blur',()=>setTimeout(()=>{const d=det[$('country').value],q=nz($('city').value.trim());if(!d||!q)return;const ri=d.r.findIndex(x=>x.id===$('rg').value),l=d.t.filter(o=>[o[0],o[4],o[5],o[6]].some(n=>n&&nz(n)===q)),o=l.find(o=>o[3]===ri)||l[0];if(o)setT(d,o)},150));
+$('cur').addEventListener('change',()=>{curBy=true});
+$('gps').onclick=()=>{const m=x=>{$('gpsm').textContent=x};if(!navigator.geolocation)return m(t('gpse'));m(t('gpsw'));
+ navigator.geolocation.getCurrentPosition(async p=>{try{const at=[p.coords.longitude,p.coords.latitude],c=G?.at(at);if(!c||!CC.includes(c))throw 0;const d=await load(c);let b=null,bd=9;for(const o of d.t){const x=d3.geoDistance(at,[o[2],o[1]]);if(x<bd)bd=x,b=o}
+   setC(c);regs();if(b&&bd<.03)setT(d,b);curs(true);draft();m(t('gpso')+[$('city').value,cn(c)].filter(Boolean).join(', '))}catch{m(t('gpse'))}},e=>m(t(e.code===1?'gpsn':'gpse')),{enableHighAccuracy:false,timeout:12000,maximumAge:600000})};
 function regs(){const c=$('country').value,s=$('rg');const keep=s.value||wantRg;
- const put=d=>{if($('country').value!==c)return;opts(s,(d?.r||[]).map(x=>[x.id,rname(x)]).sort((a,b)=>a[1].localeCompare(b[1],L[li])),t('choose'));s.value=keep;if(s.selectedIndex<0)s.selectedIndex=0;else wantRg='';towns()};
+ const put=d=>{if($('country').value!==c)return;opts(s,(d?.r||[]).map(x=>[x.id,rname(x)]).sort((a,b)=>a[1].localeCompare(b[1],L[li])),t('choose'));s.value=keep;if(s.selectedIndex<0)s.selectedIndex=0;else wantRg=''};
  if(!c){put(null);return}put(det[c]);if(!det[c])load(c).then(put).catch(()=>{});}
-function towns(){const d=det[$('country').value],i=d?d.r.findIndex(x=>x.id===$('rg').value):-1;$('towns').replaceChildren(...(d?d.t:[]).filter(o=>i<0||o[3]===i).slice(0,400).map(o=>{const e=el('option');e.value=tname(o);return e}))}
 const tos=()=>{const w=$('scope').value==='away';$('tow').hidden=!w;$('cityl').textContent=t(w?'fCityA':'fCity')};
-$('country').addEventListener('change',()=>{$('rg').value='';wantRg='';regs()});$('rg').addEventListener('change',towns);$('scope').addEventListener('change',tos);
-const sync=d=>{fill(d);wantRg=d&&S(d.rg,60)||'';regs();tos()};
+$('to1').addEventListener('change',()=>curs(true));$('scope').addEventListener('change',()=>curs(true));$('scope').addEventListener('change',tos);
+const sync=d=>{curs();fill(d);$('cq').value=$('country').value?cn($('country').value):'';curs(!(d&&d.job&&d.cur));if(d&&d.cur&&d.job){$('cur').value=d.cur}curBy=false;wantRg=d&&S(d.rg,60)||'';regs();tos()};
 const say=k=>{$('err').hidden=!k;$('err').textContent=k?t(k):''};
 let armed=false,clean=false;
 function edit(ix=-1){if(live&&!me)return login();ei=ix;const a=mode==='hire'?(ix<0?null:myJobs()[ix]):mineAd();msg='';say();armed=false;$('del').textContent=t('del');$('del').hidden=!a;
@@ -602,13 +663,18 @@ function edit(ix=-1){if(live&&!me)return login();ei=ix;const a=mode==='hire'?(ix
  regs();tos();
  if(!live){say('demo');$('save').disabled=true;$('form').prepend($('err'))}
  $('edit').showModal()}
-$('mine').onclick=()=>{const l=mode==='hire'?myJobs():[];if(!l.length)return edit();
- $('mls').replaceChildren(...l.map((a,i)=>{const b=el('button','',S(a.job,70));b.type='button';b.append(el('span','',place(a)));b.onclick=()=>{$('mylist').close();clean=true;edit(i)};return b}));$('mylist').showModal()};
-$('mln').onclick=()=>{$('mylist').close();clean=true;edit()};$('mlc').onclick=()=>$('mylist').close();
+$('mine').onclick=()=>{clean=true;edit()};
+$('mln').onclick=$('mlc').onclick=()=>$('mylist').close();
+const mineAll=()=>me?[mineAd(),...myJobs()].filter(Boolean):[];
+function posts(){const l=mineAll();$('postw').hidden=!l.length&&!$('pmsg').textContent;$('posts').replaceChildren(...l.map(a=>{const e=el('li'),x=el('div'),h=el('b','',S(a.job,70));h.dir='auto';x.append(h,t(a.kind==='o'?'ko':'kw')+', '+place(a));
+  const m=a.kind==='o'?'hire':'work',b1=el('button','b g',t('ed')),b2=el('button','b',t('rm'));b1.type=b2.type='button';b1.setAttribute('aria-label',t('ed')+': '+S(a.job,70));b2.setAttribute('aria-label',t('rm')+': '+S(a.job,70));
+  b1.onclick=()=>{$('pmsg').textContent='';if(mode!==m){history.pushState(null,'','#'+m);route()}clean=true;edit(m==='hire'?myJobs().findIndex(o=>o.rid===a.rid):-1)};
+  let sure=false;b2.onclick=async()=>{if(!sure){sure=true;b2.textContent=t('rm2');setTimeout(()=>{sure=false;b2.textContent=t('rm')},5000);return}b2.disabled=true;const{error}=await sb.from('listings').delete().eq('id',a.rid);if(error){b2.disabled=false;$('pmsg').textContent=t('cfail');return}$('pmsg').textContent=t('rmd');await pull()};
+  const w=el('div','act');w.append(b1,b2);e.append(x,w);return e}))}
 $('match').onclick=()=>{const a=mode==='hire'?myJobs()[0]:mineAd();if(!a)return;$('cat').value=a.cat;if($('cat').selectedIndex<0)$('cat').value='';go(lands(a)[0]);$('map').scrollIntoView()};
 $('look').onclick=()=>$('map').scrollIntoView();
 $('ecl').onclick=()=>$('edit').close();
-$('quick').onsubmit=e=>{e.preventDefault();edit();for(const [a,b] of [['qjob','job'],['qname','name'],['qcountry','country']])if($(a).value)$(b).value=$(a).value;regs();draft()};
+$('quick').onsubmit=e=>{e.preventDefault();edit();for(const [a,b] of [['qjob','job'],['qname','name'],['qcountry','country']])if($(a).value)b==='country'?($(b).value!==$(a).value&&setC($(a).value)):$(b).value=$(a).value;draft()};
 const dk=()=>mode==='hire'?'iww-draft-h':'iww-draft';const dr=()=>{try{return JSON.parse(store.get(dk()))||{}}catch{return{}}};
 const draft=()=>{if(mode==='hire'?ei<0:!mineAd())store.set(dk(),JSON.stringify(read()))};
 $('form').oninput=draft;
@@ -618,7 +684,7 @@ $('form').onsubmit=async e=>{e.preventDefault();const f=read();for(const k in f)
  if(!(n>=0))return say('e5');
  const to=[...new Set([f.to1,f.to2,f.to3].filter(Boolean))];if(f.scope==='away'&&!to.length)return say('e6');
  if(!isMail(f.contact)&&!isTel(f.contact))return say('e2');
- if(!$('ok').checked)return say('e3');
+ if(!$('okm').checked)return say('e8');if(!$('ok').checked)return say('e3');
  if(!me)return login();if(mode==='hire'&&ei<0&&myJobs().length>9)return say('e7');
  say();$('save').disabled=true;
  f.city=f.city.charAt(0).toLocaleUpperCase()+f.city.slice(1);
@@ -627,9 +693,9 @@ $('form').onsubmit=async e=>{e.preventDefault();const f=read();for(const k in f)
  const tw=d&&f.city?d.t.find(o=>(ri<0||o[3]===ri)&&[o[0],o[4],o[5],o[6]].some(n=>low1(n)===low1(f.city))):null;if(tw&&ri<0)ri=tw[3];
  const spot=tw?{lat:tw[1],lng:tw[2]}:ri>=0?{lat:d.r[ri].at[1],lng:d.r[ri].at[0]}:{};
  try{const doc={...r,...spot,rg:ri>=0?d.r[ri].id:'',to:f.scope==='away'?to:[],cat:acat,pay:n,ts:old&&S(old.ts,30)||new Date().toISOString()};
-  const pl={kind:H?'o':'w',job:doc.job,name:doc.name,cat:doc.cat,country:doc.country,rg:doc.rg,city:doc.city,lat:doc.lat??null,lng:doc.lng??null,scope:doc.scope,dests:doc.to,remote:doc.remote,type:doc.type,langs:doc.langs,pay:n,cur:doc.cur,per:doc.per,about:doc.about,seats:H?Math.max(0,parseInt(seats,10)||0):0,terms_version:'draft'};
+  const pl={kind:H?'o':'w',job:doc.job,name:doc.name,cat:doc.cat,country:doc.country,rg:doc.rg,city:doc.city,lat:doc.lat??null,lng:doc.lng??null,scope:doc.scope,dests:doc.to,remote:doc.remote,type:doc.type,langs:doc.langs,pay:n,cur:doc.cur,per:doc.per,about:doc.about,seats:H?Math.max(0,parseInt(seats,10)||0):0,terms_version:'draft',map_consent:true};
   const{error}=await sb.rpc('save_listing',{p_id:old?old.rid:null,p:pl,p_contact:f.contact});if(error)throw error;await pull();
-  if(!H||ei<0)store.set(dk(),null);if(H)$('form').reset();$('ok').checked=false;msg='saved';$('edit').close();draw();$('ads').scrollIntoView()}
+  if(!H||ei<0)store.set(dk(),null);if(H)$('form').reset();$('ok').checked=$('okm').checked=false;msg='saved';$('edit').close();draw();$('ads').scrollIntoView()}
  catch{say('e4')}finally{$('save').disabled=false}};
 $('del').onclick=async()=>{if(!armed){armed=true;$('del').textContent=t('del2');return}
  const o=own();try{const{error}=await sb.from('listings').delete().eq('id',o.rid);if(error)throw error;await pull();$('form').reset();tos();regs();msg='gone';$('edit').close();draw()}catch{say('e4')}};
@@ -638,7 +704,7 @@ $('ctry').addEventListener('input',()=>go($('ctry').value));
 $('clr').onclick=()=>{for(const i of ['q','cat'])$(i).value='';$('frem').checked=false;on.home=on.both=on.away=true;go()};
 $('qjob').addEventListener('input',hero);
 $('lang').onchange=e=>{const i=L.indexOf(e.target.value);store.set('iww-lang',L[i]);lang(i)};
-CUR.forEach(c=>$('cur').append(new Option(c,c)));
+
 const want=[store.get('iww-lang'),...(navigator.languages||[])].map(x=>L.indexOf(String(x||'').slice(0,2))).find(i=>i>=0);
 function route(){const h=location.hash.slice(1),m=h==='work'||h==='hire'?h:'';if(m===mode&&document.body.dataset.mode!=null)return;
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());mode=m;document.body.dataset.mode=m;$('home').hidden=!!m;$('app').hidden=!m;msg='';ei=-1;clean=false;
@@ -647,6 +713,9 @@ function route(){const h=location.hash.slice(1),m=h==='work'||h==='hire'?h:'';if
  for(const i of ['q','cat','qjob','qname'])$(i).value='';$('frem').checked=false;on.home=on.both=on.away=true;sel.c=sel.r=sel.t='';
  lang(li);if(m){$('form').reset();sync(dr());go()}scrollTo(0,0)}
 lang(want??1);$('s1').replaceChildren(...strips(9,'I want work',6).children);$('s2').replaceChildren(...strips(9,'I want workers',2).children);
+$('ck').hidden=!!store.get('iww-consent');
+const ckSet=v=>{store.set('iww-consent',v);if(v==='all'){store.set('iww-lang',L[li]);if($('edit').open)draft()}else OPT.forEach(k=>store.set(k,null));$('ck').hidden=true};
+$('cky').onclick=()=>ckSet('all');$('ckn').onclick=()=>ckSet('min');$('ckb').onclick=()=>{$('ck').hidden=false;$('cky').focus()};
 addEventListener('hashchange',route);route();
 const Q=['qjob','qname','qcountry'],hot=window.claude?.hot;
 hot?.snapshot?.(()=>({m:mode,e:ei,f:read(),q:Q.map(i=>$(i).value),o:$('edit').open,s:{...sel}}));
@@ -755,11 +824,11 @@ function globe(){
  js('low').then(t=>{lo=ready(feats(t));for(const o of lo)if(o.c&&!(info.get(o.c)?.r>o.r))info.set(o.c,o);$('mst').hidden=true;dirty();if(sel.c)fly();
   return js('high').then(t=>{high=ready(feats(t));dirty()}).catch(()=>{})}).catch(()=>{$('mst').dataset.t='mfail';$('mst').textContent=t('mfail');$('mst').hidden=false});
  document.fonts?.ready.then(dirty);
- return{fly,dirty}}
+ return{fly,dirty,at:g=>(high||lo).find(o=>o.c&&d3.geoDistance(o.at,g)<=o.rr+.01&&d3.geoContains(o.f,g))?.c}}
 try{G=globe()}catch(e){console.error(e);$('mst').dataset.t='mfail';$('mst').textContent=t('mfail')}
 (async()=>{
  if(!live){st.w=st.o='ok';return draw()}
- try{const h=location.hash;await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+ try{const h=location.hash;await new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/supabase.js';s.onload=ok;s.onerror=no;document.head.append(s)});
   sb=supabase.createClient('https://ipnicpqtrkzuygfbucjw.supabase.co','sb_publishable_ZD4f8YJhdCyA0HirXx0bUg_pZWn53Pi',{auth:{flowType:'implicit'}});
   sb.auth.onAuthStateChange((ev,s)=>{const was=me;me=s?.user?.id||null;mail=s?.user?.email||'';if(me===was){draw();return}
    setTimeout(()=>{if(me&&$('login').open)$('login').close();if(me&&!mode&&/access_token=/.test(h)){const m=store.get('iww-mode');if(m==='work'||m==='hire')location.hash=m}pull()},0)});
