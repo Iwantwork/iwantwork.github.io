@@ -38,8 +38,8 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 .top a.n{color:#fff;padding:11px 0;text-underline-offset:4px}
 .top select{width:auto;background:transparent;border-color:#ffffff80;color:#fff}.top option{color:#1a1b1f;background:#fff}
 #tabs{display:flex;gap:8px}#tabs a{display:grid;place-items:center;text-align:center;min-height:46px;padding:6px 18px;color:#fff;font-weight:700;text-decoration:none;border-radius:4px;box-shadow:inset 0 0 0 1.5px #ffffff66;line-height:1.2}
-#tabs a[aria-current]{color:#1a1b1f;box-shadow:none;background:#ff6b1a}#tabs a[href="#hire"][aria-current]{background:#c6ff00}
-@media(max-width:640px){#tabs{order:3;width:100%}#tabs a{flex:1;padding:6px 8px}}
+#tabs a[aria-current]{color:#1a1b1f;box-shadow:none;background:#ff6b1a}#tabs a[href="#hire"][aria-current]{background:#c6ff00}#tabs a[href="#post"][aria-current]{background:#fff}
+@media(max-width:640px){#tabs{order:3;width:100%}#tabs a{flex:1;padding:6px 6px;font-size:15px}}
 .hero{background:var(--black);color:#fff;padding-top:clamp(20px,3vw,44px);overflow:clip}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:center}
 .hero p.l{font-size:18px;margin:18px 0 24px;max-width:44ch}
@@ -60,7 +60,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 </style>
 <header class="top"><div class="in">
 <a class="logo" href="#home">I WANT WORK</a>
-<nav id="tabs"><a href="#work" data-t="tw">Szukam pracy</a><a href="#hire" data-t="th">Szukam pracownika</a></nav>
+<nav id="tabs"><a href="#work" data-t="tw">Szukam pracy</a><a href="#hire" data-t="th">Szukam pracownika</a><a href="#post" data-t="tp">Dodaj ogłoszenie</a></nav>
 <select id="lang" aria-label="Language"><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option></select>
 </div></header>
 
@@ -79,33 +79,33 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 <section class="band" id="home" style="padding-top:clamp(20px,3vw,44px)"><div class="in">
 <h1 data-t="hh">Ludzie szukają pracy, firmy szukają ludzi</h1>
 <div class="two">
-<a class="half" href="#work"><div><div class="big">I WANT<br>WORK</div><h2 data-t="tw">Szukam pracy</h2><p data-t="hw">Dodaj swoje ogłoszenie i przeglądaj oferty pracodawców na mapie.</p></div><div class="strips" id="s1" aria-hidden="true"></div></a>
-<a class="half" href="#hire"><div><div class="big">I WANT<br>WORKERS</div><h2 data-t="th">Szukam pracownika</h2><p data-t="he">Dodaj ofertę pracy i znajdź na mapie ludzi gotowych do pracy.</p></div><div class="strips" id="s2" aria-hidden="true"></div></a>
+<a class="half" href="#work"><div><div class="big">I WANT<br>WORK</div><h2 data-t="tw">Szukam pracy</h2><p data-t="hw">Przeglądaj oferty pracodawców na mapie świata.</p></div><div class="strips" id="s1" aria-hidden="true"></div></a>
+<a class="half" href="#hire"><div><div class="big">I WANT<br>WORKERS</div><h2 data-t="th">Szukam pracownika</h2><p data-t="he">Znajdź na mapie świata ludzi gotowych do pracy.</p></div><div class="strips" id="s2" aria-hidden="true"></div></a>
 </div>
 <p style="font-size:20px;font-weight:500" data-t="hf">Za darmo dla obu stron. Ogłoszenia, oferty i kontakt nic nie kosztują.</p>
+<a class="b" href="#post" data-t="tp" style="margin-top:20px;background:#fff">Dodaj ogłoszenie</a>
+</div></section>
+<style>
+#post h1{max-width:20ch}#post .lead{font-size:18px;margin:12px 0 0;max-width:60ch}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.pick>div{background:#ff6b1a;color:#1a1b1f;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;align-items:flex-start;gap:10px}.pick>div+div{background:#c6ff00}
+.pick h2{font-size:clamp(26px,3.4vw,34px)}.pick p{font-size:17px;margin-bottom:10px}.pick .b{margin-top:auto;background:#1a1b1f;color:#fff}
+@media(max-width:700px){.pick{grid-template-columns:minmax(0,1fr)}}
+#acct{border-top:1px solid var(--line);padding-top:12px}#pmsg{font-weight:500;margin-top:14px}
+</style>
+<section class="band" id="post" hidden><div class="in">
+<h1 data-t="tp">Dodaj ogłoszenie</h1>
+<p class="lead" data-t="plead">Wybierz, kim jesteś. Dodanie wpisu jest darmowe i zajmuje kilka minut.</p>
+<p class="note" id="pdemo" hidden data-t="demo"></p>
+<div class="pick">
+<div><h2 data-t="pw">Szukam pracy</h2><p data-t="pwp">Dodaj ogłoszenie o sobie. Zobaczą je pracodawcy.</p><button type="button" class="b" id="aw">Dodaj swoje ogłoszenie</button></div>
+<div><h2 data-t="ph">Szukam pracownika</h2><p data-t="php">Dodaj ofertę pracy swojej firmy. Możesz mieć do 10 ofert.</p><button type="button" class="b" id="ah" data-t="pah">Dodaj ofertę pracy</button></div>
+</div>
+<p id="pmsg" role="status"></p>
+<div id="postw" hidden><h2 data-t="myp" style="margin-top:36px;font-size:28px">Twoje wpisy</h2><ul id="posts"></ul></div>
+<p id="acct" hidden style="display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin-top:24px"><span id="who"></span><button type="button" class="txt" id="lout" data-t="lout">Wyloguj</button><button type="button" class="txt" id="dacc" data-t="dacc">Usuń konto i wpisy</button></p>
 </div></section>
 <div id="app" hidden>
-<section class="band hero" id="start"><div class="in">
-<div>
-<h1 data-t="h1">Powiedz światu, że chcesz pracować</h1>
-<p class="l" data-t="lead">Tutaj to Ty dajesz ogłoszenie. Napisz, co umiesz i gdzie chcesz pracować, a pracodawcy odezwą się do Ciebie.</p>
-<p class="free"><b data-t="fr1">Całkowicie za darmo dla szukających pracy.</b> <span data-t="fr2">Pracodawca też nic nie płaci za kontakt.</span></p>
-<button type="button" class="b g" id="look" data-t="look">Zobacz oferty pracy</button>
-</div>
-<div class="sheet">
-<form id="quick">
-<div class="big">I WANT<br><span id="bw">WORK</span></div>
-<div class="fill">
-<label><span data-t="fJob">Zawód lub praca, której szukasz</span><input id="qjob" maxlength="70" autocomplete="off" data-p="pJob" placeholder="np. spawacz, opiekunka"></label>
-<label><span data-t="fName">Imię</span><input id="qname" maxlength="40" autocomplete="given-name"></label>
-<label><span data-t="fCountry">Kraj</span><select id="qcountry" class="ctry"></select></label>
-</div>
-<button class="b" id="qgo" data-t="go">Dokończ ogłoszenie</button>
-</form>
-<div class="strips" id="hs" aria-hidden="true"></div>
-</div>
-</div></section>
-
 <style>
 .head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
 .own{padding-bottom:clamp(28px,4vw,44px);margin-bottom:clamp(28px,4vw,44px);border-bottom:3px solid var(--ink)}.own>p:not(#acct),#h2b+p{font-size:18px;margin:10px 0 18px;max-width:56ch}
@@ -127,23 +127,6 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 .ex{align-self:flex-start;background:#fff;padding:1px 8px;font-size:13px;font-weight:500}
 .none{padding:36px 0;font-size:18px}
 </style>
-<section class="band" id="board"><div class="in">
-<div class="own"><h2 data-t="own">Oferta przyszłego pracownika</h2><p data-t="ownp">Szukasz pracy? Dodaj tutaj ogłoszenie o sobie. Zobaczą je pracodawcy.</p><div class="act"><button class="b g" id="match" data-t="match" hidden>Pokaż pasujące</button><button class="b" id="mine" data-t="add">Dodaj ogłoszenie</button></div>
-<div id="postw" hidden><h3 data-t="myp" style="font-size:22px;font-weight:900;margin-top:26px">Twoje wpisy</h3><ul id="posts"></ul><p id="pmsg" role="status"></p></div>
-<p id="acct" hidden style="display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin-top:10px"><span id="who"></span><button type="button" class="txt" id="lout" data-t="lout">Wyloguj</button><button type="button" class="txt" id="dacc" data-t="dacc">Usuń konto i wpisy</button></p></div>
-<h2 id="h2b" data-t="h2">Oferty pracodawców</h2>
-<p data-t="h2p">Te oferty dodali pracodawcy. Wybierz coś dla siebie na mapie lub liście.</p>
-<div class="filters">
-<label><span data-t="sQ">Szukaj</span><input id="q" type="search" data-p="pQ" placeholder="zawód, miasto, język"></label>
-<label><span data-t="fCat">Branża</span><select id="cat" class="cats" data-all="1"></select></label>
-<label><span data-t="fCountry">Kraj</span><select id="ctry" class="ctry" data-all="1"></select></label>
-</div>
-<div class="checks">
-<label class="c"><input type="checkbox" id="frem"><span data-t="rem">Praca zdalna</span></label>
-<button class="txt" id="clr" data-t="clr" hidden>Wyczyść filtry</button>
-</div>
-</div></section>
-
 <style>
 #board{padding-bottom:20px}
 #map{background:#111215;color:#fff;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);--ink:#fff;--link:#ff9a52}
@@ -167,19 +150,30 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 #zoom{position:absolute;right:16px;top:16px;display:grid;gap:8px}
 #zoom button{width:46px;height:46px;border:0;border-radius:4px;background:#fff;color:#1a1b1f;font-size:24px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center}
 #tip{display:none;position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font-size:14px;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none}@media(pointer:coarse){#tip{display:block}}
+#gh{position:absolute;z-index:1;left:max(16px,2vw);top:18px;right:80px;font-size:clamp(24px,4vw,36px);text-shadow:0 2px 10px #000;pointer-events:none}#tolist{flex:none}
+#lh{margin-top:20px}.filters{margin-top:0}
 #mst{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#111215d9;padding:10px 16px;margin:0;text-align:center}
 @media(max-width:860px){#map{grid-template-columns:minmax(0,1fr)}#globe{order:-1;height:min(108vw,64vh);min-height:360px}#side{height:auto;padding:20px max(5vw,16px) 32px}}
 #ads{padding-top:clamp(28px,4vw,48px)}
 .sc{display:flex;gap:9px;align-items:flex-start;font-size:15px;font-weight:500}.sc .dot{margin-top:2px}
 </style>
 <section id="map" aria-label="Mapa">
-<div id="side"><nav id="crumb"></nav><h3 id="where"></h3><p id="num"></p><div id="leg"></div><ul id="sub"></ul></div>
-<div id="globe"><canvas id="gl"></canvas><canvas id="ov" tabindex="0" role="img" data-a="mapa"></canvas>
+<div id="side"><nav id="crumb"></nav><h3 id="where"></h3><p id="num"></p><div id="leg"></div><ul id="sub"></ul><button type="button" class="b" id="tolist" data-t="tolist">Zobacz listę</button></div>
+<div id="globe"><h1 id="gh" data-t="h2">Oferty pracodawców</h1><canvas id="gl"></canvas><canvas id="ov" tabindex="0" role="img" data-a="mapa"></canvas>
 <div id="zoom"><button type="button" id="zi" data-a="zi">+</button><button type="button" id="zo" data-a="zo">−</button><button type="button" id="zw" data-a="world"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button></div>
 <p id="tip" data-t="tip">Przybliżaj dwoma palcami</p>
 <p id="mst" data-t="mload">Wczytywanie mapy…</p></div>
 </section>
 <section class="band" id="ads"><div class="in">
+<div class="filters">
+<label><span data-t="sQ">Szukaj</span><input id="q" type="search" data-p="pQ" placeholder="zawód, miasto, język"></label>
+<label><span data-t="fCat">Branża</span><select id="cat" class="cats" data-all="1"></select></label>
+<label><span data-t="fCountry">Kraj</span><select id="ctry" class="ctry" data-all="1"></select></label>
+</div>
+<div class="checks">
+<label class="c"><input type="checkbox" id="frem"><span data-t="rem">Praca zdalna</span></label>
+<button class="txt" id="clr" data-t="clr" hidden>Wyczyść filtry</button>
+</div>
 <h2 id="lh" role="status"></h2>
 <p class="note" id="note" hidden></p>
 <div id="list"></div>
@@ -263,8 +257,6 @@ dialog::backdrop{background:#0b0c0ed0}
 <form id="lf1"><label><span data-t="lgm">Twój e-mail</span><input id="lmail" type="email" autocomplete="email" maxlength="120"></label><button class="b" id="lsend" data-t="lgs" style="margin-top:14px">Wyślij</button></form>
 <form id="lf2" hidden><p data-t="lgc" style="margin:16px 0 10px">Sprawdź pocztę, także spam. Kliknij link z wiadomości albo, jeśli jest w niej kod, wpisz go tutaj.</p><label><span data-t="lgk">Kod z e-maila</span><input id="lcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label><button class="b" id="lver" data-t="lgv" style="margin-top:14px">Zaloguj</button></form>
 <p class="err" id="lerr" role="alert" hidden style="margin-top:12px"></p><button type="button" class="txt" id="lgx" data-t="close">Zamknij</button></dialog>
-<dialog id="mylist" aria-labelledby="mlh"><h2 id="mlh" data-t="mine">Moje oferty</h2><div id="mls"></div><div class="act"><button class="b" id="mln" data-t="addn">Dodaj kolejną ofertę</button><button class="b g" id="mlc" data-t="close">Zamknij</button></div></dialog>
-<style>#mls{margin:14px 0 20px}#mls button{display:block;width:100%;text-align:start;min-height:52px;padding:8px 0;background:none;border:0;border-bottom:1px solid var(--line);font-weight:700;cursor:pointer}#mls span{display:block;font-weight:400;color:var(--soft)}</style>
 <dialog id="view" aria-labelledby="vh"><h2 id="vh" dir="auto"></h2><dl id="vdl"></dl><p id="vab" dir="auto"></p>
 <div class="tear" id="vct" hidden></div>
 <p data-t="fr3" style="font-weight:500;margin-bottom:12px">Kontakt jest bezpłatny dla pracodawcy.</p>
@@ -279,6 +271,18 @@ dialog::backdrop{background:#0b0c0ed0}
 const $=i=>document.getElementById(i),L=['pl','en','de','es'];
 const LIVE=false,live=LIVE||/[?&]beta=1/.test(location.search);
 const T={
+tolistH:['Zobacz listę ogłoszeń','See the list of ads','Zur Liste der Anzeigen','Ver la lista de anuncios'],
+tolist:['Zobacz listę ofert','See the list of offers','Zur Liste der Angebote','Ver la lista de ofertas'],
+mt:['Pokaż pasujące','Show matches','Passende zeigen','Ver coincidencias'],
+pah:['Dodaj ofertę pracy','Post a job offer','Stelle ausschreiben','Publicar oferta'],
+pawm:['Edytuj swoje ogłoszenie','Edit your ad','Anzeige bearbeiten','Editar mi anuncio'],
+paw:['Dodaj swoje ogłoszenie','Post your ad','Anzeige aufgeben','Publicar mi anuncio'],
+php:['Dodaj ofertę pracy swojej firmy. Możesz mieć do 10 ofert.','Post your company’s job offer. You can have up to 10.','Gib ein Stellenangebot deiner Firma auf. Bis zu 10 sind möglich.','Publica una oferta de tu empresa. Puedes tener hasta 10.'],
+ph:['Szukam pracownika','I want workers','Ich suche Personal','Busco personal'],
+pwp:['Dodaj ogłoszenie o sobie. Zobaczą je pracodawcy.','Post an ad about yourself. Employers will see it.','Gib eine Anzeige über dich auf. Arbeitgeber sehen sie.','Publica un anuncio sobre ti. Lo verán las empresas.'],
+pw:['Szukam pracy','I want work','Ich suche Arbeit','Busco trabajo'],
+plead:['Wybierz, kim jesteś. Dodanie wpisu jest darmowe i zajmuje kilka minut.','Choose who you are. Posting is free and takes a few minutes.','Wähle, wer du bist. Der Eintrag ist kostenlos und dauert ein paar Minuten.','Elige quién eres. Publicar es gratis y lleva unos minutos.'],
+tp:['Dodaj ogłoszenie','Post an ad','Anzeige aufgeben','Publicar anuncio'],
 lpp:['Polityka prywatności','Privacy policy','Datenschutz (Englisch)','Privacidad (en inglés)'],
 ltt:['Regulamin','Terms of use','Nutzungsbedingungen (Englisch)','Condiciones (en inglés)'],
 lgt:['Przed publikacją przeczytaj:','Before publishing, please read:','Vor dem Veröffentlichen bitte lesen:','Antes de publicar, lee:'],
@@ -330,7 +334,7 @@ demo:['Wersja pokazowa: możesz przeglądać mapę i przykłady, ale dodawanie w
 e7:['Masz już 10 ofert. Usuń jedną, aby dodać nową.','You already have 10 offers. Delete one to add another.','Du hast schon 10 Angebote. Lösche eins, um ein neues hinzuzufügen.','Ya tienes 10 ofertas. Borra una para añadir otra.'],
 e1H:['Uzupełnij stanowisko, firmę, branżę, kraj i opis.','Fill in the job, company, field, country and description.','Fülle Stelle, Firma, Branche, Land und Beschreibung aus.','Completa puesto, empresa, sector, país y descripción.'],
 goneH:['Oferta usunięta.','Offer deleted.','Angebot gelöscht.','Oferta borrada.'],
-savedH:['Opublikowano. Twoją ofertę widzą teraz szukający pracy na swojej stronie. Poniżej są kandydaci.','Published. Job seekers can now see your offer on their page. Candidates are below.','Veröffentlicht. Arbeitsuchende sehen dein Angebot jetzt auf ihrer Seite. Unten stehen Bewerber.','Publicado. Quienes buscan trabajo ya ven tu oferta en su página. Abajo hay candidatos.'],
+savedH:['Opublikowano. Twoją ofertę widzą teraz szukający pracy.','Published. People looking for work can now see your offer.','Veröffentlicht. Arbeitsuchende sehen dein Angebot jetzt.','Publicado. Quienes buscan trabajo ya ven tu oferta.'],
 delH:['Usuń ofertę','Delete offer','Angebot löschen','Borrar oferta'],
 agreeH:['Mogę wystawić ofertę w imieniu tej firmy i zgadzam się na publikację tych danych. Mogę je w każdej chwili usunąć.','I may post for this company and agree to these details being published. I can delete them at any time.','Ich darf für diese Firma inserieren und stimme der Veröffentlichung zu. Ich kann die Daten jederzeit löschen.','Puedo publicar en nombre de esta empresa y acepto que se publiquen estos datos. Puedo borrarlos cuando quiera.'],
 cHintH:['Zobaczy go każdy, kto otworzy ofertę.','Anyone who opens the offer can see it.','Jeder, der das Angebot öffnet, sieht das.','Lo verá cualquiera que abra la oferta.'],
@@ -358,50 +362,25 @@ emptyH:['Nikt jeszcze nie szuka tu pracy.','Nobody is looking for work here yet.
 noneH:['Brak ogłoszeń dla tych filtrów. Zmień kraj lub branżę.','No ads match these filters. Try another country or field.','Keine Anzeigen für diese Filter. Ändere Land oder Branche.','Ningún anuncio con estos filtros. Prueba otro país o sector.'],
 seeH:['Zobacz ogłoszenie','See the ad','Anzeige ansehen','Ver anuncio'],
 exnH:['Te ogłoszenia to przykłady, a osoby są zmyślone. Znikną, gdy pojawi się pierwsze prawdziwe ogłoszenie.','These ads are examples and the people are made up. They disappear once the first real ad is posted.','Diese Anzeigen sind Beispiele, die Personen sind erfunden. Sie verschwinden mit der ersten echten Anzeige.','Estos anuncios son ejemplos y las personas son inventadas. Desaparecen con el primer anuncio real.'],
-matchH:['Pokaż osoby pasujące do oferty','Show people who match my offer','Passende Personen zeigen','Ver personas que encajan'],
-match:['Pokaż pasujące do mojego ogłoszenia','Show matches for my ad','Passende zu meiner Anzeige','Ver las que encajan conmigo'],
-addn:['Dodaj kolejną ofertę','Add another offer','Weiteres Angebot','Añadir otra oferta'],
-mineH:['Moje oferty','My offers','Meine Angebote','Mis ofertas'],
-addH:['Dodaj ofertę pracy','Post a job offer','Stelle ausschreiben','Publicar oferta'],
 h2H:['Ludzie gotowi do pracy','People ready to work','Menschen, die arbeiten wollen','Personas listas para trabajar'],
-goH:['Dokończ ofertę','Finish your offer','Angebot fertigstellen','Terminar la oferta'],
 vNameH:['Imię','First name','Vorname','Nombre'],
 vName:['Firma','Company','Firma','Empresa'],
 fNameH:['Firma','Company','Firma','Empresa'],
 pJobH:['np. spawacz, kelnerka','e.g. welder, waiter','z. B. Schweißer, Kellnerin','p. ej. soldador, camarera'],
 fJobH:['Kogo szukasz','Who you are looking for','Wen du suchst','A quién buscas'],
-lookH:['Zobacz szukających pracy','See people looking for work','Arbeitsuchende ansehen','Ver quién busca trabajo'],
 fr3H:['Kontakt jest bezpłatny dla pracodawcy.','Contact is free for employers.','Der Kontakt ist für Arbeitgeber kostenlos.','El contacto es gratis para las empresas.'],
-fr2H:['Dla szukających pracy też wszystko jest za darmo.','Everything is free for job seekers too.','Auch für Arbeitsuchende ist alles kostenlos.','Para quien busca trabajo también es todo gratis.'],
-fr1H:['Pracodawca nic nie płaci za ofertę ani za kontakt.','Employers pay nothing for an offer or for contact.','Arbeitgeber zahlen nichts für Angebot und Kontakt.','La empresa no paga por la oferta ni por el contacto.'],
-leadH:['Dodaj ofertę, a zobaczą ją szukający pracy. Możesz też od razu przejrzeć ich ogłoszenia na mapie i sam się odezwać.','Post an offer and job seekers will see it. You can also browse their ads on the map right away and contact them yourself.','Gib ein Angebot auf, und Arbeitsuchende sehen es. Du kannst auch gleich ihre Anzeigen auf der Karte ansehen und dich melden.','Publica una oferta y la verán quienes buscan trabajo. También puedes mirar ya sus anuncios en el mapa y escribirles.'],
-h1H:['Znajdź ludzi, którzy chcą pracować','Find people who want to work','Finde Menschen, die arbeiten wollen','Encuentra gente que quiere trabajar'],
 hf:['Za darmo dla obu stron. Ogłoszenia, oferty i kontakt nic nie kosztują.','Free for both sides. Ads, offers and contact cost nothing.','Kostenlos für beide Seiten. Anzeigen, Angebote und Kontakt kosten nichts.','Gratis para ambas partes. Anuncios, ofertas y contacto no cuestan nada.'],
-he:['Dodaj ofertę pracy i znajdź na mapie ludzi gotowych do pracy.','Post a job offer and find people ready to work on the map.','Gib ein Stellenangebot auf und finde auf der Karte Menschen, die arbeiten wollen.','Publica una oferta y encuentra en el mapa gente lista para trabajar.'],
-hw:['Dodaj swoje ogłoszenie i przeglądaj oferty pracodawców na mapie.','Post your own ad and browse employers’ offers on the map.','Gib deine Anzeige auf und sieh dir Stellenangebote auf der Karte an.','Publica tu anuncio y mira las ofertas de las empresas en el mapa.'],
+he:['Znajdź na mapie świata ludzi gotowych do pracy.','Find people ready to work on the world map.','Finde auf der Weltkarte Menschen, die arbeiten wollen.','Encuentra en el mapa mundial gente lista para trabajar.'],
+hw:['Przeglądaj oferty pracodawców na mapie świata.','Browse employers’ offers on the world map.','Sieh dir Stellenangebote auf der Weltkarte an.','Mira las ofertas de las empresas en el mapa mundial.'],
 hh:['Ludzie szukają pracy, firmy szukają ludzi','People look for work, companies look for people','Menschen suchen Arbeit, Firmen suchen Menschen','La gente busca trabajo, las empresas buscan gente'],
 th:['Szukam pracownika','I want workers','Ich suche Personal','Busco personal'],
 tw:['Szukam pracy','I want work','Ich suche Arbeit','Busco trabajo'],
-h1:['Powiedz światu, że chcesz pracować','Tell the world you want to work','Sag der Welt, dass du arbeiten willst','Dile al mundo que quieres trabajar'],
-lead:['Tutaj to Ty dajesz ogłoszenie. Napisz, co umiesz i gdzie chcesz pracować, a pracodawcy odezwą się do Ciebie.','Here you are the one placing the ad. Say what you can do and where you want to work, and employers contact you.','Hier gibst du die Anzeige auf. Schreib, was du kannst und wo du arbeiten willst, und Arbeitgeber melden sich bei dir.','Aquí el anuncio lo pones tú. Escribe qué sabes hacer y dónde quieres trabajar, y las empresas te contactan.'],
-fr1:['Całkowicie za darmo dla szukających pracy.','Completely free for people looking for work.','Völlig kostenlos für Arbeitsuchende.','Totalmente gratis para quien busca trabajo.'],
-fr2:['Pracodawca też nic nie płaci za kontakt.','Employers pay nothing to contact you either.','Auch Arbeitgeber zahlen nichts für den Kontakt.','Las empresas tampoco pagan por contactarte.'],
 fr3:['Odpowiedź na ofertę jest bezpłatna.','Replying to an offer is free.','Die Antwort auf ein Angebot ist kostenlos.','Responder a una oferta es gratis.'],
-look:['Zobacz oferty pracy','See job offers','Stellenangebote ansehen','Ver ofertas de trabajo'],
 fJob:['Zawód lub praca, której szukasz','Your trade or the job you want','Beruf oder gesuchte Arbeit','Tu oficio o el trabajo que buscas'],
 pJob:['np. spawacz, opiekunka','e.g. welder, carer','z. B. Schweißer, Pflegerin','p. ej. soldador, cuidadora'],
 fName:['Imię','First name','Vorname','Nombre'],
 fCountry:['Kraj','Country','Land','País'],
-go:['Dokończ ogłoszenie','Finish your ad','Anzeige fertigstellen','Terminar el anuncio'],
-own:['Oferta przyszłego pracownika','Future employee’s ad','Anzeige des künftigen Mitarbeiters','Anuncio del futuro empleado'],
-ownp:['Szukasz pracy? Dodaj tutaj ogłoszenie o sobie. Zobaczą je pracodawcy.','Looking for work? Post an ad about yourself here. Employers will see it.','Suchst du Arbeit? Gib hier eine Anzeige über dich auf. Arbeitgeber sehen sie.','¿Buscas trabajo? Publica aquí un anuncio sobre ti. Lo verán las empresas.'],
-ownH:['Oferta pracodawcy','Employer’s job offer','Angebot des Arbeitgebers','Oferta de la empresa'],
-ownpH:['Szukasz pracownika? Dodaj tutaj ofertę pracy. Zobaczą ją szukający pracy.','Hiring? Post your job offer here. People looking for work will see it.','Suchst du Personal? Gib hier dein Stellenangebot auf. Arbeitsuchende sehen es.','¿Buscas personal? Publica aquí tu oferta. La verán quienes buscan trabajo.'],
 h2:['Oferty pracodawców','Offers from employers','Angebote von Arbeitgebern','Ofertas de las empresas'],
-h2p:['Te oferty dodali pracodawcy. Wybierz coś dla siebie na mapie lub liście.','Employers posted these offers. Find yours on the map or in the list.','Diese Angebote kommen von Arbeitgebern. Such auf der Karte oder in der Liste.','Estas ofertas son de empresas. Busca la tuya en el mapa o en la lista.'],
-h2pH:['Te ogłoszenia dodali szukający pracy. Znajdź kogoś na mapie lub liście.','People looking for work posted these ads. Find someone on the map or in the list.','Diese Anzeigen kommen von Arbeitsuchenden. Such auf der Karte oder in der Liste.','Estos anuncios son de personas que buscan trabajo. Busca en el mapa o en la lista.'],
-add:['Dodaj swoje ogłoszenie','Post your ad','Anzeige aufgeben','Publicar mi anuncio'],
-mine:['Moje ogłoszenie','My ad','Meine Anzeige','Mi anuncio'],
 sQ:['Szukaj','Search','Suche','Buscar'],
 pQ:['zawód, miasto, język','job, city, language','Beruf, Stadt, Sprache','oficio, ciudad, idioma'],
 fCat:['Branża','Field','Branche','Sector'],
@@ -466,7 +445,7 @@ e2:['Podaj poprawny e-mail lub numer telefonu z kierunkowym, np. +48…','Enter 
 e3:['Zaznacz zgodę na publikację.','Tick the box to agree to publication.','Bitte stimme der Veröffentlichung zu.','Marca la casilla para aceptar la publicación.'],
 e4:['Nie zapisano. Zaloguj się albo poproś właściciela strony o prawo do dodawania. Treść ogłoszenia została w formularzu.','Not saved. Sign in, or ask the page owner for permission to post. Your text is still in the form.','Nicht gespeichert. Melde dich an oder bitte den Betreiber um Schreibrechte. Dein Text steht noch im Formular.','No se guardó. Inicia sesión o pide permiso al dueño de la página. Tu texto sigue en el formulario.'],
 e5:['Stawka musi być liczbą.','Pay must be a number.','Der Lohn muss eine Zahl sein.','El sueldo debe ser un número.'],
-saved:['Opublikowano. Twoje ogłoszenie widzą teraz pracodawcy na swojej stronie. Poniżej są oferty dla Ciebie.','Published. Employers can now see your ad on their page. Offers for you are below.','Veröffentlicht. Arbeitgeber sehen deine Anzeige jetzt auf ihrer Seite. Unten stehen Angebote für dich.','Publicado. Las empresas ya ven tu anuncio en su página. Abajo tienes ofertas para ti.'],
+saved:['Opublikowano. Twoje ogłoszenie widzą teraz pracodawcy.','Published. Employers can now see your ad.','Veröffentlicht. Arbeitgeber sehen deine Anzeige jetzt.','Publicado. Las empresas ya ven tu anuncio.'],
 gone:['Ogłoszenie usunięte.','Ad deleted.','Anzeige gelöscht.','Anuncio borrado.']};
 const P=['#ff7a2e','#c6ff00','#a9adb0','#ffb07a','#fff'];
 const C={build:['Budowa i remonty','Construction','Bau','Construcción'],prod:['Produkcja i magazyn','Production and warehouse','Produktion und Lager','Producción y almacén'],trans:['Transport','Transport','Transport','Transporte'],care:['Opieka i zdrowie','Care and health','Pflege und Gesundheit','Cuidados y salud'],food:['Gastronomia i hotele','Food and hotels','Gastronomie und Hotels','Hostelería'],home:['Sprzątanie i dom','Cleaning and home','Reinigung und Haushalt','Limpieza y hogar'],shop:['Handel i obsługa','Retail and service','Handel und Service','Comercio y atención'],office:['Biuro i finanse','Office and finance','Büro und Finanzen','Oficina y finanzas'],it:['IT','IT','IT','Informática'],edu:['Edukacja','Education','Bildung','Educación'],farm:['Rolnictwo i ogrody','Farming and gardens','Landwirtschaft und Garten','Agricultura y jardines'],art:['Media i sztuka','Media and arts','Medien und Kunst','Medios y arte'],other:['Inne','Other','Sonstiges','Otros']};
@@ -549,7 +528,7 @@ const paper=a=>{const i=Object.keys(C).indexOf(a.cat);return P[(i<0?0:i)%P.lengt
 const when=a=>{const d=new Date(a.ts);return isNaN(d)?'':d.toLocaleDateString(L[li],{day:'numeric',month:'long'})};
 const strips=(n,x,off)=>{const d=el('div','strips');d.setAttribute('aria-hidden','true');for(let i=0;i<n;i++)d.append(el('span',i===off?'off':'',x));return d};
 function opts(s,list,first){const v=s.value;s.replaceChildren();if(first!=null)s.append(new Option(first,''));for(const [k,n] of list)s.append(new Option(n,k));s.value=v;if(s.selectedIndex<0)s.selectedIndex=0}
-function hero(){const x=$('qjob').value.trim()||(mode==='hire'?'I want workers':'I want work');$('hs').replaceChildren(...strips(9,x,6).children)}
+let page='';
 function lang(i){li=i;document.documentElement.lang=L[i];$('lang').value=L[i];dn=new Intl.DisplayNames([L[i]],{type:'region'});
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
@@ -560,7 +539,7 @@ function lang(i){li=i;document.documentElement.lang=L[i];$('lang').value=L[i];dn
  document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
  opts($('scope'),Object.entries(fscs()).map(([k,v])=>[k,v[i]]));document.querySelectorAll('.lp').forEach(e=>e.href='legal.html#'+(i?'privacy':'prywatnosc'));document.querySelectorAll('.lt').forEach(e=>e.href='legal.html#'+(i?'terms':'regulamin'));$('lgf').hidden=$('lgn').hidden=!live;
  regs();tos();curs();$('cq').value=$('country').value?cn($('country').value):'';posts();opts($('vrs'),Object.entries(RS).map(([k,v])=>[k,v[i]]));
- hero();draw()}
+ draw()}
 const mineAd=()=>data.w&&me?data.w.find(a=>a.id===me):null,myJobs=()=>data.o&&me?data.o.filter(a=>a.id===me):[];
 const own=()=>mode==='hire'?myJobs()[ei<0?0:ei]:mineAd();
 function draw(){
@@ -571,7 +550,7 @@ function draw(){
  shown=base.filter(a=>on[scope(a)]);
  const out=shown.filter(inSel).sort((a,b)=>S(b.ts,30).localeCompare(S(a.ts,30)));
  side(base.filter(inSel),out);G?.dirty();
- $('acct').hidden=!me;$('acct').style.display=me?'flex':'none';$('who').textContent=t('who')+mail;const has1=mode==='hire'?myJobs().length:mineAd();$('mine').textContent=t(has1&&mode==='work'?'mine':'add');posts();$('match').hidden=!has1;
+ $('acct').hidden=!me;$('acct').style.display=me?'flex':'none';$('who').textContent=t('who')+mail;$('aw').textContent=t(mineAd()?'pawm':'paw');posts();
  $('clr').hidden=!(q||c||r||sel.c||!on.home||!on.both||!on.away);
  $('lh').textContent=state==='load'?t('load'):whereName()+': '+out.length+' '+cntw(out.length);
  const n=[msg&&t(msg),!live?t('demo')+' '+t('exn'):state==='fail'?t('fail'):sample?t('exn'):''].filter(Boolean).join(' ');
@@ -613,7 +592,7 @@ $('vcl').onclick=()=>$('view').close();
 $('vrep').onclick=()=>{if(!me)return login();$('vrb').hidden=!$('vrb').hidden};
 $('vrg').onclick=async()=>{const{error}=await sb.from('reports').insert({listing_id:cur.a.rid,reason:$('vrs').value});const ok=!error||error.code==='23505';$('vmsg').textContent=t(ok?'repd':'cfail');if(ok)$('vrb').hidden=true};
 const lerr=k=>{$('lerr').hidden=!k;$('lerr').textContent=k?t(k):''};
-function login(k){store.set('iww-mode',mode);lerr(k);$('lf2').hidden=true;$('login').showModal()}
+function login(k){store.set('iww-mode',page||'post');lerr(k);$('lf2').hidden=true;$('login').showModal()}
 $('lgx').onclick=()=>$('login').close();
 $('lf1').onsubmit=async e=>{e.preventDefault();const m=$('lmail').value.trim();if(!isMail(m))return lerr('le1');if(!sb)return lerr('le2');lerr();$('lsend').disabled=true;
  const{error}=await sb.auth.signInWithOtp({email:m,options:{emailRedirectTo:location.origin+location.pathname+location.search}});$('lsend').disabled=false;if(error)return lerr('le2');$('lf2').hidden=false;$('lcode').focus()};
@@ -663,23 +642,21 @@ $('to1').addEventListener('change',()=>curs(true));$('scope').addEventListener('
 const sync=d=>{curs();fill(d);$('cq').value=$('country').value?cn($('country').value):'';curs(!(d&&d.job&&d.cur));if(d&&d.cur&&d.job){$('cur').value=d.cur}curBy=false;wantRg=d&&S(d.rg,60)||'';regs();tos()};
 const say=k=>{$('err').hidden=!k;$('err').textContent=k?t(k):''};
 let armed=false,clean=false;
-function edit(ix=-1){if(live&&!me)return login();ei=ix;const a=mode==='hire'?(ix<0?null:myJobs()[ix]):mineAd();msg='';say();armed=false;$('del').textContent=t('del');$('del').hidden=!a;
+function edit(ix=-1){if(live&&!me){store.set('iww-kind',mode);return login()}ei=ix;const a=mode==='hire'?(ix<0?null:myJobs()[ix]):mineAd();msg='';say();armed=false;$('del').textContent=t('del');$('del').hidden=!a;
  if(a){const d=dests(a);sync({...a,scope:scope(a),to1:d[0]||'',to2:d[1]||'',to3:d[2]||'',acat:a.cat,pay:a.pay||'',seats:a.seats||'',contact:''});sb.from('contacts').select('contact').eq('listing_id',a.rid).maybeSingle().then(({data:d})=>{if(d&&own()?.rid===a.rid&&!$('contact').value)$('contact').value=d.contact})}else if(mode==='hire'&&clean){$('form').reset();sync(dr())}clean=false;
  regs();tos();
  if(!live){say('demo');$('save').disabled=true;$('form').prepend($('err'))}
  $('edit').showModal()}
-$('mine').onclick=()=>{clean=true;edit()};
-$('mln').onclick=$('mlc').onclick=()=>$('mylist').close();
+const start=(m,ix=-1)=>{form(m);clean=true;$('pmsg').textContent='';edit(ix)};
+$('aw').onclick=()=>start('work');$('ah').onclick=()=>start('hire');$('tolist').onclick=()=>$('ads').scrollIntoView();
 const mineAll=()=>me?[mineAd(),...myJobs()].filter(Boolean):[];
-function posts(){const l=mineAll();$('postw').hidden=!l.length&&!$('pmsg').textContent;$('posts').replaceChildren(...l.map(a=>{const e=el('li'),x=el('div'),h=el('b','',S(a.job,70));h.dir='auto';x.append(h,t(a.kind==='o'?'ko':'kw')+', '+place(a));
+function posts(){const l=mineAll();$('postw').hidden=!l.length;$('posts').replaceChildren(...l.map(a=>{const e=el('li'),x=el('div'),h=el('b','',S(a.job,70));h.dir='auto';x.append(h,t(a.kind==='o'?'ko':'kw')+', '+place(a));
   const m=a.kind==='o'?'hire':'work',b1=el('button','b g',t('ed')),b2=el('button','b',t('rm'));b1.type=b2.type='button';b1.setAttribute('aria-label',t('ed')+': '+S(a.job,70));b2.setAttribute('aria-label',t('rm')+': '+S(a.job,70));
-  b1.onclick=()=>{$('pmsg').textContent='';if(mode!==m){history.pushState(null,'','#'+m);route()}clean=true;edit(m==='hire'?myJobs().findIndex(o=>o.rid===a.rid):-1)};
+  b1.onclick=()=>start(m,m==='hire'?myJobs().findIndex(o=>o.rid===a.rid):-1);
+  const b3=el('button','b g',t('mt'));b3.type='button';b3.setAttribute('aria-label',t('mt')+': '+S(a.job,70));b3.onclick=()=>{const c=lands(a)[0];history.pushState(null,'','#'+m);route();$('cat').value=a.cat;if($('cat').selectedIndex<0)$('cat').value='';go(c)};
   let sure=false;b2.onclick=async()=>{if(!sure){sure=true;b2.textContent=t('rm2');setTimeout(()=>{sure=false;b2.textContent=t('rm')},5000);return}b2.disabled=true;const{error}=await sb.from('listings').delete().eq('id',a.rid);if(error){b2.disabled=false;$('pmsg').textContent=t('cfail');return}$('pmsg').textContent=t('rmd');await pull()};
-  const w=el('div','act');w.append(b1,b2);e.append(x,w);return e}))}
-$('match').onclick=()=>{const a=mode==='hire'?myJobs()[0]:mineAd();if(!a)return;$('cat').value=a.cat;if($('cat').selectedIndex<0)$('cat').value='';go(lands(a)[0]);$('map').scrollIntoView()};
-$('look').onclick=()=>$('map').scrollIntoView();
+  const w=el('div','act');w.append(b1,b3,b2);e.append(x,w);return e}))}
 $('ecl').onclick=()=>$('edit').close();
-$('quick').onsubmit=e=>{e.preventDefault();edit();for(const [a,b] of [['qjob','job'],['qname','name'],['qcountry','country']])if($(a).value)b==='country'?($(b).value!==$(a).value&&setC($(a).value)):$(b).value=$(a).value;draft()};
 const dk=()=>mode==='hire'?'iww-draft-h':'iww-draft';const dr=()=>{try{return JSON.parse(store.get(dk()))||{}}catch{return{}}};
 const draft=()=>{if(mode==='hire'?ei<0:!mineAd())store.set(dk(),JSON.stringify(read()))};
 $('form').oninput=draft;
@@ -700,33 +677,28 @@ $('form').onsubmit=async e=>{e.preventDefault();const f=read();for(const k in f)
  try{const doc={...r,...spot,rg:ri>=0?d.r[ri].id:'',to:f.scope==='away'?to:[],cat:acat,pay:n,ts:old&&S(old.ts,30)||new Date().toISOString()};
   const pl={kind:H?'o':'w',job:doc.job,name:doc.name,cat:doc.cat,country:doc.country,rg:doc.rg,city:doc.city,lat:doc.lat??null,lng:doc.lng??null,scope:doc.scope,dests:doc.to,remote:doc.remote,type:doc.type,langs:doc.langs,pay:n,cur:doc.cur,per:doc.per,about:doc.about,seats:H?Math.max(0,parseInt(seats,10)||0):0,terms_version:'draft',map_consent:true};
   const{error}=await sb.rpc('save_listing',{p_id:old?old.rid:null,p:pl,p_contact:f.contact});if(error)throw error;await pull();
-  if(!H||ei<0)store.set(dk(),null);if(H)$('form').reset();$('ok').checked=$('okm').checked=false;msg='saved';$('edit').close();draw();$('ads').scrollIntoView()}
+  if(!H||ei<0)store.set(dk(),null);if(H)$('form').reset();$('ok').checked=$('okm').checked=false;$('edit').close();draw();$('pmsg').textContent=t('saved');$('pmsg').scrollIntoView({block:'center'})}
  catch{say('e4')}finally{$('save').disabled=false}};
 $('del').onclick=async()=>{if(!armed){armed=true;$('del').textContent=t('del2');return}
- const o=own();try{const{error}=await sb.from('listings').delete().eq('id',o.rid);if(error)throw error;await pull();$('form').reset();tos();regs();msg='gone';$('edit').close();draw()}catch{say('e4')}};
+ const o=own();try{const{error}=await sb.from('listings').delete().eq('id',o.rid);if(error)throw error;await pull();$('form').reset();tos();regs();$('edit').close();draw();$('pmsg').textContent=t('gone')}catch{say('e4')}};
 for(const i of ['q','cat','frem'])$(i).addEventListener('input',draw);
 $('ctry').addEventListener('input',()=>go($('ctry').value));
 $('clr').onclick=()=>{for(const i of ['q','cat'])$(i).value='';$('frem').checked=false;on.home=on.both=on.away=true;go()};
-$('qjob').addEventListener('input',hero);
 $('lang').onchange=e=>{const i=L.indexOf(e.target.value);store.set('iww-lang',L[i]);lang(i)};
 
 const want=[store.get('iww-lang'),...(navigator.languages||[])].map(x=>L.indexOf(String(x||'').slice(0,2))).find(i=>i>=0);
-function route(){const h=location.hash.slice(1),m=h==='work'||h==='hire'?h:'';if(m===mode&&document.body.dataset.mode!=null)return;
- document.querySelectorAll('dialog[open]').forEach(d=>d.close());mode=m;document.body.dataset.mode=m;$('home').hidden=!!m;$('app').hidden=!m;msg='';ei=-1;clean=false;
- document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+m?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('bw').textContent=m==='hire'?'WORKERS':'WORK';$('seatw').hidden=m!=='hire';$('qname').autocomplete=$('name').autocomplete=m==='hire'?'organization':'given-name';
- for(const i of ['q','cat','qjob','qname'])$(i).value='';$('frem').checked=false;on.home=on.both=on.away=true;sel.c=sel.r=sel.t='';
- lang(li);if(m){$('form').reset();sync(dr());go()}scrollTo(0,0)}
+function form(m){document.body.dataset.mode=m;if(mode===m)return;mode=m;ei=-1;clean=false;$('seatw').hidden=m!=='hire';$('name').autocomplete=m==='hire'?'organization':'given-name';lang(li);$('form').reset();sync(dr())}
+function route(){const h=location.hash.slice(1),p=['work','hire','post'].includes(h)?h:'';if(p===page&&document.body.dataset.page!=null)return;
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close());page=p;document.body.dataset.page=p;document.body.dataset.mode=p==='post'?'':p;msg='';$('pmsg').textContent='';
+ $('home').hidden=!!p;$('post').hidden=p!=='post';$('app').hidden=p!=='work'&&p!=='hire';$('pdemo').hidden=live;
+ document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ for(const i of ['q','cat'])$(i).value='';$('frem').checked=false;on.home=on.both=on.away=true;sel.c=sel.r=sel.t='';
+ mode='';if(p)form(p==='post'?'work':p);else lang(li);if(p==='work'||p==='hire')go();scrollTo(0,0)}
 lang(want??1);$('s1').replaceChildren(...strips(9,'I want work',6).children);$('s2').replaceChildren(...strips(9,'I want workers',2).children);
 $('ck').hidden=!!store.get('iww-consent');
 const ckSet=v=>{store.set('iww-consent',v);if(v==='all'){store.set('iww-lang',L[li]);if($('edit').open)draft()}else OPT.forEach(k=>store.set(k,null));$('ck').hidden=true};
 $('cky').onclick=()=>ckSet('all');$('ckn').onclick=()=>ckSet('min');$('ckb').onclick=()=>{$('ck').hidden=false;$('cky').focus()};
 addEventListener('hashchange',route);route();
-const Q=['qjob','qname','qcountry'],hot=window.claude?.hot;
-hot?.snapshot?.(()=>({m:mode,e:ei,f:read(),q:Q.map(i=>$(i).value),o:$('edit').open,s:{...sel}}));
-const back=d=>{if(!d||!d.f||!d.m)return;if(mode!==d.m){history.replaceState(null,'','#'+d.m);route()}ei=d.e??-1;sync(d.f);if(d.s?.c)go(d.s.c,d.s.r,d.s.t);Q.forEach((i,n)=>$(i).value=d.q?.[n]??'');hero();if(d.o&&!$('edit').open)$('edit').showModal()};
-hot?.ready?hot.ready(back):back(hot?.data);
-
 function globe(){
  const box=$('globe'),ov=$('ov'),x=ov.getContext('2d'),gc=$('gl'),gl=gc.getContext('webgl',{alpha:false,antialias:false});
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,RAD=Math.PI/180;
@@ -836,8 +808,9 @@ try{G=globe()}catch(e){console.error(e);$('mst').dataset.t='mfail';$('mst').text
  try{const h=location.hash;await new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/supabase.js';s.onload=ok;s.onerror=no;document.head.append(s)});
   sb=supabase.createClient('https://ipnicpqtrkzuygfbucjw.supabase.co','sb_publishable_ZD4f8YJhdCyA0HirXx0bUg_pZWn53Pi',{auth:{flowType:'implicit'}});
   sb.auth.onAuthStateChange((ev,s)=>{const was=me;me=s?.user?.id||null;mail=s?.user?.email||'';if(me===was){draw();return}
-   setTimeout(()=>{if(me&&$('login').open)$('login').close();if(me&&!mode&&/access_token=/.test(h)){const m=store.get('iww-mode');if(m==='work'||m==='hire')location.hash=m}pull()},0)});
-  if(/error_code=|error_description=/.test(h)){location.hash=store.get('iww-mode')||'work';setTimeout(()=>login('le3'),300)}
+   setTimeout(()=>{if(me&&$('login').open)$('login').close();if(me&&!mode&&/access_token=/.test(h)){const m=store.get('iww-mode');location.hash=['work','hire','post'].includes(m)?m:'post'}
+    pull().then(()=>{const k=store.get('iww-kind');store.set('iww-kind',null);if(me&&k&&page==='post'&&!$('edit').open)start(k)})},0)});
+  if(/error_code=|error_description=/.test(h)){location.hash=store.get('iww-mode')||'post';setTimeout(()=>login('le3'),300)}
   pull()}catch(e){console.error(e);st.w=st.o='fail';draw()}})();
 }
 </script>
