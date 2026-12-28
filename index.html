@@ -158,9 +158,11 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 #sub p{color:#c6c8cb}
 #globe{position:relative;height:clamp(520px,78vh,720px);overflow:hidden}
 #globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#ov{cursor:grab;touch-action:pan-y}#ov:active{cursor:grabbing}
+#ov{cursor:grab;touch-action:none}#ov:active{cursor:grabbing}
+@media(pointer:coarse){#zi,#zo{display:none!important}}
 #zoom{position:absolute;right:16px;top:16px;display:grid;gap:8px}
 #zoom button{width:46px;height:46px;border:0;border-radius:4px;background:#fff;color:#1a1b1f;font-size:24px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center}
+#tip{display:none;position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font-size:14px;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none}@media(pointer:coarse){#tip{display:block}}
 #mst{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#111215d9;padding:10px 16px;margin:0;text-align:center}
 @media(max-width:860px){#map{grid-template-columns:minmax(0,1fr)}#globe{order:-1;height:min(108vw,64vh);min-height:360px}#side{height:auto;padding:20px max(5vw,16px) 32px}}
 #ads{padding-top:clamp(28px,4vw,48px)}
@@ -170,6 +172,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 <div id="side"><nav id="crumb"></nav><h3 id="where"></h3><p id="num"></p><div id="leg"></div><ul id="sub"></ul></div>
 <div id="globe"><canvas id="gl"></canvas><canvas id="ov" tabindex="0" role="img" data-a="mapa"></canvas>
 <div id="zoom"><button type="button" id="zi" data-a="zi">+</button><button type="button" id="zo" data-a="zo">−</button><button type="button" id="zw" data-a="world"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button></div>
+<p id="tip" data-t="tip">Przybliżaj dwoma palcami</p>
 <p id="mst" data-t="mload">Wczytywanie mapy…</p></div>
 </section>
 <section class="band" id="ads"><div class="in">
@@ -228,7 +231,7 @@ dialog::backdrop{background:#0b0c0ed0}
 <label><span data-t="fCat">Branża</span><select id="acat" class="cats"></select></label>
 <label><span data-t="fCountry">Kraj</span><select id="country" class="ctry"></select></label>
 <label><span data-t="fReg">Region</span><select id="rg"></select></label>
-<label><span data-t="fCity">Miasto</span><input id="city" maxlength="60" list="towns" autocomplete="off"><datalist id="towns"></datalist></label>
+<label><span id="cityl" data-t="fCity">Miasto</span><input id="city" maxlength="60" list="towns" autocomplete="off"><datalist id="towns"></datalist></label>
 <label class="w"><span data-t="fScope">Gdzie chcesz pracować</span><select id="scope"></select><small data-t="scHint">Od tego zależy kolor pinezki na mapie.</small></label>
 <div class="w" id="tow" hidden><span id="tol" data-t="fTo" style="font-size:14px;font-weight:500">Kraje, w których chcesz pracować</span><div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))"><select id="to1" class="ctry" aria-labelledby="tol"></select><select id="to2" class="ctry" aria-labelledby="tol"></select><select id="to3" class="ctry" aria-labelledby="tol"></select></div></div>
 <label class="c w"><input type="checkbox" id="remote"><span data-t="rem">Praca zdalna</span></label>
@@ -386,7 +389,10 @@ t2:['Nie wysyłaj skanu dowodu ani danych do banku, zanim nie sprawdzisz firmy.'
 t3:['Przy wyjeździe za granicę poproś o umowę na piśmie i podaj bliskim adres pracy.','Going abroad? Ask for a written contract and give your family the work address.','Bei Arbeit im Ausland: Verlange einen schriftlichen Vertrag und gib Angehörigen die Adresse.','Si te vas al extranjero, pide un contrato por escrito y da la dirección a tu familia.'],
 foot:['Tablica ogłoszeń ludzi, którzy chcą pracować, i firm, które szukają ludzi.','A notice board for people who want to work and companies looking for people.','Das schwarze Brett für Arbeitsuchende und für Firmen, die Personal suchen.','El tablón de quienes quieren trabajar y de las empresas que buscan gente.'],
 eh:['Twoje ogłoszenie','Your ad','Deine Anzeige','Tu anuncio'],
-fCity:['Miasto','City','Stadt','Ciudad'],
+tip:['Przybliżaj dwoma palcami','Zoom with two fingers','Mit zwei Fingern zoomen','Acerca con dos dedos'],
+fCity:['Miasto, w którym szukasz pracy','City where you want to work','Stadt, in der du arbeiten willst','Ciudad donde buscas trabajo'],
+fCityA:['Miasto, w którym mieszkasz','City where you live','Stadt, in der du wohnst','Ciudad donde vives'],
+fCityH:['Miasto pracy','City of the job','Arbeitsort (Stadt)','Ciudad del trabajo'],
 fReg:['Region','Region','Region','Región'],
 fScope:['Gdzie chcesz pracować','Where you want to work','Wo du arbeiten willst','Dónde quieres trabajar'],
 scHint:['Od tego zależy kolor pinezki na mapie.','This sets the colour of your pin on the map.','Davon hängt die Farbe deiner Nadel auf der Karte ab.','De esto depende el color de tu marca en el mapa.'],
@@ -511,7 +517,7 @@ function lang(i){li=i;document.documentElement.lang=L[i];$('lang').value=L[i];dn
  document.querySelectorAll('.cats').forEach(s=>opts(s,Object.entries(C).map(([k,v])=>[k,v[i]]),s.dataset.all?t('all'):t('choose')));
  opts($('type'),Object.entries(TY).map(([k,v])=>[k,v[i]]));opts($('per'),Object.entries(PE).map(([k,v])=>[k,v[i]]));
  document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
- opts($('scope'),Object.entries(fscs()).map(([k,v])=>[k,v[i]]));regs();opts($('vrs'),Object.entries(RS).map(([k,v])=>[k,v[i]]));
+ opts($('scope'),Object.entries(fscs()).map(([k,v])=>[k,v[i]]));regs();tos();opts($('vrs'),Object.entries(RS).map(([k,v])=>[k,v[i]]));
  hero();draw()}
 const mineAd=()=>data.w&&me?data.w.find(a=>a.id===me):null,myJobs=()=>data.o&&me?data.o.filter(a=>a.id===me):[];
 const own=()=>mode==='hire'?myJobs()[ei<0?0:ei]:mineAd();
@@ -586,7 +592,7 @@ function regs(){const c=$('country').value,s=$('rg');const keep=s.value||wantRg;
  const put=d=>{if($('country').value!==c)return;opts(s,(d?.r||[]).map(x=>[x.id,rname(x)]).sort((a,b)=>a[1].localeCompare(b[1],L[li])),t('choose'));s.value=keep;if(s.selectedIndex<0)s.selectedIndex=0;else wantRg='';towns()};
  if(!c){put(null);return}put(det[c]);if(!det[c])load(c).then(put).catch(()=>{});}
 function towns(){const d=det[$('country').value],i=d?d.r.findIndex(x=>x.id===$('rg').value):-1;$('towns').replaceChildren(...(d?d.t:[]).filter(o=>i<0||o[3]===i).slice(0,400).map(o=>{const e=el('option');e.value=tname(o);return e}))}
-const tos=()=>{$('tow').hidden=$('scope').value!=='away'};
+const tos=()=>{const w=$('scope').value==='away';$('tow').hidden=!w;$('cityl').textContent=t(w?'fCityA':'fCity')};
 $('country').addEventListener('change',()=>{$('rg').value='';wantRg='';regs()});$('rg').addEventListener('change',towns);$('scope').addEventListener('change',tos);
 const sync=d=>{fill(d);wantRg=d&&S(d.rg,60)||'';regs();tos()};
 const say=k=>{$('err').hidden=!k;$('err').textContent=k?t(k):''};
@@ -652,7 +658,7 @@ function globe(){
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,RAD=Math.PI/180;
  const pr=d3.geoOrthographic().clipAngle(90).precision(.4),path=d3.geoPath(pr,x);
  let W=0,H=0,D=1,R=1,k=1,lon=17,lat=38,need=false,anim=0,high=null,tex=false,hits=[],prog,U={};
- const info=new Map();
+ const info=new Map(),asked=new Set();
  const feats=t=>topojson.feature(t,t.objects.c).features.filter(f=>f.geometry);
  const measure=f=>{const g=f.geometry,ps=g.type==='Polygon'?[g.coordinates]:g.coordinates;let best=null,ba=-1;for(const p of ps){const a=d3.geoArea({type:'Polygon',coordinates:p});if(a>ba&&a<6.28)ba=a,best=p}
   if(!best)best=ps[0];const at=d3.geoCentroid({type:'Polygon',coordinates:best});let r=.004;for(const q of best[0])r=Math.max(r,d3.geoDistance(at,q));let rr=r;for(const p of ps)for(const q of p[0])rr=Math.max(rr,d3.geoDistance(at,q));return{at,r,rr}};
@@ -684,35 +690,40 @@ function globe(){
  const label=(txt,px,py,font,col)=>{x.font=font;const w=x.measureText(txt).width+8,b=[px-w/2,py-10,px+w/2,py+10];if(boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))return false;boxes.push(b);x.textAlign='center';x.textBaseline='middle';x.lineWidth=3.5;x.lineJoin='round';x.strokeStyle='#111215cc';x.strokeText(txt,px,py);x.fillStyle=col;x.fillText(txt,px,py);return true};
  const see=at=>{const d=d3.geoDistance([lon,lat],at);if(d>1.45)return null;const p=pr(at);return p&&p[0]>-40&&p[0]<W+40&&p[1]>-40&&p[1]<H+60?p:null};
  function render(){need=false;if(!W)return;const s=R*k;pr.scale(s).translate([W/2,H/2]).rotate([-lon,-lat]).clipExtent([[-20,-20],[W+20,H+20]]);
-  ov.style.touchAction=k>1.35?'none':'pan-y';
   if(gl){gl.viewport(0,0,gc.width,gc.height);gl.uniform2f(U.c,W*D/2,H*D/2);gl.uniform1f(U.s,s*D);gl.uniform1f(U.l0,lon*RAD);gl.uniform1f(U.f0,lat*RAD);gl.uniform1f(U.on,tex?1:0);gl.drawArrays(gl.TRIANGLES,0,3)}
   x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);hits=[];boxes=[];
   const src=k>2.2&&high?high:lo,vis=Math.min(1.5,Math.hypot(W,H)/2/s*1.15+.02),me=src.filter(o=>d3.geoDistance([lon,lat],o.at)-o.rr<vis);
   x.beginPath();for(const o of me)path(o.f);if(!tex){x.fillStyle='#3e7a4e';x.fill()}x.lineWidth=k>2?1.3:.8;x.strokeStyle='#ffffffb0';x.stroke();
-  const d=det[sel.c];
+  let vc=sel.c;if(k>5){const o=me.find(o=>o.c&&d3.geoDistance(o.at,[lon,lat])<=o.rr+.01&&d3.geoContains(o.f,[lon,lat]));if(o)vc=o.c}
+  const d=det[vc];if(vc&&!d&&!asked.has(vc)){asked.add(vc);load(vc).then(()=>dirty()).catch(()=>setTimeout(()=>asked.delete(vc),5000))}
+  if(d&&vc!==sel.c){x.beginPath();d.f.forEach(f=>path(f));x.lineWidth=1;x.strokeStyle='#ffffff80';x.stroke()}
   if(sel.c){x.beginPath();for(const o of me)if(o.c===sel.c)path(o.f);x.fillStyle='#c6ff0026';x.fill();
-   if(d){x.beginPath();d.f.forEach(f=>path(f));x.lineWidth=1;x.strokeStyle='#ffffffa0';x.stroke();const i=d.r.findIndex(r=>r.id===sel.r);if(i>=0){x.beginPath();path(d.f[i]);x.fillStyle='#c6ff0040';x.fill();x.lineWidth=2.5;x.strokeStyle='#c6ff00';x.stroke()}}
+   if(d&&vc===sel.c){x.beginPath();d.f.forEach(f=>path(f));x.lineWidth=1;x.strokeStyle='#ffffffa0';x.stroke();const i=d.r.findIndex(r=>r.id===sel.r);if(i>=0){x.beginPath();path(d.f[i]);x.fillStyle='#c6ff0040';x.fill();x.lineWidth=2.5;x.strokeStyle='#c6ff00';x.stroke()}}
    x.beginPath();for(const o of me)if(o.c===sel.c)path(o.f);x.lineWidth=2.5;x.strokeStyle='#c6ff00';x.stroke()}
   // countries: a counter each, except the open one
   const by=new Map();for(const a of shown)for(const c of lands(a)){if(!by.has(c))by.set(c,[]);by.get(c).push(a)}
   const flags=[],groups=[];
-  for(const [c,l] of by){if(c===sel.c)continue;const i=info.get(c),p=i&&see(i.at);if(p)groups.push([p,l,()=>go(c)])}
+  for(const [c,l] of by){if(c===sel.c)continue;const i=info.get(c),cl=[];
+   for(const a of l){const at=scope(a)!=='away'&&geoOk(a)?[a.lng,a.lat]:i?.at,p=at&&see(at);if(!p)continue;
+    const o=cl.find(o=>Math.hypot(o.p[0]-p[0],o.p[1]-p[1])<44);if(o){o.l.push(a);const n=o.l.length;o.p[0]+=(p[0]-o.p[0])/n;o.p[1]+=(p[1]-o.p[1])/n}else cl.push({p:[p[0],p[1]],l:[a]})}
+   for(const o of cl)o.l.length>1?groups.push([o.p,o.l,()=>go(c)]):flags.push([o.p[0],o.p[1],o.l[0]])}
   if(sel.c){const g=new Map(),i=info.get(sel.c);for(const a of by.get(sel.c)||[]){const w=scope(a)!=='away',at=w&&geoOk(a)?[a.lng,a.lat]:i?.at;if(!at)continue;const key=at.map(v=>v.toFixed(2)).join();if(!g.has(key))g.set(key,{at,l:[]});g.get(key).l.push(a)}
    for(const o of g.values()){const p=see(o.at);if(!p)continue;const n=o.l.length;if(n>9){groups.push([p,o.l,()=>{const a=o.l.find(a=>scope(a)!=='away');a?go(sel.c,regOf(a),S(a.city,60)||'-'):$('ads').scrollIntoView()}]);continue}
-    o.l.forEach((a,j)=>{const t=j/n*Math.PI*2-Math.PI/2,q=n>1?10+n*3:0;flags.push([p[0]+Math.cos(t)*q,p[1]+Math.sin(t)*q,a])})}}
+    o.l.forEach((a,j)=>{const t=j/n*Math.PI*2-Math.PI/2,q=n>1?10+n*3:0;flags.push([p[0]+Math.cos(t)*q,p[1]+Math.sin(t)*q,a,1])})}}
   const rad=l=>22+Math.min(14,Math.sqrt(l.length)*2);
   for(let n=0;n<30;n++)for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++){const a=groups[i][0],b=groups[j][0],w=rad(groups[i][1])+rad(groups[j][1]);let dx=b[0]-a[0],dy=b[1]-a[1];const q=Math.hypot(dx,dy)||1;if(q>=w)continue;if(q===1)dx=1;const m=(w-q)/2/q*.6;a[0]-=dx*m;a[1]-=dy*m;b[0]+=dx*m;b[1]+=dy*m}
+  for(const g of groups)for(const f of flags){const w=rad(g[1])+13;let dx=g[0][0]-f[0],dy=g[0][1]-(f[1]-15);const q=Math.hypot(dx,dy)||1;if(q<w){g[0][0]+=dx/q*(w-q);g[0][1]+=dy/q*(w-q)}}
   for(const f of flags)boxes.push([f[0]-11,f[1]-31,f[0]+11,f[1]+2]);
   for(const [p,l] of groups){const r=20+Math.min(14,Math.sqrt(l.length)*2);boxes.push([p[0]-r,p[1]-r,p[0]+r,p[1]+r])}
-  for(const f of flags)if(k>14||flags.length<14)label(S(f[2].job,24),f[0],f[1]+13,'500 13px Rubik,Arial','#fff');
-  if(d&&d.r.length<120){const cnt={};for(const a of by.get(sel.c)||[]){const r=regOf(a);cnt[r]=(cnt[r]||0)+1}
-   if(!sel.r)[...d.r].sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0)).forEach(r=>{const p=see(r.at);if(p)label(rname(r)+(cnt[r.id]?' '+cnt[r.id]:''),p[0],p[1]+(cnt[r.id]?22:0),(cnt[r.id]?'700':'400')+' 13px Rubik,Arial',cnt[r.id]?'#c6ff00':'#f0f0ee')})
+  for(const f of flags)if(k>6||(f[3]&&flags.length<20))label(S(f[2].job,24),f[0],f[1]+13,'500 13px Rubik,Arial','#fff');
+  if(d&&d.r.length<120){const cnt={};for(const a of by.get(vc)||[]){const r=regOf(a);cnt[r]=(cnt[r]||0)+1}
+   if(!sel.r&&k<70)[...d.r].sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0)).forEach(r=>{const p=see(r.at);if(p)label(rname(r)+(cnt[r.id]?' '+cnt[r.id]:''),p[0],p[1]+(cnt[r.id]?22:0),(cnt[r.id]?'700':'400')+' 13px Rubik,Arial',cnt[r.id]?'#c6ff00':'#f0f0ee')})
    if(sel.r||k>25){const ri=d.r.findIndex(r=>r.id===sel.r);let n=0;for(const o of d.t){if(n>24)break;if(ri>=0&&k<=60&&o[3]!==ri)continue;const p=see([o[2],o[1]]);if(!p)continue;if(label(tname(o),p[0],p[1]-13,'500 14px Rubik,Arial','#fff')){n++;x.beginPath();x.arc(p[0],p[1],3,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=1.5;x.strokeStyle='#111215';x.stroke()}}}}
   if(k>1.6)for(const o of me){if(o.c===sel.c||!o.c||o.r*s<38)continue;const p=see(o.at);if(p)label(cn(o.c),p[0],p[1]+(by.has(o.c)?32:0),'500 14px Rubik,Arial','#fff')}
   for(const [p,l,f] of groups){const r=bubble(p[0],p[1],l);hits.push([p[0],p[1],Math.max(r,22),f])}
   for(const [a,b,ad] of flags.sort((a,b)=>a[1]-b[1])){pin(a,b,scope(ad));hits.push([a,b-18,17,()=>view(ad,sample)])}
  }
- const KM=()=>Math.max(6,900/(R/260));
+ const KM=()=>Math.max(6,110/(R/260));
  function to(at,k1){cancelAnimationFrame(anim);k1=Math.max(1,Math.min(KM(),k1));if(calm){[lon,lat]=at;k=k1;return dirty()}
   const f=d3.geoInterpolate([lon,lat],at),k0=k,t0=performance.now(),far=d3.geoDistance([lon,lat],at),T=700+Math.min(700,far*500),dip=Math.min(k0,k1,1/Math.max(.2,far));
   const st=n=>{const u=Math.min(1,(n-t0)/T),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;[lon,lat]=f(e);lat=Math.max(-85,Math.min(85,lat));
@@ -721,20 +732,22 @@ function globe(){
   if(sel.t&&sel.t!=='-'){const a=shown.find(a=>inSel(a)&&geoOk(a));if(a)return to([a.lng,a.lat],Math.max(k,.42*Math.min(W,H)/R/.008))}
   if(sel.r&&d){const j=d.r.findIndex(r=>r.id===sel.r);if(j>=0){const m=measure(d.f[j]);return to(m.at,.44*Math.min(W,H)/R/Math.sin(Math.min(1.4,m.r)))}}
   to(i.at,Math.max(1.3,.44*Math.min(W,H)/R/Math.sin(Math.min(1.4,i.r))))}
- const zoom=f=>{cancelAnimationFrame(anim);k=Math.max(1,Math.min(KM(),k*f));dirty()};
+ const aim=()=>pr.scale(R*k).translate([W/2,H/2]).rotate([-lon,-lat]);
+ const zoom=(f,m)=>{cancelAnimationFrame(anim);const on=m&&Math.hypot(m[0]-W/2,m[1]-H/2)<R*k*.9,g=on&&aim().invert(m);k=Math.max(1,Math.min(KM(),k*f));
+  if(g)for(let i=0;i<3;i++){const q=aim()(g);if(!q)break;turn(m[0]-q[0],m[1]-q[1])}dirty()};
  const turn=(dx,dy)=>{const s=R*k*RAD;lon-=dx/s/Math.max(.25,Math.cos(lat*RAD));lat=Math.max(-85,Math.min(85,lat+dy/s));if(lon>180)lon-=360;if(lon<-180)lon+=360;dirty()};
  const pt=new Map();let moved=0,gap=0;
- ov.onpointerdown=e=>{cancelAnimationFrame(anim);try{ov.setPointerCapture(e.pointerId)}catch{}pt.set(e.pointerId,[e.offsetX,e.offsetY]);if(pt.size===1)moved=0;else moved=99;gap=0};
+ ov.onpointerdown=e=>{cancelAnimationFrame(anim);try{ov.setPointerCapture(e.pointerId)}catch{}pt.set(e.pointerId,[e.offsetX,e.offsetY]);if(pt.size===1)moved=0;else{moved=99;$('tip').hidden=true}gap=0};
  ov.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o){const h=hits.some(h=>Math.hypot(e.offsetX-h[0],e.offsetY-h[1])<h[2]);ov.style.cursor=h?'pointer':'';return}
   const n=[e.offsetX,e.offsetY],dx=n[0]-o[0],dy=n[1]-o[1];moved+=Math.abs(dx)+Math.abs(dy);pt.set(e.pointerId,n);
-  if(pt.size===2){const[a,b]=[...pt.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom(g/gap);gap=g;turn(dx/2,dy/2)}else if(moved>5)turn(dx,dy)};
+  if(pt.size===2){const[a,b]=[...pt.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);turn(dx/2,dy/2);if(gap)zoom(g/gap,[(a[0]+b[0])/2,(a[1]+b[1])/2]);gap=g}else if(moved>5)turn(dx,dy)};
  const up=e=>{const was=pt.delete(e.pointerId);gap=0;if(!was||e.type!=='pointerup'||moved>5||pt.size)return;
   const h=[...hits].reverse().find(h=>Math.hypot(e.offsetX-h[0],e.offsetY-h[1])<h[2]);if(h)return h[3]();
   const s=R*k;if(Math.hypot(e.offsetX-W/2,e.offsetY-H/2)>s)return;const g=pr.invert([e.offsetX,e.offsetY]);if(!g)return;
   const d=det[sel.c];if(d){const i=d.f.findIndex(f=>d3.geoContains(f,g));if(i>=0)return go(sel.c,d.r[i].id)}
   const o=(k>2.2&&high?high:lo).find(o=>o.c&&d3.geoDistance(o.at,g)<=o.rr+.01&&d3.geoContains(o.f,g));if(o&&o.c!==sel.c)go(o.c)};
  ov.onpointerup=up;ov.onpointercancel=up;
- ov.addEventListener('wheel',e=>{if(!e.ctrlKey&&document.activeElement!==ov)return;e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)))},{passive:false});
+ ov.addEventListener('wheel',e=>{if(!e.ctrlKey&&document.activeElement!==ov)return;e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),[e.offsetX,e.offsetY])},{passive:false});
  ov.onkeydown=e=>{const m={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(m)turn(...m);else if(e.key==='+'||e.key==='=')zoom(1.5);else if(e.key==='-')zoom(1/1.5);else return;e.preventDefault()};
  $('zi').onclick=()=>to([lon,lat],k*2);$('zo').onclick=()=>to([lon,lat],k/2);$('zw').onclick=()=>go();
  const gro=new ResizeObserver(size);gro.observe(box);size();
