@@ -683,7 +683,7 @@ $('form').onsubmit=async e=>{e.preventDefault();const f=read();for(const k in f)
  const tw=d&&f.city?d.t.find(o=>(ri<0||o[3]===ri)&&[o[0],o[4],o[5],o[6]].some(n=>low1(n)===low1(f.city))):null;if(tw&&ri<0)ri=tw[3];
  const spot=tw?{lat:tw[1],lng:tw[2]}:ri>=0?{lat:d.r[ri].at[1],lng:d.r[ri].at[0]}:{};
  try{const doc={...r,...spot,rg:ri>=0?d.r[ri].id:'',to:f.scope==='away'?to:[],cat:acat,pay:n,ts:old&&S(old.ts,30)||new Date().toISOString()};
-  const pl={kind:H?'o':'w',job:doc.job,name:doc.name,cat:doc.cat,country:doc.country,rg:doc.rg,city:doc.city,lat:doc.lat??null,lng:doc.lng??null,scope:doc.scope,dests:doc.to,remote:doc.remote,type:doc.type,langs:doc.langs,pay:n,cur:doc.cur,per:doc.per,about:doc.about,seats:H?Math.max(0,parseInt(seats,10)||0):0,terms_version:'draft',map_consent:true};
+  const pl={kind:H?'o':'w',job:doc.job,name:doc.name,cat:doc.cat,country:doc.country,rg:doc.rg,city:doc.city,lat:doc.lat??null,lng:doc.lng??null,scope:doc.scope,dests:doc.to,remote:doc.remote,type:doc.type,langs:doc.langs,pay:n,cur:doc.cur,per:doc.per,about:doc.about,seats:H?Math.max(0,parseInt(seats,10)||0):0,terms_version:'2026-12-29',map_consent:true};
   const{error}=await sb.rpc('save_listing',{p_id:old?old.rid:null,p:pl,p_contact:f.contact});if(error)throw error;await pull();
   if(!H||ei<0)store.set(dk(),null);if(H)$('form').reset();$('ok').checked=$('okm').checked=false;$('edit').close();draw();$('pmsg').textContent=t('saved');$('pmsg').scrollIntoView({block:'center'})}
  catch{say('e4')}finally{$('save').disabled=false}};
