@@ -37,9 +37,10 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 .logo{font-weight:900;font-size:20px;letter-spacing:-.02em;color:#fff;text-decoration:none;margin-right:auto;padding:8px 0}
 .top a.n{color:#fff;padding:11px 0;text-underline-offset:4px}
 .top select{width:auto;background:transparent;border-color:#ffffff80;color:#fff}.top option{color:#1a1b1f;background:#fff}
+#lg{background:#fff;padding:8px 16px;white-space:nowrap}.top select{padding-inline:10px 6px}
 #tabs{display:flex;gap:8px}#tabs a{display:grid;place-items:center;text-align:center;min-height:46px;padding:6px 18px;color:#fff;font-weight:700;text-decoration:none;border-radius:4px;box-shadow:inset 0 0 0 1.5px #ffffff66;line-height:1.2}
 #tabs a[aria-current]{color:#1a1b1f;box-shadow:none;background:#ff6b1a}#tabs a[href="#hire"][aria-current]{background:#c6ff00}#tabs a[href="#post"][aria-current]{background:#fff}
-@media(max-width:640px){#tabs{order:3;width:100%}#tabs a{flex:1;padding:6px 6px;font-size:15px}}
+@media(max-width:640px){.top .in{gap:8px 9px}.logo{font-size:18px}#lg{padding:8px 11px;font-size:15px}.top select{padding-inline:7px 2px}#tabs{order:3;width:100%}#tabs a{flex:1;padding:6px 6px;font-size:15px}}
 .hero{background:var(--black);color:#fff;padding-top:clamp(20px,3vw,44px);overflow:clip}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:center}
 .hero p.l{font-size:18px;margin:18px 0 24px;max-width:44ch}
@@ -61,7 +62,8 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 <header class="top"><div class="in">
 <a class="logo" href="#home">I WANT WORK</a>
 <nav id="tabs"><a href="#work" data-t="tw">Szukam pracy</a><a href="#hire" data-t="th">Szukam pracownika</a><a href="#post" data-t="tp">Dodaj ogłoszenie</a></nav>
-<select id="lang" aria-label="Language"><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option></select>
+<button type="button" class="b" id="lg" data-t="lgi">LOG IN</button>
+<select id="lang" aria-label="Language"><option value="pl">PL</option><option value="en">EN</option><option value="de">DE</option><option value="es">ES</option></select>
 </div></header>
 
 <main>
@@ -271,6 +273,9 @@ dialog::backdrop{background:#0b0c0ed0}
 const $=i=>document.getElementById(i),L=['pl','en','de','es'];
 const LIVE=false,live=LIVE||/[?&]beta=1/.test(location.search);
 const T={
+lgi:['LOG IN','LOG IN','Anmelden','Entrar'],
+acc:['Moje konto','My account','Mein Konto','Mi cuenta'],
+lgd:['Logowanie ruszy razem z otwarciem serwisu. Teraz możesz przeglądać mapę i przykłady.','Sign-in opens when the service launches. For now you can browse the map and examples.','Die Anmeldung startet mit der Eröffnung. Bis dahin kannst du Karte und Beispiele ansehen.','El acceso se abrirá con el lanzamiento. Por ahora puedes ver el mapa y los ejemplos.'],
 tolistH:['Zobacz listę ogłoszeń','See the list of ads','Zur Liste der Anzeigen','Ver la lista de anuncios'],
 tolist:['Zobacz listę ofert','See the list of offers','Zur Liste der Angebote','Ver la lista de ofertas'],
 mt:['Pokaż pasujące','Show matches','Passende zeigen','Ver coincidencias'],
@@ -542,7 +547,8 @@ function lang(i){li=i;document.documentElement.lang=L[i];$('lang').value=L[i];dn
  draw()}
 const mineAd=()=>data.w&&me?data.w.find(a=>a.id===me):null,myJobs=()=>data.o&&me?data.o.filter(a=>a.id===me):[];
 const own=()=>mode==='hire'?myJobs()[ei<0?0:ei]:mineAd();
-function draw(){
+const head=()=>{$('lg').textContent=t(me?'acc':'lgi')};
+function draw(){head();
  if(!mode)return;const lk=mode==='hire'?'w':'o';ads=data[lk];state=st[lk];
  sample=state!=='load'&&!(ads&&ads.length);const src=sample?(lk==='w'?EX:EXO):(ads||[]);
  const q=$('q').value.trim().toLocaleLowerCase(),c=$('cat').value,r=$('frem').checked;
@@ -592,7 +598,9 @@ $('vcl').onclick=()=>$('view').close();
 $('vrep').onclick=()=>{if(!me)return login();$('vrb').hidden=!$('vrb').hidden};
 $('vrg').onclick=async()=>{const{error}=await sb.from('reports').insert({listing_id:cur.a.rid,reason:$('vrs').value});const ok=!error||error.code==='23505';$('vmsg').textContent=t(ok?'repd':'cfail');if(ok)$('vrb').hidden=true};
 const lerr=k=>{$('lerr').hidden=!k;$('lerr').textContent=k?t(k):''};
-function login(k){store.set('iww-mode',page||'post');lerr(k);$('lf2').hidden=true;$('login').showModal()}
+let dest='';
+function login(k,to){dest=to||'';store.set('iww-mode',to||page||'post');$('lf1').hidden=!live;lerr(k);$('lf2').hidden=true;if(!live){$('lerr').hidden=false;$('lerr').textContent=t('lgd')}$('login').showModal()}
+$('lg').onclick=()=>{if(me)location.hash='post';else{store.set('iww-kind',null);login('','post')}};
 $('lgx').onclick=()=>$('login').close();
 $('lf1').onsubmit=async e=>{e.preventDefault();const m=$('lmail').value.trim();if(!isMail(m))return lerr('le1');if(!sb)return lerr('le2');lerr();$('lsend').disabled=true;
  const{error}=await sb.auth.signInWithOtp({email:m,options:{emailRedirectTo:location.origin+location.pathname+location.search}});$('lsend').disabled=false;if(error)return lerr('le2');$('lf2').hidden=false;$('lcode').focus()};
@@ -808,7 +816,7 @@ try{G=globe()}catch(e){console.error(e);$('mst').dataset.t='mfail';$('mst').text
  try{const h=location.hash;await new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/supabase.js';s.onload=ok;s.onerror=no;document.head.append(s)});
   sb=supabase.createClient('https://ipnicpqtrkzuygfbucjw.supabase.co','sb_publishable_ZD4f8YJhdCyA0HirXx0bUg_pZWn53Pi',{auth:{flowType:'implicit'}});
   sb.auth.onAuthStateChange((ev,s)=>{const was=me;me=s?.user?.id||null;mail=s?.user?.email||'';if(me===was){draw();return}
-   setTimeout(()=>{if(me&&$('login').open)$('login').close();if(me&&!mode&&/access_token=/.test(h)){const m=store.get('iww-mode');location.hash=['work','hire','post'].includes(m)?m:'post'}
+   setTimeout(()=>{if(me&&$('login').open)$('login').close();if(me&&dest){location.hash=dest;dest=''}if(me&&!mode&&/access_token=/.test(h)){const m=store.get('iww-mode');location.hash=['work','hire','post'].includes(m)?m:'post'}
     pull().then(()=>{const k=store.get('iww-kind');store.set('iww-kind',null);if(me&&k&&page==='post'&&!$('edit').open)start(k)})},0)});
   if(/error_code=|error_description=/.test(h)){location.hash=store.get('iww-mode')||'post';setTimeout(()=>login('le3'),300)}
   pull()}catch(e){console.error(e);st.w=st.o='fail';draw()}})();
