@@ -105,6 +105,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.own{padding-bottom:clamp(28px,4vw,44px);margin-bottom:clamp(28px,4vw,44px);border-bottom:3px solid var(--ink)}.own>p:not(#acct),#h2b+p{font-size:18px;margin:10px 0 18px;max-width:56ch}
 .filters{display:grid;grid-template-columns:2fr 1.3fr 1.3fr;gap:12px;margin:24px 0 10px}
 .filters label,.f label:not(.c){font-size:14px;font-weight:500}
 .checks{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
@@ -124,8 +125,10 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 .none{padding:36px 0;font-size:18px}
 </style>
 <section class="band" id="board"><div class="in">
-<div class="head"><h2 data-t="h2">Ludzie gotowi do pracy</h2><div class="act"><button class="b g" id="match" data-t="match" hidden>Pokaż pasujące</button><button class="b" id="mine" data-t="add">Dodaj ogłoszenie</button></div></div>
-<p id="acct" hidden style="display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin-top:10px"><span id="who"></span><button type="button" class="txt" id="lout" data-t="lout">Wyloguj</button><button type="button" class="txt" id="dacc" data-t="dacc">Usuń konto i wpisy</button></p>
+<div class="own"><h2 data-t="own">Oferta przyszłego pracownika</h2><p data-t="ownp">Szukasz pracy? Dodaj tutaj ogłoszenie o sobie. Zobaczą je pracodawcy.</p><div class="act"><button class="b g" id="match" data-t="match" hidden>Pokaż pasujące</button><button class="b" id="mine" data-t="add">Dodaj ogłoszenie</button></div>
+<p id="acct" hidden style="display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin-top:10px"><span id="who"></span><button type="button" class="txt" id="lout" data-t="lout">Wyloguj</button><button type="button" class="txt" id="dacc" data-t="dacc">Usuń konto i wpisy</button></p></div>
+<h2 id="h2b" data-t="h2">Oferty pracodawców</h2>
+<p data-t="h2p">Te oferty dodali pracodawcy. Wybierz coś dla siebie na mapie lub liście.</p>
 <div class="filters">
 <label><span data-t="sQ">Szukaj</span><input id="q" type="search" data-p="pQ" placeholder="zawód, miasto, język"></label>
 <label><span data-t="fCat">Branża</span><select id="cat" class="cats" data-all="1"></select></label>
@@ -348,7 +351,13 @@ pJob:['np. spawacz, opiekunka','e.g. welder, carer','z. B. Schweißer, Pflegerin
 fName:['Imię','First name','Vorname','Nombre'],
 fCountry:['Kraj','Country','Land','País'],
 go:['Dokończ ogłoszenie','Finish your ad','Anzeige fertigstellen','Terminar el anuncio'],
-h2:['Oferty pracy','Job offers','Stellenangebote','Ofertas de trabajo'],
+own:['Oferta przyszłego pracownika','Future employee’s ad','Anzeige des künftigen Mitarbeiters','Anuncio del futuro empleado'],
+ownp:['Szukasz pracy? Dodaj tutaj ogłoszenie o sobie. Zobaczą je pracodawcy.','Looking for work? Post an ad about yourself here. Employers will see it.','Suchst du Arbeit? Gib hier eine Anzeige über dich auf. Arbeitgeber sehen sie.','¿Buscas trabajo? Publica aquí un anuncio sobre ti. Lo verán las empresas.'],
+ownH:['Oferta pracodawcy','Employer’s job offer','Angebot des Arbeitgebers','Oferta de la empresa'],
+ownpH:['Szukasz pracownika? Dodaj tutaj ofertę pracy. Zobaczą ją szukający pracy.','Hiring? Post your job offer here. People looking for work will see it.','Suchst du Personal? Gib hier dein Stellenangebot auf. Arbeitsuchende sehen es.','¿Buscas personal? Publica aquí tu oferta. La verán quienes buscan trabajo.'],
+h2:['Oferty pracodawców','Offers from employers','Angebote von Arbeitgebern','Ofertas de las empresas'],
+h2p:['Te oferty dodali pracodawcy. Wybierz coś dla siebie na mapie lub liście.','Employers posted these offers. Find yours on the map or in the list.','Diese Angebote kommen von Arbeitgebern. Such auf der Karte oder in der Liste.','Estas ofertas son de empresas. Busca la tuya en el mapa o en la lista.'],
+h2pH:['Te ogłoszenia dodali szukający pracy. Znajdź kogoś na mapie lub liście.','People looking for work posted these ads. Find someone on the map or in the list.','Diese Anzeigen kommen von Arbeitsuchenden. Such auf der Karte oder in der Liste.','Estos anuncios son de personas que buscan trabajo. Busca en el mapa o en la lista.'],
 add:['Dodaj swoje ogłoszenie','Post your ad','Anzeige aufgeben','Publicar mi anuncio'],
 mine:['Moje ogłoszenie','My ad','Meine Anzeige','Mi anuncio'],
 sQ:['Szukaj','Search','Suche','Buscar'],
