@@ -136,10 +136,13 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 #crumb{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;min-height:44px}#crumb button{color:#ff9a52}
 #side h3{font-size:30px;font-weight:900;line-height:1.05;letter-spacing:-.02em;overflow-wrap:anywhere}
 #num{font-size:17px}#num b{font-size:44px;font-weight:900;line-height:1;margin-right:10px;vertical-align:-3px}
-#leg{display:grid;gap:4px}
+#leg{display:grid;gap:6px}#lgdt{margin:0 0 10px;font-size:19px;font-weight:700}
+#leg svg,#clu svg{flex:none}#leg .tx{flex:1;line-height:1.3;padding:5px 0}#leg .tx strong,#clu b{display:block;font-weight:700}#leg .tx small,#clu span{display:block;font-size:14px;color:#c6c8cb;line-height:1.35}
+#clu{display:flex;gap:9px;align-items:flex-start;padding:12px 10px 4px 7px}#clu p{line-height:1.3}#lgh2{font-size:14px;color:#c6c8cb;padding:6px 10px 0}
+@media(max-width:860px){#lgd{order:-1;padding-bottom:10px;border-bottom:1px solid #ffffff2b}}
 #leg button{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 10px;background:#ffffff14;border:1.5px solid transparent;border-radius:4px;color:#fff;text-align:start;cursor:pointer}
 #leg button[aria-pressed=false]{background:none;border-color:#ffffff40;color:#b0b2b6;text-decoration:line-through}
-#leg b,#sub b{margin-left:auto;padding-left:10px}
+#leg>button>b,#sub b{margin-left:auto;padding-left:10px}
 .dot{width:18px;height:18px;border-radius:50%;flex:none;display:inline-block;border:1.5px solid #1a1b1f;box-shadow:0 0 0 1px #fff}
 .dot.home{background:#fff}.dot.both{background:linear-gradient(#fff 50%,#dc143c 50%)}.dot.away{background:#2f6bff}
 #sub{list-style:none;margin:0;padding:0}
@@ -160,7 +163,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 .sc{display:flex;gap:9px;align-items:flex-start;font-size:15px;font-weight:500}.sc .dot{margin-top:2px}
 </style>
 <section id="map" aria-label="Mapa">
-<div id="side"><nav id="crumb"></nav><h3 id="where"></h3><p id="num"></p><div id="leg"></div><ul id="sub"></ul><button type="button" class="b" id="tolist" data-t="tolist">Zobacz listę</button></div>
+<div id="side"><nav id="crumb"></nav><h3 id="where"></h3><p id="num"></p><section id="lgd" aria-labelledby="lgdt"><h4 id="lgdt" data-t="lgt1">Co oznaczają pinezki</h4><div id="leg"></div><div id="clu"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#1a1b1f"/><circle cx="15" cy="15" r="12" fill="none" stroke="#fff" stroke-width="3"/><path d="M15 3a12 12 0 0 0 0 24" fill="none" stroke="#dc143c" stroke-width="3"/><text x="15" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text></svg><p><b data-t="cl1">Kółko z liczbą</b><span data-t="cl2">Kilka ogłoszeń blisko siebie. Przybliż mapę, aby je rozdzielić.</span></p></div><p id="lgh2" data-t="lgh2">Dotknij pinezki na liście, aby ją ukryć lub pokazać na mapie.</p></section><ul id="sub"></ul><button type="button" class="b" id="tolist" data-t="tolist">Zobacz listę</button></div>
 <div id="globe"><h1 id="gh" data-t="h2">Oferty pracodawców</h1><canvas id="gl"></canvas><canvas id="ov" tabindex="0" role="img" data-a="mapa"></canvas>
 <div id="zoom"><button type="button" id="zi" data-a="zi">+</button><button type="button" id="zo" data-a="zo">−</button><button type="button" id="zw" data-a="world"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button></div>
 <p id="tip" data-t="tip">Przybliżaj dwoma palcami</p>
@@ -273,6 +276,10 @@ dialog::backdrop{background:#0b0c0ed0}
 const $=i=>document.getElementById(i),L=['pl','en','de','es'];
 const LIVE=true,live=LIVE||/[?&]beta=1/.test(location.search);
 const T={
+lgt1:['Co oznaczają pinezki','What the pins mean','Was die Nadeln bedeuten','Qué significan las marcas'],
+cl1:['Kółko z liczbą','Circle with a number','Kreis mit Zahl','Círculo con número'],
+cl2:['Kilka ogłoszeń blisko siebie. Przybliż mapę, aby je rozdzielić.','Several posts close together. Zoom in to separate them.','Mehrere Einträge nah beieinander. Zoome hinein, um sie zu trennen.','Varios anuncios juntos. Acerca el mapa para separarlos.'],
+lgh2:['Dotknij koloru, aby ukryć lub pokazać te pinezki na mapie.','Tap a colour to hide or show those pins on the map.','Tippe auf eine Farbe, um diese Nadeln aus- oder einzublenden.','Toca un color para ocultar o mostrar esas marcas.'],
 lgi:['LOG IN','LOG IN','Anmelden','Entrar'],
 acc:['Moje konto','My account','Mein Konto','Mi cuenta'],
 lgd:['Logowanie ruszy razem z otwarciem serwisu. Teraz możesz przeglądać mapę i przykłady.','Sign-in opens when the service launches. For now you can browse the map and examples.','Die Anmeldung startet mit der Eröffnung. Bis dahin kannst du Karte und Beispiele ansehen.','El acceso se abrirá con el lanzamiento. Por ahora puedes ver el mapa y los ejemplos.'],
@@ -572,11 +579,18 @@ function draw(){head();
   d.append(p,strips(7,S(a.name,40),(i*3+2)%7));list.append(d)})}
 const regName=()=>{const x=det[sel.c]?.r.find(x=>x.id===sel.r);return x?rname(x):sel.r==='-'?t('noreg'):sel.r};
 const whereName=()=>sel.t?(sel.t==='-'?t('nocity'):sel.t):sel.r?regName():sel.c?cn(sel.c):t('world');
+const PD={home:['Szuka pracy tylko w kraju, w którym mieszka.','Wants work only in the country they live in.','Sucht nur in dem Land, in dem er oder sie lebt.','Busca solo en el país donde vive.'],both:['Szuka u siebie, ale może też wyjechać.','Looks at home but can also move abroad.','Sucht zu Hause, kann aber auch ins Ausland gehen.','Busca en su país, pero también puede irse.'],away:['Mieszka gdzie indziej, a chce pracować w tym kraju.','Lives elsewhere and wants to work in this country.','Lebt woanders und will in diesem Land arbeiten.','Vive en otro lugar y quiere trabajar en este país.']};
+const PO={home:['Praca dla osób, które mieszkają w pobliżu.','A job for people who live nearby.','Arbeit für Menschen aus der Umgebung.','Trabajo para quien vive cerca.'],both:['Firma przyjmie też osoby z innego kraju.','The company also takes people from other countries.','Die Firma nimmt auch Menschen aus anderen Ländern.','La empresa acepta también a gente de otros países.']};
+const CN={home:['Biała','White','Weiß','Blanca'],both:['Biało-czerwona','White and red','Weiß-rot','Blanca y roja'],away:['Niebieska','Blue','Blau','Azul']};
+const pinI=k=>{const n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg');v.setAttribute('viewBox','-12 -32 24 34');v.setAttribute('width',24);v.setAttribute('height',34);v.setAttribute('aria-hidden','true');
+ const d='M0 0C-3-8-10-12-10-20A10 10 0 0 1 10-20C10-12 3-8 0 0Z',p=(f,s,x)=>{const e=document.createElementNS(n,'path');e.setAttribute('d',x||d);e.setAttribute('fill',f);if(s){e.setAttribute('stroke',s);e.setAttribute('stroke-width',1.8)}v.append(e)};
+ if(k==='both'){p('#fff');p('#dc143c','', 'M0 0C-3-8-9-12-9.8-17.6H9.8C9-12 3-8 0 0Z');p('none','#1a1b1f')}else p(k==='away'?'#2f6bff':'#fff',k==='away'?'#fff':'#1a1b1f');return v};
+const legT=k=>{const e=el('span','tx');e.append(el('strong','',CN[k][li]+': '+scs()[k][li].charAt(0).toLocaleLowerCase()+scs()[k][li].slice(1)),el('small','',(mode==='hire'?PD:PO)[k][li]));return e};
 function side(base,out){
  const cr=$('crumb');cr.replaceChildren();const add=(x,f)=>{if(cr.childNodes.length)cr.append(el('span','','›'));const b=el('button','txt',x);b.type='button';b.onclick=f;cr.append(b)};
  if(sel.c)add(t('world'),()=>go());if(sel.r)add(cn(sel.c),()=>go(sel.c));if(sel.t)add(regName(),()=>go(sel.c,sel.r));cr.hidden=!sel.c;
  $('where').textContent=whereName();$('num').replaceChildren(el('b','',out.length),cntw(out.length));
- const lg=$('leg');lg.replaceChildren(...Object.keys(scs()).map(k=>{const b=el('button');b.type='button';b.setAttribute('aria-pressed',on[k]);b.append(dot(k),scs()[k][li],el('b','',base.filter(a=>scope(a)===k).length));b.onclick=()=>{on[k]=!on[k];draw();$('leg').children[Object.keys(scs()).indexOf(k)].focus()};return b}));
+ const lg=$('leg');lg.replaceChildren(...Object.keys(scs()).map(k=>{const b=el('button');b.type='button';b.setAttribute('aria-pressed',on[k]);b.append(pinI(k),legT(k),el('b','',base.filter(a=>scope(a)===k).length));b.onclick=()=>{on[k]=!on[k];draw();$('leg').children[Object.keys(scs()).indexOf(k)].focus()};return b}));
  const m=new Map(),inc=(k,n,f)=>{const o=m.get(k)||{n,f,v:0};o.v++;m.set(k,o)};
  for(const a of out){
   if(!sel.c)for(const c of lands(a))inc(c,cn(c),()=>go(c));
