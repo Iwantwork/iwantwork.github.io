@@ -193,7 +193,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 .safe ul{margin:0;padding-left:20px;font-size:18px}.safe li{margin-bottom:12px}
 @media(max-width:700px){.safe .in{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--black);color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
-footer p{max-width:46ch}
+footer p{max-width:46ch}#vis{max-width:none;margin:28px 0 0;padding-top:18px;border-top:1px solid #6a6e72;text-align:center;font-size:16px}#vis b{font-size:22px;font-weight:800;margin-left:6px;font-variant-numeric:tabular-nums}
 </style>
 <section class="band" id="how"><div class="in">
 <h2 data-t="how">Od ogłoszenia do rozmowy</h2>
@@ -210,7 +210,7 @@ footer p{max-width:46ch}
 </div></section>
 </div>
 </main>
-<footer class="band"><div class="in"><div class="big">I WANT<br>WORK</div><div><p data-t="foot">Tablica ogłoszeń ludzi, którzy chcą pracować. W każdym kraju i w każdym zawodzie.</p><button type="button" class="txt" id="ckb" style="color:#fff" data-t="ckb">Ustawienia cookies</button><p id="lgf" hidden><a class="lp" style="color:#fff" data-t="lpp">Polityka prywatności</a>, <a class="lt" style="color:#fff" data-t="ltt">Regulamin</a>, <a style="color:#fff" href="mailto:iwantwork.ocs@gmail.com">iwantwork.ocs@gmail.com</a></p></div></div></footer>
+<footer class="band"><div class="in"><div class="big">I WANT<br>WORK</div><div><p data-t="foot">Tablica ogłoszeń ludzi, którzy chcą pracować. W każdym kraju i w każdym zawodzie.</p><button type="button" class="txt" id="ckb" style="color:#fff" data-t="ckb">Ustawienia cookies</button><p id="lgf" hidden><a class="lp" style="color:#fff" data-t="lpp">Polityka prywatności</a>, <a class="lt" style="color:#fff" data-t="ltt">Regulamin</a>, <a style="color:#fff" href="mailto:iwantwork.ocs@gmail.com">iwantwork.ocs@gmail.com</a></p></div></div><p id="vis" hidden></p></footer>
 <section id="ck" hidden aria-label="Cookies"><div class="in"><p data-t="ckt">Zapisujemy w przeglądarce dane niezbędne do logowania. Za Twoją zgodą zapamiętamy też język i niedokończone ogłoszenie. Nie śledzimy Cię i nie używamy reklamowych plików cookie.</p><div class="act"><button class="b" id="cky" data-t="cky">Zgadzam się</button><button class="b" id="ckn" data-t="ckn">Tylko niezbędne</button></div></div></section>
 
 <style>
@@ -276,6 +276,7 @@ dialog::backdrop{background:#0b0c0ed0}
 const $=i=>document.getElementById(i),L=['pl','en','de','es'];
 const LIVE=true,live=LIVE||/[?&]beta=1/.test(location.search);
 const T={
+vis:['Odwiedziny strony:','Site visits:','Seitenaufrufe:','Visitas al sitio:'],
 au:['Przetłumaczono automatycznie.','Translated automatically.','Automatisch übersetzt.','Traducido automáticamente.'],
 auo:['Pokaż oryginał','Show original','Original anzeigen','Ver original'],
 aut:['Pokaż tłumaczenie','Show translation','Übersetzung anzeigen','Ver traducción'],
@@ -552,7 +553,11 @@ const when=a=>{const d=new Date(a.ts);return isNaN(d)?'':d.toLocaleDateString(L[
 const strips=(n,x,off)=>{const d=el('div','strips');d.setAttribute('aria-hidden','true');for(let i=0;i<n;i++)d.append(el('span',i===off?'off':'',x));return d};
 function opts(s,list,first){const v=s.value;s.replaceChildren();if(first!=null)s.append(new Option(first,''));for(const [k,n] of list)s.append(new Option(n,k));s.value=v;if(s.selectedIndex<0)s.selectedIndex=0}
 let page='';
-function lang(i){li=i;document.documentElement.lang=L[i];$('lang').value=L[i];dn=new Intl.DisplayNames([L[i]],{type:'region'});
+let hits=0;
+function shits(){$('vis').hidden=!hits;$('vis').replaceChildren(t('vis')+' ',el('b','',hits.toLocaleString(L[li])))}
+// A refresh, going back, a sign-in link and automated browsers are not counted as a new visit. Nothing is stored on the device.
+const fresh=h=>!navigator.webdriver&&!/access_token=|error_code=/.test(h)&&performance.getEntriesByType('navigation')[0]?.type==='navigate';
+function lang(i){li=i;setTimeout(shits);document.documentElement.lang=L[i];$('lang').value=L[i];dn=new Intl.DisplayNames([L[i]],{type:'region'});
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
  const cs=CC.map(c=>[c,cn(c)]).sort((a,b)=>a[1].localeCompare(b[1],L[i]));
@@ -843,6 +848,7 @@ try{G=globe()}catch(e){console.error(e);$('mst').dataset.t='mfail';$('mst').text
  if(!live){st.w=st.o='ok';return draw()}
  try{const h=location.hash;await new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/supabase.js';s.onload=ok;s.onerror=no;document.head.append(s)});
   sb=supabase.createClient('https://ipnicpqtrkzuygfbucjw.supabase.co','sb_publishable_ZD4f8YJhdCyA0HirXx0bUg_pZWn53Pi',{auth:{flowType:'implicit'}});
+  sb.rpc('visit',{p_new:fresh(h)}).then(({data:n})=>{hits=Number(n)||0;shits()},()=>{});
   sb.auth.onAuthStateChange((ev,s)=>{const was=me;me=s?.user?.id||null;mail=s?.user?.email||'';if(me===was){draw();return}
    setTimeout(()=>{if(me&&$('login').open)$('login').close();if(me&&dest){location.hash=dest;dest=''}if(me&&!mode&&/access_token=/.test(h)){const m=store.get('iww-mode');location.hash=['work','hire','post'].includes(m)?m:'post'}
     pull().then(()=>{const k=store.get('iww-kind');store.set('iww-kind',null);if(me&&k&&page==='post'&&!$('edit').open)start(k)})},0)});
