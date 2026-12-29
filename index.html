@@ -229,7 +229,7 @@ dialog::backdrop{background:#0b0c0ed0}
 #view{background:var(--paper);color:var(--pi)}#view h2{overflow-wrap:anywhere}
 #view dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0}#view dt{font-weight:500}#view dd{margin:0;overflow-wrap:anywhere}
 #vab{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:20px}
-.logo{display:block;box-sizing:border-box;height:72px;min-width:72px;max-width:200px;padding:8px;background:#fff;border-radius:4px;object-fit:contain;object-position:center;align-self:flex-start}.logo[hidden]{display:none}.logo-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}.logo-row .logo{border:1px solid var(--line);align-self:center}#vlogo{margin-bottom:14px}
+.clogo{display:block;box-sizing:border-box;height:72px;min-width:72px;max-width:200px;padding:8px;background:#fff;border-radius:4px;object-fit:contain;object-position:center;align-self:flex-start}.clogo[hidden]{display:none}.logo-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}.logo-row .clogo{border:1px solid var(--line);align-self:center}#vlogo{margin-bottom:14px}
 #view .b.g{color:var(--pi)}#vab{margin-bottom:8px}#vau{font-size:14px;margin-bottom:12px}.ad .au{font-size:13px}
 .tear{background:#fff;border-top:2px dashed var(--pi);padding:14px 16px;margin-bottom:16px;font-size:20px;font-weight:700;overflow-wrap:anywhere;animation:tear .35s ease-out}.tear a{color:#8f3500}
 @keyframes tear{from{transform:translateY(-14px) rotate(-2deg)}}
@@ -239,7 +239,7 @@ dialog::backdrop{background:#0b0c0ed0}
 <label class="w"><span data-t="fJob">Zawód lub praca, której szukasz</span><input id="job" maxlength="70"></label>
 <label><span data-t="fName">Imię</span><input id="name" maxlength="40" autocomplete="given-name"></label>
 <label><span data-t="fCat">Branża</span><select id="acat" class="cats"></select></label>
-<div class="w" id="logow" hidden><span id="logol" data-t="lo" style="font-size:14px;font-weight:500">Logo firmy (nieobowiązkowo)</span><div class="logo-row"><img id="logop" class="logo" alt="" hidden><button type="button" class="b g" id="logob" aria-describedby="logoh">Dodaj logo</button><button type="button" class="txt" id="logox" data-t="lox" hidden>Usuń logo</button></div><input type="file" id="logof" accept="image/png,image/jpeg,image/webp" aria-labelledby="logol" hidden><small id="logoh" role="status" data-t="loh"></small></div>
+<div class="w" id="logow" hidden><span id="logol" data-t="lo" style="font-size:14px;font-weight:500">Logo firmy (nieobowiązkowo)</span><div class="logo-row"><img id="logop" class="clogo" alt="" hidden><button type="button" class="b g" id="logob" aria-describedby="logoh">Dodaj logo</button><button type="button" class="txt" id="logox" data-t="lox" hidden>Usuń logo</button></div><input type="file" id="logof" accept="image/png,image/jpeg,image/webp" aria-labelledby="logol" hidden><small id="logoh" role="status" data-t="loh"></small></div>
 <div class="w loc"><button type="button" class="b g" id="gps" data-t="gps">Użyj mojej lokalizacji</button><small id="gpsm" role="status" data-t="gpsh">Przeglądarka zapyta o zgodę. Zapisujemy tylko najbliższe miasto, nie dokładne położenie.</small></div>
 <div class="cb"><label for="cq"><span data-t="fCountry">Kraj</span></label><input id="cq" maxlength="60" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cql" data-p="cqp" placeholder="wpisz, np. Pol"><ul id="cql" role="listbox" hidden></ul><select id="country" class="ctry" hidden></select></div>
 <div class="cb"><label for="city"><span id="cityl" data-t="fCity">Miasto</span></label><input id="city" maxlength="60" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cil" data-p="cip" placeholder="wpisz kilka liter"><ul id="cil" role="listbox" hidden></ul></div>
@@ -264,7 +264,7 @@ dialog::backdrop{background:#0b0c0ed0}
 <form id="lf1"><label><span data-t="lgm">Twój e-mail</span><input id="lmail" type="email" autocomplete="email" maxlength="120"></label><button class="b" id="lsend" data-t="lgs" style="margin-top:14px">Wyślij</button></form>
 <form id="lf2" hidden><p data-t="lgc" style="margin:16px 0 10px">Sprawdź pocztę, także spam. Kliknij link z wiadomości albo, jeśli jest w niej kod, wpisz go tutaj.</p><label><span data-t="lgk">Kod z e-maila</span><input id="lcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label><button class="b" id="lver" data-t="lgv" style="margin-top:14px">Zaloguj</button></form>
 <p class="err" id="lerr" role="alert" hidden style="margin-top:12px"></p><button type="button" class="txt" id="lgx" data-t="close">Zamknij</button></dialog>
-<dialog id="view" aria-labelledby="vh"><img id="vlogo" class="logo" alt="" hidden><h2 id="vh" dir="auto"></h2><dl id="vdl"></dl><p id="vab" dir="auto"></p><p id="vau" hidden><span id="vaut"></span> <button type="button" class="txt" id="vor" style="color:inherit"></button></p>
+<dialog id="view" aria-labelledby="vh"><img id="vlogo" class="clogo" alt="" hidden><h2 id="vh" dir="auto"></h2><dl id="vdl"></dl><p id="vab" dir="auto"></p><p id="vau" hidden><span id="vaut"></span> <button type="button" class="txt" id="vor" style="color:inherit"></button></p>
 <div class="tear" id="vct" hidden></div>
 <p data-t="fr3" style="font-weight:500;margin-bottom:12px">Kontakt jest bezpłatny dla pracodawcy.</p>
 <div class="act"><button class="b" id="vtear" data-t="tear">Oderwij kontakt</button><button class="b g" id="vcl" data-t="close">Zamknij</button><button type="button" class="txt" id="vrep" data-t="rep" style="color:inherit" hidden>Zgłoś</button></div>
@@ -585,7 +585,7 @@ const LOGO=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/,logos=new
 const logoKey=a=>a.rid+'|'+a.logo,setLogo=(i,d)=>{if(LOGO.test(d||'')){i.src=d;i.hidden=false}else i.hidden=true};
 async function getLogos(l){l=l.filter(a=>!logos.has(logoKey(a)));for(let i=0;i<l.length;i+=20){const p=l.slice(i,i+20),{data:d,error}=await sb.from('logos').select('listing_id,data').in('listing_id',p.map(a=>a.rid));if(error)return;for(const a of p)logos.set(logoKey(a),d.find(x=>x.listing_id===a.rid)?.data||'')}}
 const seeLogo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){seeLogo.unobserve(e.target);clearTimeout(logoT);logoT=setTimeout(async()=>{const m=[...need];need.clear();await getLogos(m.map(x=>x[1])).catch(()=>{});m.forEach(([i,a])=>setLogo(i,logos.get(logoKey(a))))},80);need.set(e.target,e.target.ad)}},{rootMargin:'300px'});
-function logoImg(a){const i=el('img','logo');i.alt=S(a.name,40);i.ad=a;const d=logos.get(logoKey(a));if(d!=null)setLogo(i,d);else seeLogo.observe(i);return i}
+function logoImg(a){const i=el('img','clogo');i.alt=S(a.name,40);i.ad=a;const d=logos.get(logoKey(a));if(d!=null)setLogo(i,d);else seeLogo.observe(i);return i}
 function draw(){head();
  if(!mode)return;const lk=mode==='hire'?'w':'o';ads=data[lk];state=st[lk];
  sample=state!=='load'&&!(ads&&ads.length);const src=sample?(lk==='w'?EX:EXO):(ads||[]);
