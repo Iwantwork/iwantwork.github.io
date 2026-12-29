@@ -229,6 +229,7 @@ dialog::backdrop{background:#0b0c0ed0}
 #view{background:var(--paper);color:var(--pi)}#view h2{overflow-wrap:anywhere}
 #view dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0}#view dt{font-weight:500}#view dd{margin:0;overflow-wrap:anywhere}
 #vab{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:20px}
+.logo{display:block;box-sizing:border-box;height:72px;min-width:72px;max-width:200px;padding:8px;background:#fff;border-radius:4px;object-fit:contain;object-position:center;align-self:flex-start}.logo[hidden]{display:none}.logo-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}.logo-row .logo{border:1px solid var(--line);align-self:center}#vlogo{margin-bottom:14px}
 #view .b.g{color:var(--pi)}#vab{margin-bottom:8px}#vau{font-size:14px;margin-bottom:12px}.ad .au{font-size:13px}
 .tear{background:#fff;border-top:2px dashed var(--pi);padding:14px 16px;margin-bottom:16px;font-size:20px;font-weight:700;overflow-wrap:anywhere;animation:tear .35s ease-out}.tear a{color:#8f3500}
 @keyframes tear{from{transform:translateY(-14px) rotate(-2deg)}}
@@ -238,6 +239,7 @@ dialog::backdrop{background:#0b0c0ed0}
 <label class="w"><span data-t="fJob">Zawód lub praca, której szukasz</span><input id="job" maxlength="70"></label>
 <label><span data-t="fName">Imię</span><input id="name" maxlength="40" autocomplete="given-name"></label>
 <label><span data-t="fCat">Branża</span><select id="acat" class="cats"></select></label>
+<div class="w" id="logow" hidden><span id="logol" data-t="lo" style="font-size:14px;font-weight:500">Logo firmy (nieobowiązkowo)</span><div class="logo-row"><img id="logop" class="logo" alt="" hidden><button type="button" class="b g" id="logob" aria-describedby="logoh">Dodaj logo</button><button type="button" class="txt" id="logox" data-t="lox" hidden>Usuń logo</button></div><input type="file" id="logof" accept="image/png,image/jpeg,image/webp" aria-labelledby="logol" hidden><small id="logoh" role="status" data-t="loh"></small></div>
 <div class="w loc"><button type="button" class="b g" id="gps" data-t="gps">Użyj mojej lokalizacji</button><small id="gpsm" role="status" data-t="gpsh">Przeglądarka zapyta o zgodę. Zapisujemy tylko najbliższe miasto, nie dokładne położenie.</small></div>
 <div class="cb"><label for="cq"><span data-t="fCountry">Kraj</span></label><input id="cq" maxlength="60" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cql" data-p="cqp" placeholder="wpisz, np. Pol"><ul id="cql" role="listbox" hidden></ul><select id="country" class="ctry" hidden></select></div>
 <div class="cb"><label for="city"><span id="cityl" data-t="fCity">Miasto</span></label><input id="city" maxlength="60" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cil" data-p="cip" placeholder="wpisz kilka liter"><ul id="cil" role="listbox" hidden></ul></div>
@@ -262,7 +264,7 @@ dialog::backdrop{background:#0b0c0ed0}
 <form id="lf1"><label><span data-t="lgm">Twój e-mail</span><input id="lmail" type="email" autocomplete="email" maxlength="120"></label><button class="b" id="lsend" data-t="lgs" style="margin-top:14px">Wyślij</button></form>
 <form id="lf2" hidden><p data-t="lgc" style="margin:16px 0 10px">Sprawdź pocztę, także spam. Kliknij link z wiadomości albo, jeśli jest w niej kod, wpisz go tutaj.</p><label><span data-t="lgk">Kod z e-maila</span><input id="lcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label><button class="b" id="lver" data-t="lgv" style="margin-top:14px">Zaloguj</button></form>
 <p class="err" id="lerr" role="alert" hidden style="margin-top:12px"></p><button type="button" class="txt" id="lgx" data-t="close">Zamknij</button></dialog>
-<dialog id="view" aria-labelledby="vh"><h2 id="vh" dir="auto"></h2><dl id="vdl"></dl><p id="vab" dir="auto"></p><p id="vau" hidden><span id="vaut"></span> <button type="button" class="txt" id="vor" style="color:inherit"></button></p>
+<dialog id="view" aria-labelledby="vh"><img id="vlogo" class="logo" alt="" hidden><h2 id="vh" dir="auto"></h2><dl id="vdl"></dl><p id="vab" dir="auto"></p><p id="vau" hidden><span id="vaut"></span> <button type="button" class="txt" id="vor" style="color:inherit"></button></p>
 <div class="tear" id="vct" hidden></div>
 <p data-t="fr3" style="font-weight:500;margin-bottom:12px">Kontakt jest bezpłatny dla pracodawcy.</p>
 <div class="act"><button class="b" id="vtear" data-t="tear">Oderwij kontakt</button><button class="b g" id="vcl" data-t="close">Zamknij</button><button type="button" class="txt" id="vrep" data-t="rep" style="color:inherit" hidden>Zgłoś</button></div>
@@ -276,6 +278,13 @@ dialog::backdrop{background:#0b0c0ed0}
 const $=i=>document.getElementById(i),L=['pl','en','de','es'];
 const LIVE=true,live=LIVE||/[?&]beta=1/.test(location.search);
 const T={
+lo:['Logo firmy (nieobowiązkowo)','Company logo (optional)','Firmenlogo (freiwillig)','Logo de la empresa (opcional)'],
+loa:['Dodaj logo','Add logo','Logo hinzufügen','Añadir logo'],
+loc:['Zmień logo','Change logo','Logo ändern','Cambiar logo'],
+lox:['Usuń logo','Remove logo','Logo entfernen','Quitar logo'],
+loh:['Plik PNG, JPG lub WebP. Dodaj tylko logo, którego możesz używać.','PNG, JPG or WebP file. Only add a logo you have the right to use.','PNG-, JPG- oder WebP-Datei. Nur ein Logo, das du verwenden darfst.','Archivo PNG, JPG o WebP. Añade solo un logo que puedas usar.'],
+loe:['Nie udało się odczytać pliku. Wybierz obraz PNG, JPG lub WebP do 15 MB.','This file could not be read. Choose a PNG, JPG or WebP image up to 15 MB.','Die Datei konnte nicht gelesen werden. Wähle ein PNG-, JPG- oder WebP-Bild bis 15 MB.','No se pudo leer el archivo. Elige una imagen PNG, JPG o WebP de hasta 15 MB.'],
+lof:['Oferta jest zapisana, ale logo się nie dodało. Kliknij „Edytuj” i spróbuj jeszcze raz.','The offer is saved, but the logo was not added. Choose “Edit” and try again.','Das Angebot ist gespeichert, aber das Logo fehlt. Wähle „Bearbeiten“ und versuche es noch einmal.','La oferta está guardada, pero falta el logo. Pulsa «Editar» e inténtalo de nuevo.'],
 vis:['Odwiedziny strony:','Site visits:','Seitenaufrufe:','Visitas al sitio:'],
 au:['Przetłumaczono automatycznie.','Translated automatically.','Automatisch übersetzt.','Traducido automáticamente.'],
 auo:['Pokaż oryginał','Show original','Original anzeigen','Ver original'],
@@ -571,6 +580,12 @@ function lang(i){li=i;setTimeout(shits);document.documentElement.lang=L[i];$('la
 const mineAd=()=>data.w&&me?data.w.find(a=>a.id===me):null,myJobs=()=>data.o&&me?data.o.filter(a=>a.id===me):[];
 const own=()=>mode==='hire'?myJobs()[ei<0?0:ei]:mineAd();
 const head=()=>{$('lg').textContent=t(me?'acc':'lgi')};
+// Logos are small pictures kept with the offer. They are fetched only when a card scrolls into view.
+const LOGO=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/,logos=new Map(),need=new Map();let logoT=0;
+const logoKey=a=>a.rid+'|'+a.logo,setLogo=(i,d)=>{if(LOGO.test(d||'')){i.src=d;i.hidden=false}else i.hidden=true};
+async function getLogos(l){l=l.filter(a=>!logos.has(logoKey(a)));for(let i=0;i<l.length;i+=20){const p=l.slice(i,i+20),{data:d,error}=await sb.from('logos').select('listing_id,data').in('listing_id',p.map(a=>a.rid));if(error)return;for(const a of p)logos.set(logoKey(a),d.find(x=>x.listing_id===a.rid)?.data||'')}}
+const seeLogo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){seeLogo.unobserve(e.target);clearTimeout(logoT);logoT=setTimeout(async()=>{const m=[...need];need.clear();await getLogos(m.map(x=>x[1])).catch(()=>{});m.forEach(([i,a])=>setLogo(i,logos.get(logoKey(a))))},80);need.set(e.target,e.target.ad)}},{rootMargin:'300px'});
+function logoImg(a){const i=el('img','logo');i.alt=S(a.name,40);i.ad=a;const d=logos.get(logoKey(a));if(d!=null)setLogo(i,d);else seeLogo.observe(i);return i}
 function draw(){head();
  if(!mode)return;const lk=mode==='hire'?'w':'o';ads=data[lk];state=st[lk];
  sample=state!=='load'&&!(ads&&ads.length);const src=sample?(lk==='w'?EX:EXO):(ads||[]);
@@ -588,6 +603,7 @@ function draw(){head();
  if(!out.length&&state!=='load')list.append(el('p','none',t('none')));
  out.slice(0,200).forEach((a,i)=>{const d=el('article','ad'),p=el('div','p');d.style.setProperty('--paper',paper(a));
   if(sample)p.append(el('span','ex',t('ex')));
+  if(a.logo)p.append(logoImg(a));
   const x=tx(a),h=el('h3','',x.job);h.dir='auto';p.append(h,el('p','who',S(a.name,40)+', '+place(a)));
   const ab=el('p','ab',x.about);ab.dir='auto';p.append(ab);if(x.auto)p.append(el('p','au',t('au')));
   const sc=el('p','sc');sc.append(dot(scope(a)),el('span','',scText(a)));p.append(sc,el('p','m',[pay(a),a.remote&&t('rem')].filter(Boolean).join(', ')));
@@ -614,7 +630,7 @@ function side(base,out){
   else if(!sel.t){const c=S(a.city,60)||'-';inc(c,c==='-'?t('nocity'):c,()=>go(sel.c,sel.r,c))}}
  const ul=$('sub');ul.replaceChildren(...[...m.values()].sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n)).map(o=>{const l=el('li'),b=el('button');b.type='button';b.append(o.n,el('b','',o.v));b.onclick=o.f||(()=>$('ads').scrollIntoView());l.append(b);return l}));
  if(!out.length&&state!=='load'){const l=el('li');l.append(el('p','',t('empty')));ul.append(l)}}
-function view(a,sample,raw){const x=tx(a,raw);cur={a,sample};$('view').style.setProperty('--paper',paper(a));$('vh').textContent=x.job;$('vau').hidden=!x.auto&&!raw;$('vaut').textContent=raw?'':t('au');$('vor').textContent=t(raw?'aut':'auo');$('vor').onclick=()=>view(a,sample,!raw);
+function view(a,sample,raw){const x=tx(a,raw);cur={a,sample};$('view').style.setProperty('--paper',paper(a));$('vh').textContent=x.job;$('vlogo').hidden=true;if(a.logo){$('vlogo').alt=S(a.name,40);getLogos([a]).then(()=>{if(cur.a===a)setLogo($('vlogo'),logos.get(logoKey(a)))}).catch(()=>{})}$('vau').hidden=!x.auto&&!raw;$('vaut').textContent=raw?'':t('au');$('vor').textContent=t(raw?'aut':'auo');$('vor').onclick=()=>view(a,sample,!raw);
  const dl=$('vdl');dl.replaceChildren();
  for(const [k,v] of [[t('vName'),S(a.name,40)],[t('fCountry'),place(a)],[t('fCat'),has(C,a.cat)?C[a.cat][li]:''],[t('fType'),has(TY,a.type)?TY[a.type][li]:''],[t('vLangs'),x.langs],[t('vSeats'),a.seats>0?String(Math.floor(a.seats)):''],[t('pay'),pay(a)],[(a.kind==='o'?T.fScopeH:T.vScope)[li],scText(a)],['',a.remote?t('rem'):''],['',when(a)]])if(v)dl.append(el('dt','',k),el('dd','',v));
  $('vab').textContent=x.about;$('vct').hidden=true;$('vtear').hidden=false;$('vtear').disabled=false;$('vrep').hidden=!live||sample||a.id===me;$('vrb').hidden=true;$('vmsg').textContent='';if(!$('view').open)$('view').showModal()}
@@ -638,8 +654,8 @@ $('lf2').onsubmit=async e=>{e.preventDefault();lerr();$('lver').disabled=true;co
 $('lout').onclick=()=>sb.auth.signOut({scope:'local'});
 let dar=false;$('dacc').onclick=async()=>{if(!dar){dar=true;$('dacc').textContent=t('dacc2');setTimeout(()=>{dar=false;$('dacc').textContent=t('dacc')},6000);return}
  const{error}=await sb.rpc('delete_account');if(error){$('dacc').textContent=t('cfail');return}await sb.auth.signOut({scope:'local'});pull()};
-async function pull(){if(!sb)return;const all=[];try{for(let i=0;i<5000;i+=1000){const{data:d,error}=await sb.from('listings').select('id,owner,kind,job,name,cat,country,rg,city,lat,lng,scope,dests,remote,type,langs,pay,cur,per,about,seats,created_at,src,translations(lang,job,about,langs,src,original)').order('created_at',{ascending:false}).order('id').range(i,i+999);if(error)throw error;all.push(...d);if(d.length<1000)break}
-  const m=all.map(({id,owner,dests,created_at,translations,...x})=>({...x,tr:Object.fromEntries((translations||[]).filter(t=>t.src===x.src).map(t=>[t.lang,t])),rid:id,id:owner,to:dests,ts:created_at,pay:Number(x.pay)||0}));
+async function pull(){if(!sb)return;const all=[];try{for(let i=0;i<5000;i+=1000){const{data:d,error}=await sb.from('listings').select('id,owner,kind,job,name,cat,country,rg,city,lat,lng,scope,dests,remote,type,langs,pay,cur,per,about,seats,created_at,src,translations(lang,job,about,langs,src,original),logos(at)').order('created_at',{ascending:false}).order('id').range(i,i+999);if(error)throw error;all.push(...d);if(d.length<1000)break}
+  const m=all.map(({id,owner,dests,created_at,translations,logos,...x})=>({...x,logo:(Array.isArray(logos)?logos[0]:logos)?.at||'',tr:Object.fromEntries((translations||[]).filter(t=>t.src===x.src).map(t=>[t.lang,t])),rid:id,id:owner,to:dests,ts:created_at,pay:Number(x.pay)||0}));
   for(const k of 'wo'){data[k]=m.filter(x=>x.kind===k);st[k]='ok'}}catch(e){console.error(e);for(const k of 'wo')if(!data[k])st[k]='fail'}draw();kick()}
 const sent=new Set();let busy=false;
 async function kick(){if(busy||!sb)return;const l=['w','o'].flatMap(k=>data[k]||[]).filter(a=>Object.keys(a.tr||{}).length<4&&!sent.has(a.rid+a.src)).sort((a,b)=>(b.id===me)-(a.id===me)).slice(0,3);if(!l.length)return;busy=true;let ok=false;
@@ -683,7 +699,19 @@ $('to1').addEventListener('change',()=>curs(true));$('scope').addEventListener('
 const sync=d=>{curs();fill(d);$('cq').value=$('country').value?cn($('country').value):'';curs(!(d&&d.job&&d.cur));if(d&&d.cur&&d.job){$('cur').value=d.cur}curBy=false;wantRg=d&&S(d.rg,60)||'';regs();tos()};
 const say=k=>{$('err').hidden=!k;$('err').textContent=k?t(k):''};
 let armed=false,clean=false;
+let pic='',picNew=false;
+const showPic=()=>{if(pic)$('logop').src=pic;$('logop').hidden=$('logox').hidden=!pic;$('logob').textContent=t(pic?'loc':'loa')};
+const setPic=(d,n)=>{pic=d;picNew=n;$('logof').value='';$('logoh').textContent=t('loh');showPic()};
+// The picture is redrawn small on the device, so hidden data from the file (such as a location) never leaves it.
+async function shrink(f){if(!/^image\/(png|jpeg|webp)$/.test(f.type)||f.size>15e6)throw 0;const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();if(!im.naturalWidth||!im.naturalHeight)throw 0;
+ for(const m of [400,300,200,120]){const k=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);
+  const p=g.getImageData(0,0,c.width,c.height).data;let al=0,lu=0,n=0;for(let i=0;i<p.length;i+=4){const a=p[i+3]/255;al+=a;lu+=a*(.3*p[i]+.59*p[i+1]+.11*p[i+2]);n++}if(!al)throw 0;
+  g.globalCompositeOperation='destination-over';if(al/n<.98&&lu/al>215){g.fillStyle='#1a1b1f';g.fillRect(0,0,c.width,c.height)}
+  let d=c.toDataURL('image/webp',.9);if(d.length>60000||!LOGO.test(d)){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);d=c.toDataURL('image/jpeg',.85)}if(d.length<=60000&&LOGO.test(d))return d}throw 0}finally{URL.revokeObjectURL(u)}}
+$('logob').onclick=()=>$('logof').click();$('logox').onclick=()=>{setPic('',true);$('logob').focus()};
+$('logof').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=await shrink(f);setPic(d,true)}catch{$('logof').value='';$('logoh').textContent=t('loe')}};
 function edit(ix=-1){if(live&&!me){store.set('iww-kind',mode);return login()}ei=ix;const a=mode==='hire'?(ix<0?null:myJobs()[ix]):mineAd();msg='';say();armed=false;$('del').textContent=t('del');$('del').hidden=!a;
+ setPic('',false);if(a?.logo)getLogos([a]).then(()=>{if(!picNew&&own()?.rid===a.rid)setPic(logos.get(logoKey(a))||'',false)}).catch(()=>{});
  if(a){const d=dests(a);sync({...a,scope:scope(a),to1:d[0]||'',to2:d[1]||'',to3:d[2]||'',acat:a.cat,pay:a.pay||'',seats:a.seats||'',contact:''});sb.from('contacts').select('contact').eq('listing_id',a.rid).maybeSingle().then(({data:d})=>{if(d&&own()?.rid===a.rid&&!$('contact').value)$('contact').value=d.contact})}else if(mode==='hire'&&clean){$('form').reset();sync(dr())}clean=false;
  regs();tos();
  if(!live){say('demo');$('save').disabled=true;$('form').prepend($('err'))}
@@ -717,18 +745,20 @@ $('form').onsubmit=async e=>{e.preventDefault();const f=read();for(const k in f)
  const spot=tw?{lat:tw[1],lng:tw[2]}:ri>=0?{lat:d.r[ri].at[1],lng:d.r[ri].at[0]}:{};
  try{const doc={...r,...spot,rg:ri>=0?d.r[ri].id:'',to:f.scope==='away'?to:[],cat:acat,pay:n,ts:old&&S(old.ts,30)||new Date().toISOString()};
   const pl={kind:H?'o':'w',job:doc.job,name:doc.name,cat:doc.cat,country:doc.country,rg:doc.rg,city:doc.city,lat:doc.lat??null,lng:doc.lng??null,scope:doc.scope,dests:doc.to,remote:doc.remote,type:doc.type,langs:doc.langs,pay:n,cur:doc.cur,per:doc.per,about:doc.about,seats:H?Math.max(0,parseInt(seats,10)||0):0,terms_version:'2026-12-29',map_consent:true};
-  const{error}=await sb.rpc('save_listing',{p_id:old?old.rid:null,p:pl,p_contact:f.contact});if(error)throw error;await pull();
-  if(!H||ei<0)store.set(dk(),null);if(H)$('form').reset();$('ok').checked=$('okm').checked=false;$('edit').close();draw();$('pmsg').textContent=t('saved');$('pmsg').scrollIntoView({block:'center'})}
+  const{data:nid,error}=await sb.rpc('save_listing',{p_id:old?old.rid:null,p:pl,p_contact:f.contact});if(error)throw error;
+  let bad=false;if(H&&picNew){const id=nid||old?.rid,{error:e2}=await(pic?sb.from('logos').upsert({listing_id:id,data:pic,at:new Date().toISOString()}):sb.from('logos').delete().eq('listing_id',id)).then(x=>x,e=>({error:e}));bad=!!e2}
+  await pull();
+  if(!H||ei<0)store.set(dk(),null);if(H)$('form').reset();$('ok').checked=$('okm').checked=false;$('edit').close();draw();$('pmsg').textContent=t(bad?'lof':'saved');$('pmsg').scrollIntoView({block:'center'})}
  catch{say('e4')}finally{$('save').disabled=false}};
 $('del').onclick=async()=>{if(!armed){armed=true;$('del').textContent=t('del2');return}
  const o=own();try{const{error}=await sb.from('listings').delete().eq('id',o.rid);if(error)throw error;await pull();$('form').reset();tos();regs();$('edit').close();draw();$('pmsg').textContent=t('gone')}catch{say('e4')}};
 for(const i of ['q','cat','frem'])$(i).addEventListener('input',draw);
 $('ctry').addEventListener('input',()=>go($('ctry').value));
 $('clr').onclick=()=>{for(const i of ['q','cat'])$(i).value='';$('frem').checked=false;on.home=on.both=on.away=true;go()};
-$('lang').onchange=e=>{const i=L.indexOf(e.target.value);store.set('iww-lang',L[i]);lang(i)};
+$('lang').onchange=e=>{const i=L.indexOf(e.target.value);store.set('iww-lang',L[i]);lang(i);showPic()};
 
 const want=[store.get('iww-lang'),...(navigator.languages||[])].map(x=>L.indexOf(String(x||'').slice(0,2))).find(i=>i>=0);
-function form(m){document.body.dataset.mode=m;if(mode===m)return;mode=m;ei=-1;clean=false;$('seatw').hidden=m!=='hire';$('name').autocomplete=m==='hire'?'organization':'given-name';lang(li);$('form').reset();sync(dr())}
+function form(m){document.body.dataset.mode=m;if(mode===m)return;mode=m;ei=-1;clean=false;$('seatw').hidden=$('logow').hidden=m!=='hire';$('name').autocomplete=m==='hire'?'organization':'given-name';lang(li);$('form').reset();setPic('',false);sync(dr())}
 function route(){const h=location.hash.slice(1),p=['work','hire','post'].includes(h)?h:'';if(p===page&&document.body.dataset.page!=null)return;
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());page=p;document.body.dataset.page=p;document.body.dataset.mode=p==='post'?'':p;msg='';$('pmsg').textContent='';
  $('pghome').hidden=!!p;$('pgpost').hidden=p!=='post';$('app').hidden=p!=='work'&&p!=='hire';$('pdemo').hidden=live;
