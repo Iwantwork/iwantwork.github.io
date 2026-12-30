@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>I WANT WORK</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<meta name="theme-color" content="#1a1b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="I WANT WORK">
 <meta name="description" content="A two-way job board with two pages. People looking for work post their own ad and browse job offers; employers post offers and browse people. A satellite globe drills down from countries to regions and cities with counts and coloured pins. Free for both sides, contact shown on a tear-off strip. Orange, lime and grey paper flyers on black. In Polish, English, German and Spanish. Also: classifieds, situations wanted, vacancies map.">
 
 <style>
@@ -86,6 +92,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 
 </div>
 <p style="font-size:20px;font-weight:500" data-t="hf">Za darmo dla obu stron. Ogłoszenia, oferty i kontakt nic nie kosztują.</p>
 <a class="b" href="#post" data-t="tp" style="margin-top:20px;background:#fff">Dodaj ogłoszenie</a>
+<div id="getapp"><img src="icons/192.png" alt="" width="72" height="72"><div><h2 data-t="apt">Aplikacja na telefon</h2><p data-t="app1">Zainstaluj I WANT WORK prosto ze strony. Za darmo, bez sklepu z aplikacjami.</p></div><button type="button" class="b" data-app data-t="apb">Pobierz aplikację</button></div>
 </div></section>
 <style>
 #pgpost h1{max-width:20ch}#pgpost .lead{font-size:18px;margin:12px 0 0;max-width:60ch}
@@ -210,7 +217,7 @@ footer p{max-width:46ch}#vis{max-width:none;margin:28px 0 0;padding-top:18px;bor
 </div></section>
 </div>
 </main>
-<footer class="band"><div class="in"><div class="big">I WANT<br>WORK</div><div><p data-t="foot">Tablica ogłoszeń ludzi, którzy chcą pracować. W każdym kraju i w każdym zawodzie.</p><button type="button" class="txt" id="ckb" style="color:#fff" data-t="ckb">Ustawienia cookies</button><p id="lgf" hidden><a class="lp" style="color:#fff" data-t="lpp">Polityka prywatności</a>, <a class="lt" style="color:#fff" data-t="ltt">Regulamin</a>, <a style="color:#fff" href="mailto:iwantwork.ocs@gmail.com">iwantwork.ocs@gmail.com</a></p></div></div><p id="vis" hidden></p></footer>
+<footer class="band"><div class="in"><div class="big">I WANT<br>WORK</div><div><p data-t="foot">Tablica ogłoszeń ludzi, którzy chcą pracować. W każdym kraju i w każdym zawodzie.</p><button type="button" class="txt" id="ckb" style="color:#fff" data-t="ckb">Ustawienia cookies</button><button type="button" class="txt" style="color:#fff;margin-left:18px" data-app data-t="apb">Pobierz aplikację</button><p id="lgf" hidden><a class="lp" style="color:#fff" data-t="lpp">Polityka prywatności</a>, <a class="lt" style="color:#fff" data-t="ltt">Regulamin</a>, <a style="color:#fff" href="mailto:iwantwork.ocs@gmail.com">iwantwork.ocs@gmail.com</a></p></div></div><p id="vis" hidden></p></footer>
 <section id="ck" hidden aria-label="Cookies"><div class="in"><p data-t="ckt">Zapisujemy w przeglądarce dane niezbędne do logowania. Za Twoją zgodą zapamiętamy też język i niedokończone ogłoszenie. Nie śledzimy Cię i nie używamy reklamowych plików cookie.</p><div class="act"><button class="b" id="cky" data-t="cky">Zgadzam się</button><button class="b" id="ckn" data-t="ckn">Tylko niezbędne</button></div></div></section>
 
 <style>
@@ -230,6 +237,9 @@ dialog::backdrop{background:#0b0c0ed0}
 #view dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0}#view dt{font-weight:500}#view dd{margin:0;overflow-wrap:anywhere}
 #vab{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:20px}
 .clogo{display:block;box-sizing:border-box;height:72px;min-width:72px;max-width:200px;padding:8px;background:#fff;border-radius:4px;object-fit:contain;object-position:center;align-self:flex-start}.clogo[hidden]{display:none}.logo-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}.logo-row .clogo{border:1px solid var(--line);align-self:center}#vlogo{margin-bottom:14px}
+#getapp{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center;margin-top:44px;padding-top:28px;border-top:1px solid #6a6e72}#getapp img{border-radius:16px;border:1px solid #6a6e72}#getapp>div{flex:1 1 220px}#getapp h2{font-size:26px}#getapp p{font-size:17px;margin-top:4px}#getapp .b{background:#ff6b1a;color:#1a1b1f}
+#aps{margin:16px 0;padding-left:26px;font-size:18px;line-height:1.45}#aps li+li{margin-top:10px}
+@media(display-mode:standalone){[data-app],#getapp{display:none!important}.top{padding-top:env(safe-area-inset-top,0px)}}
 #view .b.g{color:var(--pi)}#vab{margin-bottom:8px}#vau{font-size:14px;margin-bottom:12px}.ad .au{font-size:13px}
 .tear{background:#fff;border-top:2px dashed var(--pi);padding:14px 16px;margin-bottom:16px;font-size:20px;font-weight:700;overflow-wrap:anywhere;animation:tear .35s ease-out}.tear a{color:#8f3500}
 @keyframes tear{from{transform:translateY(-14px) rotate(-2deg)}}
@@ -264,6 +274,7 @@ dialog::backdrop{background:#0b0c0ed0}
 <form id="lf1"><label><span data-t="lgm">Twój e-mail</span><input id="lmail" type="email" autocomplete="email" maxlength="120"></label><button class="b" id="lsend" data-t="lgs" style="margin-top:14px">Wyślij</button></form>
 <form id="lf2" hidden><p data-t="lgc" style="margin:16px 0 10px">Sprawdź pocztę, także spam. Kliknij link z wiadomości albo, jeśli jest w niej kod, wpisz go tutaj.</p><label><span data-t="lgk">Kod z e-maila</span><input id="lcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label><button class="b" id="lver" data-t="lgv" style="margin-top:14px">Zaloguj</button></form>
 <p class="err" id="lerr" role="alert" hidden style="margin-top:12px"></p><button type="button" class="txt" id="lgx" data-t="close">Zamknij</button></dialog>
+<dialog id="appd" aria-labelledby="aph"><h2 id="aph" data-t="apt">Aplikacja na telefon</h2><p id="apin" style="margin:12px 0 0;font-weight:500"></p><ol id="aps"></ol><p id="apn" style="font-size:15px;color:var(--soft);margin-bottom:18px"></p><button type="button" class="b" id="apx" data-t="close">Zamknij</button></dialog>
 <dialog id="view" aria-labelledby="vh"><img id="vlogo" class="clogo" alt="" hidden><h2 id="vh" dir="auto"></h2><dl id="vdl"></dl><p id="vab" dir="auto"></p><p id="vau" hidden><span id="vaut"></span> <button type="button" class="txt" id="vor" style="color:inherit"></button></p>
 <div class="tear" id="vct" hidden></div>
 <p data-t="fr3" style="font-weight:500;margin-bottom:12px">Kontakt jest bezpłatny dla pracodawcy.</p>
@@ -278,6 +289,15 @@ dialog::backdrop{background:#0b0c0ed0}
 const $=i=>document.getElementById(i),L=['pl','en','de','es'];
 const LIVE=true,live=LIVE||/[?&]beta=1/.test(location.search);
 const T={
+apt:['Aplikacja na telefon','Phone app','App fürs Handy','Aplicación para el móvil'],
+app1:['Zainstaluj I WANT WORK prosto ze strony. Za darmo, bez sklepu z aplikacjami.','Install I WANT WORK straight from this page. Free, no app store needed.','Installiere I WANT WORK direkt von dieser Seite. Kostenlos, ohne App-Store.','Instala I WANT WORK desde esta página. Gratis y sin tienda de aplicaciones.'],
+apb:['Pobierz aplikację','Get the app','App holen','Descargar la app'],
+apI:[['Otwórz tę stronę w Safari.','Dotknij „Udostępnij” (kwadrat ze strzałką w górę).','Wybierz „Do ekranu początkowego”, a potem „Dodaj”.'],['Open this page in Safari.','Tap Share (the square with an arrow pointing up).','Choose “Add to Home Screen”, then “Add”.'],['Öffne diese Seite in Safari.','Tippe auf „Teilen“ (Quadrat mit Pfeil nach oben).','Wähle „Zum Home-Bildschirm“ und dann „Hinzufügen“.'],['Abre esta página en Safari.','Toca «Compartir» (el cuadrado con una flecha hacia arriba).','Elige «Añadir a pantalla de inicio» y luego «Añadir».']],
+apA:[['Otwórz menu przeglądarki (trzy kropki lub trzy kreski).','Wybierz „Zainstaluj aplikację” albo „Dodaj stronę do” i „Ekran startowy”.','Potwierdź. Ikona pojawi się na telefonie.'],['Open the browser menu (three dots or three lines).','Choose “Install app”, or “Add page to” and “Home screen”.','Confirm. The icon appears on your phone.'],['Öffne das Browsermenü (drei Punkte oder drei Striche).','Wähle „App installieren“ oder „Seite hinzufügen zu“ und „Startbildschirm“.','Bestätige. Das Symbol erscheint auf deinem Handy.'],['Abre el menú del navegador (tres puntos o tres rayas).','Elige «Instalar aplicación», o «Añadir página a» y «Pantalla de inicio».','Confirma. El icono aparecerá en tu móvil.']],
+apD:[['Otwórz iwantwork.github.io na telefonie.','Dotknij „Pobierz aplikację”.','Na komputerze użyj Chrome lub Edge i kliknij ikonę instalacji w pasku adresu.'],['Open iwantwork.github.io on your phone.','Tap “Get the app”.','On a computer, use Chrome or Edge and click the install icon in the address bar.'],['Öffne iwantwork.github.io auf deinem Handy.','Tippe auf „App holen“.','Am Computer: Chrome oder Edge nutzen und auf das Installationssymbol in der Adressleiste klicken.'],['Abre iwantwork.github.io en tu móvil.','Toca «Descargar la app».','En el ordenador, usa Chrome o Edge y pulsa el icono de instalación en la barra de direcciones.']],
+apw:['Jesteś w przeglądarce innej aplikacji, na przykład Instagrama. Najpierw otwórz iwantwork.github.io w Chrome, Safari lub przeglądarce Samsung.','You are in another app’s browser, such as Instagram. First open iwantwork.github.io in Chrome, Safari or Samsung Internet.','Du bist im Browser einer anderen App, zum Beispiel Instagram. Öffne iwantwork.github.io zuerst in Chrome, Safari oder Samsung Internet.','Estás en el navegador de otra app, por ejemplo Instagram. Abre primero iwantwork.github.io en Chrome, Safari o Samsung Internet.'],
+apn:['Aplikacja aktualizuje się sama. Usuniesz ją jak każdą inną.','The app updates itself. You can remove it like any other.','Die App aktualisiert sich selbst. Du kannst sie wie jede andere löschen.','La app se actualiza sola. Puedes borrarla como cualquier otra.'],
+apk:['Aplikacja zainstalowana. Znajdziesz ją wśród aplikacji na telefonie.','The app is installed. You will find it among your apps.','Die App ist installiert. Du findest sie bei deinen Apps.','La app está instalada. La encontrarás entre tus aplicaciones.'],
 lo:['Logo firmy (nieobowiązkowo)','Company logo (optional)','Firmenlogo (freiwillig)','Logo de la empresa (opcional)'],
 loa:['Dodaj logo','Add logo','Logo hinzufügen','Añadir logo'],
 loc:['Zmień logo','Change logo','Logo ändern','Cambiar logo'],
@@ -769,7 +789,16 @@ lang(want??1);$('s1').replaceChildren(...strips(9,'I want work',6).children);$('
 $('ck').hidden=!!store.get('iww-consent');
 const ckSet=v=>{store.set('iww-consent',v);if(v==='all'){store.set('iww-lang',L[li]);if($('edit').open)draft()}else OPT.forEach(k=>store.set(k,null));$('ck').hidden=true};
 $('cky').onclick=()=>ckSet('all');$('ckn').onclick=()=>ckSet('min');$('ckb').onclick=()=>{$('ck').hidden=false;$('cky').focus()};
-addEventListener('hashchange',route);route();
+// Install as an app. The browser's own prompt is used where there is one, otherwise short steps are shown.
+let ask=null,installed=false;const solo=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const keep=()=>navigator.serviceWorker?.register('sw.js').catch(()=>{});
+function appHelp(){const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1,inapp=/Instagram|FBAN|FBAV|LinkedInApp|TikTok|musical_ly/i.test(u);
+ $('apin').textContent=installed?t('apk'):inapp?t('apw'):'';$('apin').hidden=!installed&&!inapp;$('aps').hidden=installed;$('aps').replaceChildren(...T[ios?'apI':/Android/.test(u)?'apA':'apD'][li].map(x=>el('li','',x)));$('apn').textContent=t('apn');if(!$('appd').open)$('appd').showModal()}
+async function getApp(){if(!ask)return appHelp();const e=ask;ask=null;e.prompt();try{if((await e.userChoice).outcome==='accepted')keep()}catch{}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+addEventListener('appinstalled',()=>{ask=null;installed=true;keep();appHelp()});
+document.querySelectorAll('[data-app]').forEach(b=>b.onclick=getApp);$('apx').onclick=()=>$('appd').close();if(solo())keep();
+addEventListener('hashchange',route);route();if(location.hash==='#app'&&!solo())appHelp();
 function globe(){
  const box=$('globe'),ov=$('ov'),x=ov.getContext('2d'),gc=$('gl'),gl=gc.getContext('webgl',{alpha:false,antialias:false});
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,RAD=Math.PI/180;

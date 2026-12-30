@@ -1,0 +1,64 @@
+{
+ "id": "/",
+ "name": "I WANT WORK",
+ "short_name": "I WANT WORK",
+ "description": "Napisz, jakiej pracy chcesz. Niech firmy znajdą Ciebie na mapie świata. | Say what work you want and let companies find you.",
+ "lang": "pl",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#1a1b1f",
+ "theme_color": "#1a1b1f",
+ "categories": [
+  "business",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icons/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "icons/s1.jpg",
+   "sizes": "1080x1920",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Mapa świata z ofertami"
+  },
+  {
+   "src": "icons/s2.jpg",
+   "sizes": "1080x1920",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Dodaj ogłoszenie"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Szukam pracy",
+   "url": "/#work"
+  },
+  {
+   "name": "Szukam pracownika",
+   "url": "/#hire"
+  },
+  {
+   "name": "Dodaj ogłoszenie",
+   "url": "/#post"
+  }
+ ]
+}
